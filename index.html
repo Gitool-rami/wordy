@@ -26,6 +26,7 @@ input{font:inherit;font-size:17px}
 .app{position:relative;max-width:440px;margin:0 auto;min-height:100%;background:var(--bg);background-image:radial-gradient(#DCE7F8 1.4px,transparent 1.6px),radial-gradient(#FCEBB0 1.4px,transparent 1.6px);background-size:34px 34px;background-position:0 0,17px 17px;display:flex;flex-direction:column;box-shadow:0 0 40px #e6ddd2}
 .t{font-family:'Jua',sans-serif;font-weight:400}
 .en{font-family:'Fredoka','Jua',sans-serif;font-weight:600}
+.mebtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px 6px 2px 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:14px;min-width:0}.mebtn:active{background:#E8F0FC}.chromebadge{display:inline-block;background:#E8F0FC;color:var(--pinkD);border-radius:999px;padding:4px 12px;font-size:13px}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fffffff0;border-bottom:2px solid var(--line);backdrop-filter:blur(6px)}
 .stat{display:flex;align-items:center;gap:5px;font-family:'Jua';font-size:18px;padding:4px 10px;border-radius:14px}
 .stat svg{width:24px;height:24px}
@@ -424,11 +425,12 @@ function renderLogin(){
   <div style="text-align:center;margin-top:18px">${bear('hero',170,'wordy')}
   <div class="en" style="font-size:44px;line-height:1;color:var(--pink);margin-top:4px">Wordy</div>
   <div class="t" style="font-size:19px;margin-top:6px">Wordy와 하루 10분 영어놀이</div>
+  <div style="margin:8px 0 4px"><span class="chromebadge">🌐 ${'크롬(Chrome)에 최적화되어 있어요'}</span></div>
   <div class="muted">${needSetup?'처음 시작하는 날이에요!':'누가 공부할 차례인가요?'}</div></div>
   ${needSetup?`<form id="sf" class="card pop" style="margin-top:18px"><div class="t" style="font-size:20px;margin-bottom:4px">처음 설정 (관리자 ${esc(ADMIN_NAME)})</div><p class="muted" style="margin:0 0 6px">관리자 ${esc(ADMIN_NAME)}님이 쓸 비밀번호를 정해 주세요. 이 비밀번호로 가족과 친구 계정을 만들어요.</p><label class="lb" for="sp">관리자 비밀번호</label><input class="field" id="sp" type="password" autocomplete="new-password"><label class="lb" for="sp2">한 번 더</label><input class="field" id="sp2" type="password" autocomplete="new-password"><div id="serr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn">관리자 계정 만들기</button></form>`:`
   <div class="login-tiles" style="margin:20px 0 16px">${us.map(u=>{const key=USE_FB?u.name:u.id;return `<button class="ltile ${loginSel===key?'on':''}" data-u="${esc(key)}">${avatar(u,60)}${esc(u.name)}</button>`}).join('')}${USE_FB?`<button class="ltile ${loginSel==='__new'?'on':''}" data-u="__new"><div class="av" style="width:60px;height:60px;display:grid;place-items:center;font-size:30px">＋</div>${us.length?'다른 사람':'이름 넣기'}</button>`:''}</div>
   ${showForm?`<form id="lf" class="card pop">${USE_FB&&!sel?`<label class="lb" for="ln">이름</label><input class="field" id="ln" autocomplete="username" maxlength="12">`:''}<label class="lb" for="pw">비밀번호</label><input class="field" id="pw" type="password" autocomplete="current-password"><div id="lerr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn" id="lbtn">들어가기</button></form>`:''}
-  ${isStandalone()?'':`<p style="text-align:center;margin-top:14px"><button class="minibtn" id="lshort">📲 바로가기 만들기</button></p>`}
+  ${isStandalone()?'':`<p style="text-align:center;margin-top:14px"><button class="minibtn" id="lshort">📲 바로가기 만들기</button><br><span class="muted" style="font-size:13px">크롬에서 만들면 가장 잘 돼요</span></p>`}
   ${USE_FB&&!us.length?`<p style="text-align:center;margin-top:18px"><button class="minibtn" id="gosetup">처음 설정하기 (관리자)</button></p>`:''}
   ${USE_FB?'':`<div class="note">미리보기용 계정: <b>성은</b> (관리자, 비밀번호 1234). 예시 친구 두 명은 순위판을 보여 주려고 넣은 가짜 계정이에요. 관리자 화면에서 지울 수 있어요.</div>`}`}
   </div>`;
@@ -452,8 +454,8 @@ async function enter(u){st.user=u;curCh=chOf(u);st.p=await Back.loadProg(u);pick
 function ring(v,max){const r=12,c=2*Math.PI*r,f=Math.min(1,v/max);return `<svg class="ring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${r}" fill="none" stroke="#E3EEF0" stroke-width="5"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${f>=1?'#57B142':'#3D6FCB'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 15 15)"/></svg>`}
 function topbar(){
   const s=stats(st.p),p=st.p,alive=p.last>=today()-1;
-  return `<div class="top">${avatar(st.user,40)}
-  <div class="grow t" style="font-size:17px">${esc(st.user.name)}</div>
+  return `<div class="top"><button class="mebtn grow" data-tab="me" title="내 페이지">${avatar(st.user,40)}
+  <span class="t" style="font-size:17px">${esc(st.user.name)}</span></button>
   <div class="stat" style="background:#FFF1E6;color:${alive&&p.streak?'#F07B3F':'#B8AEA5'}" title="연속 학습일">🔥 ${alive?p.streak:0}</div>
   <div class="stat" style="background:#E8F0FC;color:var(--pinkD)" title="오늘 목표">${ring(s.todayCount,p.goal)} ${s.todayCount}/${p.goal}</div>
   <div class="stat" style="background:#FFF8DB;color:#C79A12" title="경험치">⭐ ${s.totalXP}</div></div>`;
@@ -529,6 +531,7 @@ function homeView(kind){
   if(cur>=lessons.length)h+=`<div class="card" style="text-align:center;margin-top:16px">${bear('wow',100)}<div class="t" style="font-size:20px">이 코스를 모두 배웠어요! 이제 복습으로 오래 기억해요.</div></div>`;
   on('[data-more]','click',el=>{st.showUnits[el.dataset.more]=(st.showUnits[el.dataset.more]||0)+3;render()});
   on('[data-les]','click',el=>{const l=+el.dataset.les;if(l>cur&&!lessons[l].every(id=>it[id])){toast('앞의 레슨을 먼저 끝내면 열려요 🔒');return}lessonSheet(kind,lessons[l],l,l<cur||lessons[l].every(id=>it[id]))});
+  h+=`<p class="muted" style="text-align:center;font-size:13px;margin-top:22px">🌐 크롬(Chrome)에 최적화되어 있어요</p>`;
   return h;
 }
 function lessonSheet(kind,ids,l,again){
@@ -725,7 +728,7 @@ function meView(){
    <div><label class="lb">발음 목소리 (원어민 영어 목소리만 보여요)</label>${(pickVoice(),enVoices.length)?`<div class="vlist">${enVoices.slice(0,6).map(v=>`<button class="vopt ${voice&&voice.name===v.name?'on':''}" data-voice="${esc(v.name)}"><span class="grow">${esc(v.name.replace(/Microsoft |Google /,''))}<br><span class="muted">${/GB/i.test(v.lang)?'영국':/AU/i.test(v.lang)?'호주':/US/i.test(v.lang)?'미국':esc(v.lang)} 영어</span></span><span class="spk" style="width:38px;height:38px;font-size:16px">🔊</span></button>`).join('')}</div>`:!HAS_TTS?`<div class="warn">지금 열린 화면(앱 안 미리보기)에서는 소리를 낼 수 없어요. 크롬 브라우저에서 열면 발음이 나와요.</div>`:`<div class="warn">이 기기에는 영어 목소리가 없어서 한국어 목소리로 읽고 있어요.<br><b>안드로이드:</b> 설정 → 일반(또는 접근성) → 텍스트 음성 변환 → Google 엔진 톱니바퀴 → 음성 데이터 설치 → 영어(미국) 받기<br><b>PC:</b> 크롬이나 엣지 최신 버전을 쓰면 원어민 목소리가 들어 있어요.</div>`}</div>
    <div><label class="lb">발음 속도</label>${seg('rate',[.7,.9,1.05],p.rate,v=>({0.7:'천천히',0.9:'보통',1.05:'빠르게'})[v])}</div>
   </div>
-  <button class="btn sky" id="shortcut" style="margin-top:18px">📲 바로가기 만들기 (홈 화면·바탕화면)</button>
+  <button class="btn sky" id="shortcut" style="margin-top:18px">📲 바로가기 만들기 (홈 화면·바탕화면)</button><div class="muted" style="text-align:center;font-size:13px;margin-top:6px">🌐 크롬(Chrome)에 최적화되어 있어요. 크롬에서 만들면 가장 잘 돼요.</div>
   <button class="btn ghost" id="mypw" style="margin-top:14px">🔑 내 비밀번호 바꾸기</button>
   <button class="btn ghost" id="out" style="margin-top:14px">로그아웃 (다른 사람으로 바꾸기)</button>`;
 }
@@ -778,7 +781,7 @@ async function makeShortcut(){
   else if(and)steps=['오른쪽 위 <b>⋮</b> 를 눌러요.','<b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)를 눌러요.','<b>설치</b> 또는 <b>추가</b>를 누르면 워디 아이콘이 생겨요.'];
   else if(edge)steps=['오른쪽 위 <b>…</b> 를 눌러요.','<b>앱</b> → <b>이 사이트를 앱으로 설치</b>를 눌러요.','<b>설치</b>를 누르면 바탕화면과 시작 메뉴에 워디가 생겨요.'];
   else steps=['주소창 오른쪽 끝의 <b>설치 아이콘</b>(모니터에 아래 화살표)을 눌러요. 안 보이면 오른쪽 위 <b>⋮</b> → <b>전송, 저장 및 공유</b> → <b>페이지를 앱으로 설치</b>(또는 <b>바로가기 만들기</b>)를 눌러요.','<b>설치</b>를 누르면 바탕화면에 워디가 생겨요.'];
-  modal(`<div style="text-align:center">${bear('go',100)}</div><div class="t" style="font-size:21px;margin:6px 0 10px;text-align:center">바로가기 만들기</div><ol style="padding-left:20px;margin:0 0 16px;line-height:1.7">${steps.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn" id="scok">알겠어요</button>`,()=>{$('#scok').onclick=closeModal});
+  modal(`<div style="text-align:center">${bear('go',100)}</div><div class="t" style="font-size:21px;margin:6px 0 10px;text-align:center">바로가기 만들기</div><div style="text-align:center;margin:-4px 0 12px"><span class="chromebadge">🌐 크롬(Chrome)에 최적화되어 있어요</span></div><ol style="padding-left:20px;margin:0 0 16px;line-height:1.7">${steps.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn" id="scok">알겠어요</button>`,()=>{$('#scok').onclick=closeModal});
 }
 
 /* ========== 팝업 도구 ========== */
