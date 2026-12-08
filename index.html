@@ -375,7 +375,7 @@ async function load(){
 }
 
 /* ========== 상태 ========== */
-const st0=0;const st={user:null,p:null,tab:'word',mode:{word:'course',sent:'course'},course:{word:0,sent:1},topic:{word:0,sent:0},level:{word:0,sent:0},showUnits:{},admin:false};
+const st0=0;const st={user:null,p:null,tab:'word',mode:{word:'level',sent:'level'},course:{word:0,sent:1},topic:{word:0,sent:0},level:{word:0,sent:0},showUnits:{},admin:false};
 const isWord=id=>id[0]==='w';
 function itemsFor(kind){
   const m=st.mode[kind];
