@@ -66,6 +66,8 @@ input{font:inherit;font-size:17px}
 .node .ck{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--mintD);display:grid;place-items:center;font-size:16px;box-shadow:0 2px 0 #0002}
 .tip{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--line);color:var(--pinkD);font-family:'Jua';font-size:15px;padding:3px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 3px 0 var(--line)}
 .side-bear{position:absolute;width:96px}
+.frd{position:absolute;top:8px;width:150px;display:flex;flex-direction:column;gap:4px;z-index:2}.frd.in{position:static;width:auto;align-items:center;margin-top:6px}.fr{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:3px 8px 3px 3px;font-size:12px;line-height:1.25;text-align:left;box-shadow:0 2px 0 #0001}.fr b{color:var(--pinkD)}.fr .av{flex:none}
+.stg{font-size:12px;color:var(--muted,#8a7d74);margin-top:10px;min-height:16px;margin-bottom:14px}.sstar{color:#F2B705;font-size:16px;letter-spacing:1px}.bigstar{font-size:44px;color:#F2B705;letter-spacing:4px;line-height:1.1}.lvup{width:100%;margin-bottom:14px;text-align:center;background:linear-gradient(135deg,#FFF6CF,#E8F0FC)}.lvchip{display:inline-block;background:#FFF6CF;color:#9A7400;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px 0 4px}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
@@ -267,11 +269,16 @@ const ADMIN_NAME='아빠';
 const hex=t=>Array.from(new TextEncoder().encode(t.trim())).map(b=>b.toString(16).padStart(2,'0')).join('');
 const mail=n=>'u'+hex(n)+'@wordy-family.app';
 const fbpw=pin=>'wordy-'+String(pin).trim()+'-key';
-const blankProg=()=>({it:{},xp:{},done:{},streak:0,best:0,last:-1,goal:10,gap:1,rate:.9,badges:[],perfect:0,reviews:0,goalDays:0,lessons:0});
-function sumOf(p){const s=stats(p),t=today(),xp={};for(const [d,v] of Object.entries(p.xp))if(+d>t-14)xp[d]=v;return {learned:s.learned,mastered:s.mastered,sent:s.sent,streak:p.streak,best:p.best,last:p.last,xp,lessons:p.lessons}}
+const blankProg=()=>({it:{},xp:{},done:{},streak:0,best:0,last:-1,goal:10,gap:1,rate:.9,badges:[],perfect:0,reviews:0,goalDays:0,lessons:0,stars:0,level:1,sst:{},lw:{},ud:{},pos:{}});
+const josa=(n,a,b)=>{const c=n.charCodeAt(n.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?a:b};
+const TITLES=[[1,'🌱','새싹'],[3,'🐣','꼬마 탐험가'],[6,'🧭','단어 탐험가'],[10,'🛡️','단어 기사'],[15,'🎓','단어 박사'],[25,'🪄','영어 마법사'],[40,'👑','워디 마스터']];
+const titleOf=lv=>{let t=TITLES[0];for(const x of TITLES)if(lv>=x[0])t=x;return t};
+const lvText=lv=>{const t=titleOf(lv);return `Lv.${lv} ${t[1]} ${t[2]}`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function sumOf(p){const s=stats(p),t=today(),xp={};for(const [d,v] of Object.entries(p.xp))if(+d>t-14)xp[d]=v;return {learned:s.learned,mastered:s.mastered,sent:s.sent,streak:p.streak,best:p.best,last:p.last,xp,lessons:p.lessons,stars:p.stars||0,level:p.level||1,pos:p.pos||{}}}
 function uStats(u){
   const s=USE_FB?(u.id===st.user.id?sumOf(st.p):(u.sum||{})):sumOf(u.id===(st.user&&st.user.id)?st.p:DB.prog(u.id)),t=today();
-  return {learned:s.learned||0,mastered:s.mastered||0,best:s.best||0,last:s.last??-1,streak:(s.last??-1)>=t-1?(s.streak||0):0,week:Object.entries(s.xp||{}).filter(([d])=>+d>t-7).reduce((a,[,b])=>a+b,0)};
+  return {pos:s.pos||{},stars:s.stars||0,level:s.level||1,learned:s.learned||0,mastered:s.mastered||0,best:s.best||0,last:s.last??-1,streak:(s.last??-1)>=t-1?(s.streak||0):0,week:Object.entries(s.xp||{}).filter(([d])=>+d>t-7).reduce((a,[,b])=>a+b,0)};
 }
 let ROSTER=[],F=null,fauth=null,fdb=null,saveT=null;
 const Back={
@@ -317,8 +324,8 @@ const Back={
   },
   async flush(){
     if(!USE_FB||!saveT||!st.user)return;clearTimeout(saveT);saveT=null;
-    try{await F.setDoc(F.doc(fdb,'progress',st.user.id),{data:JSON.stringify(st.p)});await F.updateDoc(F.doc(fdb,'users',st.user.id),{sum:sumOf(st.p)})}
-    catch(e){toast('기록 저장에 실패했어요. 인터넷을 확인해 주세요.')}
+    this.busy=true;try{await F.setDoc(F.doc(fdb,'progress',st.user.id),{data:JSON.stringify(st.p)});await F.updateDoc(F.doc(fdb,'users',st.user.id),{sum:sumOf(st.p)})}
+    catch(e){toast('기록 저장에 실패했어요. 인터넷을 확인해 주세요.')}finally{this.busy=false;lastPull=Date.now()}
   },
   async roster(){
     if(!USE_FB){ROSTER=DB.users();return ROSTER}
@@ -362,6 +369,16 @@ const Back={
   async progOf(u){if(!USE_FB)return DB.prog(u.id);const d=await F.getDoc(F.doc(fdb,'progress',u.id));let p={};try{p=JSON.parse(d.data()?.data||'{}')}catch(e){}return Object.assign(blankProg(),p)}
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Back.flush()});
+// 기기 사이 진도 맞추기: 화면을 떠날 때 바로 저장, 다시 돌아오면 서버의 최신 진도를 불러옴
+let lastPull=Date.now();
+async function pullProg(){
+  if(!USE_FB||!st.user||L||saveT||Back.busy||Date.now()-lastPull<3000)return;lastPull=Date.now();
+  try{const np=Object.assign(blankProg(),await Back.loadProg(st.user));if(L||saveT||Back.busy)return;
+    if(JSON.stringify(np)!==JSON.stringify(st.p)){st.p=np;render()}refreshRoster()}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Back.flush();else pullProg()});
+window.addEventListener('pagehide',()=>Back.flush());
+window.addEventListener('focus',()=>pullProg());
 async function refreshRoster(){try{await Back.flush();await Back.roster();if(st.user&&!L&&['rank','me','word','sent','review'].includes(st.tab))render()}catch(e){}}
 
 /* ========== 데이터 ========== */
@@ -394,7 +411,8 @@ function itemsFor(kind){
   else a=a.filter(s=>s[4]===st.topic.sent);
   return a.map(s=>s[0]);
 }
-const LS=5,US=10; // 레슨당 5개, 단원당 10레슨
+const LS=5,US=10,SL=2,SU=5; // 레슨당 5개, 스테이지당 2레슨(10개), 단원당 5스테이지(10레슨)
+let NEXT_CTX=null;
 function stats(p){
   let learned=0,mastered=0,sent=0,due=0;const t=today();
   for(const [id,v] of Object.entries(p.it)){learned++;if(v[0]>=3)mastered++;if(id[0]==='s')sent++;if(v[1]<=t&&v[0]<5)due++}
@@ -449,7 +467,7 @@ function renderLogin(){
     try{const u=await Back.setupAdmin(a);needSetup=false;toast('관리자 계정을 만들었어요 🎉');await enter(u)}
     catch(x){if(x.code==='auth/email-already-in-use'){needSetup=false;renderLogin();toast('관리자 계정이 이미 있어요. 로그인해 주세요.')}else err('#serr',sf,'만들지 못했어요: '+(x.code||x.message))}};
 }
-async function enter(u){st.user=u;curCh=chOf(u);st.p=await Back.loadProg(u);pickVoice();st.tab='word';try{await Back.roster()}catch(e){}st.user=ROSTER.find(x=>x.id===u.id)||u;render()}
+async function enter(u){st.user=u;curCh=chOf(u);st.p=Object.assign(blankProg(),await Back.loadProg(u));pickVoice();st.tab='word';try{await Back.roster()}catch(e){}st.user=ROSTER.find(x=>x.id===u.id)||u;render()}
 
 /* ========== 공통 틀 ========== */
 function ring(v,max){const r=12,c=2*Math.PI*r,f=Math.min(1,v/max);return `<svg class="ring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${r}" fill="none" stroke="#E3EEF0" stroke-width="5"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${f>=1?'#57B142':'#3D6FCB'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 15 15)"/></svg>`}
@@ -459,7 +477,7 @@ function topbar(){
   <span class="t" style="font-size:17px">${esc(st.user.name)}</span></button>
   <div class="stat" style="background:#FFF1E6;color:${alive&&p.streak?'#F07B3F':'#B8AEA5'}" title="연속 학습일">🔥 ${alive?p.streak:0}</div>
   <div class="stat" style="background:#E8F0FC;color:var(--pinkD)" title="오늘 목표">${ring(s.todayCount,p.goal)} ${s.todayCount}/${p.goal}</div>
-  <div class="stat" style="background:#FFF8DB;color:#C79A12" title="경험치">⭐ ${s.totalXP}</div></div>`;
+  <div class="stat" style="background:#FFF8DB;color:#C79A12" title="모은 별">⭐ ${p.stars||0}</div></div>`;
 }
 function nav(){
   const t=[['word','📘','단어'],['sent','💬','문장'],['review','🔁','복습'],['rank','🏆','순위'],['me','⭐','나']];
@@ -478,7 +496,7 @@ function render(){
 }
 function rightPanel(){
   const p=st.p,s=stats(p),t=today(),alive=p.last>=t-1;
-  const rows=ROSTER.map(u=>({u,s:uStats(u)})).map(r=>(r.v=r.s.learned,r)).sort((a,b)=>b.v-a.v||b.s.week-a.s.week).slice(0,5);
+  const rows=ROSTER.map(u=>({u,s:uStats(u)})).map(r=>(r.v=r.s.learned,r)).sort((a,b)=>b.v-a.v||b.s.stars-a.s.stars).slice(0,5);
   return `<aside class="rp"><div class="card" style="text-align:center">${bear(s.todayCount>=p.goal?'wow':'happy',90)}<div class="t" style="font-size:20px">${s.todayCount>=p.goal?'오늘 목표 달성!':'오늘 목표까지 '+(p.goal-s.todayCount)+'개'}</div>
   <div class="bar" style="margin:10px 0 4px"><i style="width:${Math.min(100,s.todayCount/p.goal*100)}%"></i></div><div class="muted">${s.todayCount}/${p.goal}개 · 🔥 ${alive?p.streak:0}일 연속</div></div>
   <div class="card"><div class="t" style="font-size:18px;margin-bottom:6px">복습</div><div class="muted" style="margin-bottom:10px">오늘 복습할 것 ${s.due}개</div><button class="btn sky" data-tab="review" ${s.due?'':'disabled'}>복습하러 가기</button></div>
@@ -511,7 +529,9 @@ function homeView(kind){
   const it=st.p.it,lessons=[];for(let i=0;i<ids.length;i+=LS)lessons.push(ids.slice(i,i+LS));
   let cur=lessons.findIndex(l=>l.some(id=>!it[id]));if(cur<0)cur=lessons.length;
   const learnedHere=ids.filter(id=>it[id]).length;
-  const nUnits=Math.ceil(lessons.length/US),curU=Math.min(nUnits-1,Math.floor(cur/US));
+  const lkey=kind+'|'+m+'|'+(m==='course'?st.course[kind]:m==='topic'?st.topic[kind]:st.level[kind]),FR={};
+  for(const u of ROSTER)if(u.id!==st.user.id){const g=uStats(u).pos[lkey];if(g!=null&&g>=0)(FR[g]=FR[g]||[]).push(u)}
+  const nUnits=Math.ceil(lessons.length/US),curU=Math.min(nUnits-1,Math.floor(cur/US)),nStages=Math.ceil(lessons.length/SL),curS=Math.floor(cur/SL);
   const key=kind+m+st.course[kind]+'_'+st.topic[kind]+'_'+st.level[kind];
   const from=Math.max(0,curU-(st.showUnits[key]||0)-1),to=Math.min(nUnits-1,curU+1);
   h+=`<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px"><div class="grow"><div class="t" style="font-size:18px">${m==='course'?esc(DATA.courses[st.course[kind]]):m==='level'?'★'.repeat(st.level[kind]+1)+' '+esc(DATA.levels[st.level[kind]])+(word?' 단어':' 문장'):TOPIC_IC[st.topic[kind]]+' '+esc(DATA.topics[st.topic[kind]])}</div><div class="muted">${ids.length.toLocaleString()}개 중 ${learnedHere.toLocaleString()}개 배웠어요 · 자주 쓰는 순서</div></div><div class="t" style="font-size:22px;color:var(--mintD)">${Math.floor(learnedHere/ids.length*100)}%</div></div>`;
@@ -520,33 +540,38 @@ function homeView(kind){
   for(let u=from;u<=to;u++){
     const a=u*US*LS+1,b=Math.min(ids.length,(u+1)*US*LS);
     h+=`<div class="unit" style="background:var(${COLORS[u%6][0]})"><div class="grow"><b>${u+1}단원</b><small>${a.toLocaleString()}~${b.toLocaleString()}번째 ${word?'단어':'문장'}</small></div><div style="font-size:30px">${['🚀','🎈','🦖','⚽','🌈','🪁'][u%6]}</div></div><div class="path">`;
-    for(let l=u*US;l<Math.min(lessons.length,(u+1)*US);l++){
-      const done=l<cur||lessons[l].every(id=>it[id]),isCur=l===cur,lock=!done&&!isCur;
-      const x=ZIG[l%8];
-      const icon=done?'⭐':isCur?(word?'📖':'💬'):(l%US===US-1?'🎁':'🔒');
-      h+=`<div style="transform:translateX(${x}px);position:relative"><button class="node ${lock?'lock':''} ${isCur?'cur':''}" style="${cv(u)}" data-les="${l}" aria-label="레슨 ${l+1}">${isCur?'<span class="tip">시작!</span>':''}${icon}${done?'<span class="ck">✓</span>':''}</button></div>`;
-      if(isCur)h+=`<div style="position:relative;height:0;width:100%"><div class="side-bear" style="${x>0?'left:8px':'right:8px'};top:-100px">${bear('happy',88)}</div></div>`;
+    for(let g=u*SU;g<Math.min(nStages,(u+1)*SU);g++){
+      const ls=[g*SL,g*SL+1].filter(l=>l<lessons.length),dn=ls.filter(l=>lessons[l].every(id=>it[id])).length;
+      const done=dn===ls.length,isCur=!done&&g===curS,lock=!done&&!isCur,x=ZIG[g%8],sv=st.p.sst[kind+'|'+lessons[g*SL][0]]||0;
+      const icon=done?'⭐':isCur?(word?'📖':'💬'):(g%SU===SU-1?'🎁':'🔒');
+      h+=`<div style="transform:translateX(${x}px);position:relative;text-align:center"><button class="node ${lock?'lock':''} ${isCur?'cur':''}" style="${cv(u)}" data-stg="${g}" aria-label="스테이지 ${g+1}">${isCur?`<span class="tip">${dn?dn+'/'+ls.length:'시작!'}</span>`:''}${icon}${done?'<span class="ck">✓</span>':''}</button><div class="stg">${done&&sv?`<span class="sstar">${starStr(sv)}</span>`:`스테이지 ${g%SU+1}`}</div>${FR[g]?`<div class="frd ${isCur?'in':''}" style="${isCur?'':x>0?'right:calc(50% + 52px)':'left:calc(50% + 52px)'}">${FR[g].slice(0,3).map(u=>`<div class="fr">${avatar(u,26)}<span><b>${esc(u.name)}</b>${josa(u.name,'이','가')} 여기 도전 중이에요</span></div>`).join('')}${FR[g].length>3?`<div class="fr"><span>외 ${FR[g].length-3}명도 여기 있어요</span></div>`:''}</div>`:''}</div>`;
+      if(isCur)h+=`<div style="position:relative;height:0;width:100%"><div class="side-bear" style="${x>0?'left:8px':'right:8px'};top:-120px">${bear('happy',88)}</div></div>`;
     }
     h+='</div>';
   }
   if(cur>=lessons.length)h+=`<div class="card" style="text-align:center;margin-top:16px">${bear('wow',100)}<div class="t" style="font-size:20px">이 코스를 모두 배웠어요! 이제 복습으로 오래 기억해요.</div></div>`;
   on('[data-more]','click',el=>{st.showUnits[el.dataset.more]=(st.showUnits[el.dataset.more]||0)+3;render()});
-  on('[data-les]','click',el=>{const l=+el.dataset.les;if(l>cur&&!lessons[l].every(id=>it[id])){toast('앞의 레슨을 먼저 끝내면 열려요 🔒');return}lessonSheet(kind,lessons[l],l,l<cur||lessons[l].every(id=>it[id]))});
+  on('[data-stg]','click',el=>{const g=+el.dataset.stg,ls=[g*SL,g*SL+1].filter(l=>l<lessons.length),todo=ls.filter(l=>!lessons[l].every(id=>it[id]));
+    if(todo.length&&g>curS){toast('앞의 스테이지를 먼저 끝내면 열려요 🔒');return}
+    NEXT_CTX={lkey,kind,lessons,ls:todo.length?[todo[0]]:ls,g};
+    lessonSheet(kind,todo.length?lessons[todo[0]]:ls.flatMap(l=>lessons[l]),g,!todo.length,todo.length?ls.indexOf(todo[0])+1:0,ls.length)});
   h+=`<p class="muted" style="text-align:center;font-size:13px;margin-top:22px">🌐 크롬(Chrome)에 최적화되어 있어요</p>`;
   return h;
 }
-function lessonSheet(kind,ids,l,again){
+function lessonSheet(kind,ids,g,again,part,np){
   const word=kind==='word';
-  sheet(`<div class="row" style="margin-bottom:6px"><div class="grow"><div class="t" style="font-size:22px">레슨 ${l+1}</div><div class="muted">${word?'새 단어':'새 문장'} ${ids.length}개 · 약 2분</div></div>${bear(again?'happy':'normal',64)}</div>
+  sheet(`<div class="row" style="margin-bottom:6px"><div class="grow"><div class="t" style="font-size:22px">스테이지 ${g+1}${part&&np>1?` <small class="muted">(${part}/${np})</small>`:''}</div><div class="muted">${again?'다시 연습':word?'새 단어':'새 문장'} ${ids.length}개 · 약 ${again?4:2}분</div></div>${bear(again?'happy':'normal',64)}</div>
   <div class="wl">${ids.map(id=>{const x=word?W[id]:S[id];return `<div><span class="en">${word&&x[9]?esc(x[9])+' ':''}${esc(x[1])}</span><span class="muted" style="text-align:right">${st.p.it[id]?esc(x[2]):'?'}</span></div>`}).join('')}</div>
   <button class="btn" id="go">${again?'다시 연습하기':'시작하기'}</button>`);
   $('#go').onclick=()=>{closeSheet();startLesson(ids,again?'practice':'new')};
+  const sb=$('#sh');if(sb){const o=sb.onclick;sb.onclick=e=>{if(e.target===sb)NEXT_CTX=null;o&&o(e)}}
 }
 
 /* ========== 레슨 ========== */
 let L=null;
 function startLesson(ids,type){
-  L={ids,type,i:0,stage:0,queue:[],qi:0,wrong:new Set(),correct:0,total:0,start:Date.now(),timer:null,phase:type==='review'?'quiz':'learn'};
+  const ctx=type==='review'?null:NEXT_CTX;NEXT_CTX=null;
+  L={ctx,ids,type,i:0,stage:0,queue:[],qi:0,wrong:new Set(),correct:0,total:0,start:Date.now(),timer:null,phase:type==='review'?'quiz':'learn'};
   if(L.phase==='quiz')buildQueue();
   $('#layer').innerHTML=`<div class="lesson"><div class="in"><div class="lhead"><button class="x" id="lx" aria-label="그만하기">✕</button><div class="bar"><i id="lbar" style="width:0"></i></div></div><div class="lbody" id="lb"></div></div></div>`;
   $('#lx').onclick=()=>modal(`<div style="text-align:center">${bear('sad',90)}<div class="t" style="font-size:21px;margin:6px 0 14px">정말 그만할까요?<br><span class="muted">지금 레슨은 저장되지 않아요</span></div><button class="btn" id="mk">계속할래요!</button><button class="btn ghost" style="margin-top:12px" id="mq">그만하기</button></div>`,()=>{$('#mk').onclick=closeModal;$('#mq').onclick=()=>{closeModal();endLesson(false)}});
@@ -646,14 +671,30 @@ function endLesson(fin){
   p.xp[t]=(p.xp[t]||0)+xp;p.done[t]=(p.done[t]||0)+L.ids.length;p.lessons++;
   if(L.type==='review')p.reviews++;
   if(!L.wrong.size)p.perfect++;
+  let stg=null,lvUp=false;
+  if(L.ctx){const c=L.ctx,wf=L.wrong.size/L.ids.length;
+    for(const l of c.ls){const k=c.kind+'|'+c.lessons[l][0];p.lw[k]=Math.min(p.lw[k]??1,wf)}
+    const g=c.g,gl=[g*SL,g*SL+1].filter(l=>l<c.lessons.length);
+    if(gl.every(l=>c.lessons[l].every(id=>p.it[id]))){
+      const avg=gl.reduce((a,l)=>a+(p.lw[c.kind+'|'+c.lessons[l][0]]??.3),0)/gl.length,n=avg===0?3:avg<=.2?2:1,key=c.kind+'|'+c.lessons[g*SL][0],prev=p.sst[key]||0;
+      if(n>prev){p.stars=(p.stars||0)+n-prev;p.sst[key]=n}
+      stg={n:Math.max(n,prev),gain:Math.max(0,n-prev),first:!prev};
+      const u=Math.floor(g/SU),ul=[];for(let l=u*US;l<Math.min(c.lessons.length,(u+1)*US);l++)ul.push(l);
+      const uk=c.kind+'|'+c.lessons[u*US][0];
+      if(!p.ud[uk]&&ul.every(l=>c.lessons[l].every(id=>p.it[id]))){p.ud[uk]=1;p.level=(p.level||1)+1;lvUp=true}
+    }else stg={half:gl.indexOf(c.ls[0])+1,of:gl.length};
+    const fi=c.lessons.findIndex(l=>l.some(id=>!p.it[id]));p.pos=p.pos||{};p.pos[c.lkey]=fi<0?-1:Math.floor(fi/SL);
+  }
   const before=p.last;
   if(p.last!==t){p.streak=p.last===t-1?p.streak+1:1;p.last=t;p.best=Math.max(p.best,p.streak)}
   if(p.done[t]>=p.goal&&p.done[t]-L.ids.length<p.goal)p.goalDays++;
-  const newB=checkBadges();save();
+  const newB=checkBadges();save();Back.flush();
   const acc=L.total?Math.round(L.correct/L.total*100):100;
-  $('#lb').innerHTML=`<div class="done">${bear('wow',140)}<h2>${L.wrong.size?'레슨 완료!':'완벽해요! 하나도 안 틀렸어!'}</h2>
+  $('#lb').innerHTML=`<div class="done">${bear('wow',140)}<h2>${stg&&stg.n?'스테이지 완료!':L.wrong.size?'레슨 완료!':'완벽해요! 하나도 안 틀렸어!'}</h2>
+  ${stg&&stg.n?`<div class="bigstar pop">${starStr(stg.n)}</div><div class="muted" style="margin-bottom:6px">${stg.gain?`별 ${stg.gain}개를 모았어요! (모은 별 ${p.stars}개)`:'이미 받은 별이 더 많아요. 다시 도전해 볼까요?'}</div>`:stg&&stg.half?`<div class="muted" style="margin-bottom:6px">스테이지 절반 완료! (${stg.half}/${stg.of}) 하나만 더 하면 별을 받아요 ⭐</div>`:''}
+  ${lvUp?`<div class="card pop lvup"><div style="font-size:14px">단원을 모두 끝냈어요!</div><div class="t" style="font-size:28px">레벨 업! Lv.${p.level}</div><div class="t" style="font-size:18px">${titleOf(p.level)[1]} ${titleOf(p.level)[2]}</div><div class="muted">${chName()}가 정말 자랑스러워해요!</div></div>`:''}
   <div class="muted" style="font-size:16px">${before!==t?`🔥 ${p.streak}일 연속 공부 중이에요!`:pick(PRAISE)+' '+chName()+'가 응원해요'}</div>
-  <div class="sgrid"><div class="sbox" style="--c:var(--lemon)"><b>경험치</b><span>+${xp}</span></div><div class="sbox" style="--c:var(--mint)"><b>정확도</b><span>${acc}%</span></div><div class="sbox" style="--c:var(--sky)"><b>걸린 시간</b><span>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</span></div></div>
+  <div class="sgrid"><div class="sbox" style="--c:var(--lemon)"><b>모은 별</b><span>⭐ ${p.stars||0}</span></div><div class="sbox" style="--c:var(--mint)"><b>정확도</b><span>${acc}%</span></div><div class="sbox" style="--c:var(--sky)"><b>걸린 시간</b><span>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</span></div></div>
   ${newB.length?`<div class="card pop" style="width:100%;margin-bottom:14px"><div class="t" style="font-size:18px">새 배지를 받았어요!</div><div style="font-size:40px">${newB.map(b=>esc(b[1])).join(' ')}</div><div class="muted">${newB.map(b=>esc(b[2])).join(', ')}</div></div>`:''}
   <button class="btn" id="fin" style="margin-top:auto">계속하기</button></div>`;
   $('#lbar').style.width='100%';confetti();
@@ -689,13 +730,13 @@ function reviewView(){
 /* ========== 화면: 순위 ========== */
 function rankView(){
   const by=st.rankBy||'learned',t=today();
-  const rows=ROSTER.map(u=>{const s=uStats(u);return {u,s,v:s[by]}}).sort((a,b)=>b.v-a.v||b.s.week-a.s.week||b.s.learned-a.s.learned);
+  const rows=ROSTER.map(u=>{const s=uStats(u);return {u,s,v:s[by]}}).sort((a,b)=>b.v-a.v||b.s.stars-a.s.stars||b.s.learned-a.s.learned);
   on('[data-rb]','click',el=>{st.rankBy=el.dataset.rb;render()});
-  const unit={learned:'개',mastered:'개',streak:'일',week:'XP'}[by];
+  const unit={learned:'개',mastered:'개',streak:'일',stars:'개'}[by];
   return `<div style="text-align:center">${bear('wow',96)}<div class="t" style="font-size:26px">가족·친구 순위판</div><div class="muted" style="margin-bottom:12px">누가 제일 열심히 했을까?</div></div>
-  <div class="seg" style="margin-bottom:14px">${[['learned','배운 것'],['mastered','외운 것'],['streak','연속일'],['week','이번 주 XP']].map(x=>`<button class="${by===x[0]?'on':''}" data-rb="${x[0]}">${x[1]}</button>`).join('')}</div>
-  <div class="card" style="padding:8px">${rows.map((r,i)=>`<div class="lb-row ${r.u.id===st.user.id?'me':''}"><div class="rank ${i<3?'r'+(i+1):''}">${i<3?['🥇','🥈','🥉'][i]:i+1}</div>${avatar(r.u)}<div class="grow t" style="font-size:18px">${esc(r.u.name)}</div><div class="t" style="font-size:20px">${r.v.toLocaleString()}<small class="muted"> ${unit}</small></div></div>`).join('')}</div>
-  <p class="muted">${{learned:'배운 것: 레슨에서 한 번이라도 배운 단어·문장 수예요. 레슨을 끝내면 바로 올라가요.',mastered:'외운 것: 다음 날 복습과 3일 뒤 복습을 모두 맞힌 단어·문장 수예요.',streak:'연속일: 하루도 빠지지 않고 공부한 날 수예요. 하루 쉬면 0부터 다시 세요.',week:'이번 주 XP: 최근 7일 동안 레슨·복습으로 받은 점수예요. 레슨 하나에 10점 + 맞힌 문제 수, 다 맞히면 5점 더.'}[by]} 점수가 같으면 이번 주 XP가 높은 사람이 위예요.</p>`;
+  <div class="seg" style="margin-bottom:14px">${[['learned','배운 것'],['mastered','외운 것'],['streak','연속일'],['stars','⭐ 별']].map(x=>`<button class="${by===x[0]?'on':''}" data-rb="${x[0]}">${x[1]}</button>`).join('')}</div>
+  <div class="card" style="padding:8px">${rows.map((r,i)=>`<div class="lb-row ${r.u.id===st.user.id?'me':''}"><div class="rank ${i<3?'r'+(i+1):''}">${i<3?['🥇','🥈','🥉'][i]:i+1}</div>${avatar(r.u)}<div class="grow"><div class="t" style="font-size:18px">${esc(r.u.name)}</div><small class="muted">${lvText(r.s.level)}</small></div><div class="t" style="font-size:20px">${r.v.toLocaleString()}<small class="muted"> ${unit}</small></div></div>`).join('')}</div>
+  <p class="muted">${{learned:'배운 것: 레슨에서 한 번이라도 배운 단어·문장 수예요. 레슨을 끝내면 바로 올라가요.',mastered:'외운 것: 다음 날 복습과 3일 뒤 복습을 모두 맞힌 단어·문장 수예요.',streak:'연속일: 하루도 빠지지 않고 공부한 날 수예요. 하루 쉬면 0부터 다시 세요.',stars:'별: 스테이지(10개)를 끝낼 때 받아요. 다 맞히면 ★★★, 2개 이하로 틀리면 ★★, 그 밖은 ★. 다시 연습해서 더 많이 받으면 늘어나요. 단원(5스테이지)을 끝내면 레벨이 올라요.'}[by]} 점수가 같으면 별이 많은 사람이 위예요.</p>`;
 }
 
 /* ========== 화면: 나 ========== */
@@ -716,7 +757,7 @@ function meView(){
   on('#out','click',async()=>{await Back.logout();st.user=null;loginSel=null;curCh='wordy';render()});
   on('#adm','click',()=>{st.admin=true;render()});
   const seg=(attr,vals,cur,fmt)=>`<div class="seg">${vals.map(v=>`<button class="${cur===v?'on':''}" data-${attr}="${v}">${fmt(v)}</button>`).join('')}</div>`;
-  return `<div class="card row">${avatar(st.user,64)}<div class="grow"><div class="t" style="font-size:24px">${esc(st.user.name)}</div><div class="muted">배운 ${s.learned.toLocaleString()}개 · 외운 ${s.mastered.toLocaleString()}개 · 최고 ${p.best}일 연속</div></div></div>
+  return `<div class="card row">${avatar(st.user,64)}<div class="grow"><div class="t" style="font-size:24px">${esc(st.user.name)}</div><div class="lvchip">${lvText(p.level||1)} · ⭐ ${p.stars||0}</div><div class="muted">배운 ${s.learned.toLocaleString()}개 · 외운 ${s.mastered.toLocaleString()}개 · 최고 ${p.best}일 연속</div></div></div>
   ${st.user.admin?`<button class="btn lav" id="adm" style="margin-top:14px;background:var(--lav);box-shadow:0 5px 0 var(--lavD)">👑 관리자 화면<span class="bsub">계정 만들기 · 진도 보기</span></button>`:''}
   <div class="h2" style="margin-top:20px">내 캐릭터 <span class="muted" style="font-family:'Gowun Dodum';font-size:14px">공부할 때 응원해 줘요</span></div>
   <div class="chgrid">${CHARS.map(c=>`<button class="chc ${chOf(st.user)===c[0]?'on':''}" data-ch="${c[0]}"><img src="img/${c[0]}.webp" alt="">${c[1]}<small>${c[2]}<br>${c[3]}</small></button>`).join('')}</div>
@@ -725,7 +766,7 @@ function meView(){
   <div class="h2" style="margin-top:22px">설정</div>
   <div class="card" style="display:grid;gap:14px">
    <div><label class="lb">카드 넘어가는 간격</label>${seg('gap',[.5,1,2],p.gap,v=>v+'초')}</div>
-   <div><label class="lb">하루 목표 (단어·문장 수)</label>${seg('goal',[5,10,20,30],p.goal,v=>v+'개')}</div>
+   <div><label class="lb">하루 목표 (10개 = 1스테이지)</label>${seg('goal',[5,10,20,30],p.goal,v=>v+'개')}</div>
    <div><label class="lb">발음 목소리 (원어민 영어 목소리만 보여요)</label>${(pickVoice(),enVoices.length)?`<div class="vlist">${enVoices.slice(0,6).map(v=>`<button class="vopt ${voice&&voice.name===v.name?'on':''}" data-voice="${esc(v.name)}"><span class="grow">${esc(v.name.replace(/Microsoft |Google /,''))}<br><span class="muted">${/GB/i.test(v.lang)?'영국':/AU/i.test(v.lang)?'호주':/US/i.test(v.lang)?'미국':esc(v.lang)} 영어</span></span><span class="spk" style="width:38px;height:38px;font-size:16px">🔊</span></button>`).join('')}</div>`:!HAS_TTS?`<div class="warn">지금 열린 화면(앱 안 미리보기)에서는 소리를 낼 수 없어요. 크롬 브라우저에서 열면 발음이 나와요.</div>`:`<div class="warn">이 기기에는 영어 목소리가 없어서 한국어 목소리로 읽고 있어요.<br><b>안드로이드:</b> 설정 → 일반(또는 접근성) → 텍스트 음성 변환 → Google 엔진 톱니바퀴 → 음성 데이터 설치 → 영어(미국) 받기<br><b>PC:</b> 크롬이나 엣지 최신 버전을 쓰면 원어민 목소리가 들어 있어요.</div>`}</div>
    <div><label class="lb">발음 속도</label>${seg('rate',[.7,.9,1.05],p.rate,v=>({0.7:'천천히',0.9:'보통',1.05:'빠르게'})[v])}</div>
   </div>
