@@ -37,7 +37,8 @@ input{font:inherit;font-size:17px}
 .nav button .ic{font-size:24px;line-height:1.1;filter:grayscale(.5);opacity:.75}
 .nav button.on{background:#E8F0FC;color:var(--pinkD);box-shadow:inset 0 0 0 2px #AFC8EF}
 .nav button.on .ic{filter:none;opacity:1}
-.btn{display:block;width:100%;padding:14px 16px;border-radius:18px;font-family:'Jua';font-size:19px;letter-spacing:.5px;color:#fff;background:var(--pink);box-shadow:0 5px 0 var(--pinkD);transition:transform .08s,box-shadow .08s;min-height:52px}
+.bsub{display:block;font-size:14px;opacity:.85;margin-top:2px;letter-spacing:0}
+.btn{white-space:normal;display:block;width:100%;padding:14px 16px;border-radius:18px;font-family:'Jua';font-size:19px;letter-spacing:.5px;color:#fff;background:var(--pink);box-shadow:0 5px 0 var(--pinkD);transition:transform .08s,box-shadow .08s;min-height:52px}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pinkD)}
 .btn.mint{background:var(--mint);box-shadow:0 5px 0 var(--mintD)}
 .btn.red{background:var(--red);box-shadow:0 5px 0 var(--redD)}
@@ -716,7 +717,7 @@ function meView(){
   on('#adm','click',()=>{st.admin=true;render()});
   const seg=(attr,vals,cur,fmt)=>`<div class="seg">${vals.map(v=>`<button class="${cur===v?'on':''}" data-${attr}="${v}">${fmt(v)}</button>`).join('')}</div>`;
   return `<div class="card row">${avatar(st.user,64)}<div class="grow"><div class="t" style="font-size:24px">${esc(st.user.name)}</div><div class="muted">배운 ${s.learned.toLocaleString()}개 · 외운 ${s.mastered.toLocaleString()}개 · 최고 ${p.best}일 연속</div></div></div>
-  ${st.user.admin?`<button class="btn lav" id="adm" style="margin-top:14px;background:var(--lav);box-shadow:0 5px 0 var(--lavD)">👑 관리자 화면 (계정 만들기·진도 보기)</button>`:''}
+  ${st.user.admin?`<button class="btn lav" id="adm" style="margin-top:14px;background:var(--lav);box-shadow:0 5px 0 var(--lavD)">👑 관리자 화면<span class="bsub">계정 만들기 · 진도 보기</span></button>`:''}
   <div class="h2" style="margin-top:20px">내 캐릭터 <span class="muted" style="font-family:'Gowun Dodum';font-size:14px">공부할 때 응원해 줘요</span></div>
   <div class="chgrid">${CHARS.map(c=>`<button class="chc ${chOf(st.user)===c[0]?'on':''}" data-ch="${c[0]}"><img src="img/${c[0]}.webp" alt="">${c[1]}<small>${c[2]}<br>${c[3]}</small></button>`).join('')}</div>
   <div class="h2" style="margin-top:20px">내 배지</div>
@@ -728,9 +729,9 @@ function meView(){
    <div><label class="lb">발음 목소리 (원어민 영어 목소리만 보여요)</label>${(pickVoice(),enVoices.length)?`<div class="vlist">${enVoices.slice(0,6).map(v=>`<button class="vopt ${voice&&voice.name===v.name?'on':''}" data-voice="${esc(v.name)}"><span class="grow">${esc(v.name.replace(/Microsoft |Google /,''))}<br><span class="muted">${/GB/i.test(v.lang)?'영국':/AU/i.test(v.lang)?'호주':/US/i.test(v.lang)?'미국':esc(v.lang)} 영어</span></span><span class="spk" style="width:38px;height:38px;font-size:16px">🔊</span></button>`).join('')}</div>`:!HAS_TTS?`<div class="warn">지금 열린 화면(앱 안 미리보기)에서는 소리를 낼 수 없어요. 크롬 브라우저에서 열면 발음이 나와요.</div>`:`<div class="warn">이 기기에는 영어 목소리가 없어서 한국어 목소리로 읽고 있어요.<br><b>안드로이드:</b> 설정 → 일반(또는 접근성) → 텍스트 음성 변환 → Google 엔진 톱니바퀴 → 음성 데이터 설치 → 영어(미국) 받기<br><b>PC:</b> 크롬이나 엣지 최신 버전을 쓰면 원어민 목소리가 들어 있어요.</div>`}</div>
    <div><label class="lb">발음 속도</label>${seg('rate',[.7,.9,1.05],p.rate,v=>({0.7:'천천히',0.9:'보통',1.05:'빠르게'})[v])}</div>
   </div>
-  <button class="btn sky" id="shortcut" style="margin-top:18px">📲 바로가기 만들기 (홈 화면·바탕화면)</button><div class="muted" style="text-align:center;font-size:13px;margin-top:6px">🌐 크롬(Chrome)에 최적화되어 있어요. 크롬에서 만들면 가장 잘 돼요.</div>
+  <button class="btn sky" id="shortcut" style="margin-top:18px">📲 바로가기 만들기<span class="bsub">홈 화면 · 바탕화면에 아이콘</span></button><div class="muted" style="text-align:center;font-size:13px;margin-top:6px">🌐 크롬(Chrome)에 최적화되어 있어요. 크롬에서 만들면 가장 잘 돼요.</div>
   <button class="btn ghost" id="mypw" style="margin-top:14px">🔑 내 비밀번호 바꾸기</button>
-  <button class="btn ghost" id="out" style="margin-top:14px">로그아웃 (다른 사람으로 바꾸기)</button>`;
+  <button class="btn ghost" id="out" style="margin-top:14px">로그아웃<span class="bsub">다른 사람으로 바꾸기</span></button>`;
 }
 
 /* ========== 화면: 관리자 ========== */
