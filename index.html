@@ -470,7 +470,7 @@ function renderLogin(){
     try{const u=await Back.setupAdmin(a);needSetup=false;toast('관리자 계정을 만들었어요 🎉');await enter(u)}
     catch(x){if(x.code==='auth/email-already-in-use'){needSetup=false;renderLogin();toast('관리자 계정이 이미 있어요. 로그인해 주세요.')}else err('#serr',sf,'만들지 못했어요: '+(x.code||x.message))}};
 }
-async function enter(u){st.user=u;curCh=chOf(u);st.p=Object.assign(blankProg(),await Back.loadProg(u));pickVoice();st.tab='word';try{await Back.roster()}catch(e){}st.user=ROSTER.find(x=>x.id===u.id)||u;render()}
+async function enter(u){st.user=u;curCh=chOf(u);st.p=Object.assign(blankProg(),await Back.loadProg(u));if(st.p.dailyV!==2){st.p.daily={};st.p.dailyV=2;save()}/* 샘플 3문장 기록은 지우고 Day 1부터 */pickVoice();st.tab='word';try{await Back.roster()}catch(e){}st.user=ROSTER.find(x=>x.id===u.id)||u;render()}
 
 /* ========== 공통 틀 ========== */
 function ring(v,max){const r=12,c=2*Math.PI*r,f=Math.min(1,v/max);return `<svg class="ring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${r}" fill="none" stroke="#E3EEF0" stroke-width="5"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${f>=1?'#57B142':'#3D6FCB'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 15 15)"/></svg>`}
