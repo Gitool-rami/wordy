@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // 관리자 = 성은 (앱 안에서 이름 '성은'으로 만든 계정)
+    function isAdmin() { return signedIn() && request.auth.token.email == 'uec84b1ec9d80@wordy-family.app'; }
+
+    // 처음 설정을 했는지 표시 (누구나 읽기, 관리자만 쓰기)
+    match /meta/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    // 계정 정보: 로그인한 사람은 모두 읽기(순위판), 만들기·삭제는 관리자만,
+    // 본인은 캐릭터(ch)와 학습 요약(sum)만 바꿀 수 있음
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ch', 'sum']));
+    }
+    // 학습 기록: 본인과 관리자만
+    match /progress/{uid} {
+      allow read, write: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+    // 비밀번호 바꾸기·삭제용 기록: 관리자만
+    match /pins/{uid} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
