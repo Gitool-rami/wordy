@@ -428,10 +428,12 @@ function renderLogin(){
   ${needSetup?`<form id="sf" class="card pop" style="margin-top:18px"><div class="t" style="font-size:20px;margin-bottom:4px">처음 설정 (관리자 ${esc(ADMIN_NAME)})</div><p class="muted" style="margin:0 0 6px">관리자 ${esc(ADMIN_NAME)}님이 쓸 비밀번호를 정해 주세요. 이 비밀번호로 가족과 친구 계정을 만들어요.</p><label class="lb" for="sp">관리자 비밀번호</label><input class="field" id="sp" type="password" autocomplete="new-password"><label class="lb" for="sp2">한 번 더</label><input class="field" id="sp2" type="password" autocomplete="new-password"><div id="serr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn">관리자 계정 만들기</button></form>`:`
   <div class="login-tiles" style="margin:20px 0 16px">${us.map(u=>{const key=USE_FB?u.name:u.id;return `<button class="ltile ${loginSel===key?'on':''}" data-u="${esc(key)}">${avatar(u,60)}${esc(u.name)}</button>`}).join('')}${USE_FB?`<button class="ltile ${loginSel==='__new'?'on':''}" data-u="__new"><div class="av" style="width:60px;height:60px;display:grid;place-items:center;font-size:30px">＋</div>${us.length?'다른 사람':'이름 넣기'}</button>`:''}</div>
   ${showForm?`<form id="lf" class="card pop">${USE_FB&&!sel?`<label class="lb" for="ln">이름</label><input class="field" id="ln" autocomplete="username" maxlength="12">`:''}<label class="lb" for="pw">비밀번호</label><input class="field" id="pw" type="password" autocomplete="current-password"><div id="lerr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn" id="lbtn">들어가기</button></form>`:''}
+  ${isStandalone()?'':`<p style="text-align:center;margin-top:14px"><button class="minibtn" id="lshort">📲 바로가기 만들기</button></p>`}
   ${USE_FB&&!us.length?`<p style="text-align:center;margin-top:18px"><button class="minibtn" id="gosetup">처음 설정하기 (관리자)</button></p>`:''}
   ${USE_FB?'':`<div class="note">미리보기용 계정: <b>성은</b> (관리자, 비밀번호 1234). 예시 친구 두 명은 순위판을 보여 주려고 넣은 가짜 계정이에요. 관리자 화면에서 지울 수 있어요.</div>`}`}
   </div>`;
   document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{loginSel=b.dataset.u;renderLogin();setTimeout(()=>{const f=$('#ln')||$('#pw');f&&f.focus()},50)});
+  if($('#lshort'))$('#lshort').onclick=makeShortcut;
   if($('#gosetup'))$('#gosetup').onclick=()=>{needSetup=true;renderLogin()};
   const err=(id,f,m)=>{$(id).textContent=m;f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')};
   const f=$('#lf');if(f)f.onsubmit=async e=>{e.preventDefault();const name=sel?sel.name:($('#ln')?$('#ln').value.trim():'');const pin=$('#pw').value;
@@ -700,6 +702,7 @@ function meView(){
   on('[data-voice]','click',el=>{p.voice=el.dataset.voice;save();pickVoice();speak('Hello! Nice to meet you. This is my voice.');render()});
   on('[data-rate]','click',el=>{p.rate=+el.dataset.rate;save();speak('Hello! Nice to meet you.');render()});
   on('[data-ch]','click',async el=>{const ch=el.dataset.ch;try{await Back.setCh(ch)}catch(e){toast('저장하지 못했어요');return}st.user=Object.assign({},st.user,{ch});const r=ROSTER.find(x=>x.id===st.user.id);if(r)r.ch=ch;curCh=chOf(st.user);toast(`${CH[curCh][1]}와 함께 공부해요!`);render()});
+  on('#shortcut','click',makeShortcut);
   on('#mypw','click',()=>modal(`<div class="t" style="font-size:21px;margin-bottom:8px">내 비밀번호 바꾸기</div><label class="lb" for="op">지금 비밀번호</label><input class="field" id="op" type="password" autocomplete="current-password"><label class="lb" for="n1">새 비밀번호</label><input class="field" id="n1" type="password" autocomplete="new-password"><label class="lb" for="n2">새 비밀번호 한 번 더</label><input class="field" id="n2" type="password" autocomplete="new-password"><div id="perr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn" id="pok">바꾸기</button><button class="btn ghost" style="margin-top:10px" id="pno">취소</button>`,()=>{
     $('#pno').onclick=closeModal;
     $('#pok').onclick=async()=>{const o=$('#op').value,a=$('#n1').value,b=$('#n2').value,e=m=>{$('#perr').textContent=m};
@@ -722,7 +725,8 @@ function meView(){
    <div><label class="lb">발음 목소리 (원어민 영어 목소리만 보여요)</label>${(pickVoice(),enVoices.length)?`<div class="vlist">${enVoices.slice(0,6).map(v=>`<button class="vopt ${voice&&voice.name===v.name?'on':''}" data-voice="${esc(v.name)}"><span class="grow">${esc(v.name.replace(/Microsoft |Google /,''))}<br><span class="muted">${/GB/i.test(v.lang)?'영국':/AU/i.test(v.lang)?'호주':/US/i.test(v.lang)?'미국':esc(v.lang)} 영어</span></span><span class="spk" style="width:38px;height:38px;font-size:16px">🔊</span></button>`).join('')}</div>`:!HAS_TTS?`<div class="warn">지금 열린 화면(앱 안 미리보기)에서는 소리를 낼 수 없어요. 크롬 브라우저에서 열면 발음이 나와요.</div>`:`<div class="warn">이 기기에는 영어 목소리가 없어서 한국어 목소리로 읽고 있어요.<br><b>안드로이드:</b> 설정 → 일반(또는 접근성) → 텍스트 음성 변환 → Google 엔진 톱니바퀴 → 음성 데이터 설치 → 영어(미국) 받기<br><b>PC:</b> 크롬이나 엣지 최신 버전을 쓰면 원어민 목소리가 들어 있어요.</div>`}</div>
    <div><label class="lb">발음 속도</label>${seg('rate',[.7,.9,1.05],p.rate,v=>({0.7:'천천히',0.9:'보통',1.05:'빠르게'})[v])}</div>
   </div>
-  <button class="btn ghost" id="mypw" style="margin-top:18px">🔑 내 비밀번호 바꾸기</button>
+  <button class="btn sky" id="shortcut" style="margin-top:18px">📲 바로가기 만들기 (홈 화면·바탕화면)</button>
+  <button class="btn ghost" id="mypw" style="margin-top:14px">🔑 내 비밀번호 바꾸기</button>
   <button class="btn ghost" id="out" style="margin-top:14px">로그아웃 (다른 사람으로 바꾸기)</button>`;
 }
 
@@ -755,6 +759,26 @@ function adminView(){
   <div class="h2" style="margin-top:20px">계정 ${us.length}개</div>
   <div class="ulist">${us.map(u=>{const s=uStats(u);return `<div class="card urow"><div class="row">${avatar(u)}<div class="grow"><div class="t" style="font-size:19px">${esc(u.name)} ${u.admin?'<span class="guess" style="background:#EEE8FF;color:#6A55C8">관리자</span>':''}</div><div class="muted">배운 ${s.learned} · 외운 ${s.mastered} · 🔥${s.streak}일</div></div></div>
    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="minibtn" data-see="${esc(u.id)}">📊 진도 보기</button><button class="minibtn" data-pw="${esc(u.id)}">🔑 비번 바꾸기</button>${u.admin?'':`<button class="minibtn danger" data-del="${esc(u.id)}">🗑 삭제</button>`}</div></div>`}).join('')}</div>`;
+}
+
+/* ========== 바로가기(홈 화면 앱) ========== */
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+window.addEventListener('appinstalled',()=>{installEvt=null;toast('바로가기를 만들었어요! 🎉')});
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&USE_FB)navigator.serviceWorker.register('sw.js')}catch(e){}
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+async function makeShortcut(){
+  if(isStandalone()){toast('이미 바로가기 앱으로 열려 있어요 😊');return}
+  if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;return}
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),sam=/SamsungBrowser/.test(ua),and=/Android/.test(ua),edge=/Edg\//.test(ua),kakao=/KAKAOTALK|NAVER|Instagram|FBAN/.test(ua);
+  let steps;
+  if(kakao)steps=['지금은 다른 앱 안에서 열려 있어요.','오른쪽 위(또는 아래) ⋮ 메뉴에서 <b>다른 브라우저로 열기</b>(크롬)를 누른 뒤, 거기서 이 버튼을 다시 눌러 주세요.'];
+  else if(ios)steps=['아래(아이패드는 위) 가운데의 <b>공유 버튼</b>(네모에 위 화살표)을 눌러요.','목록을 내려서 <b>홈 화면에 추가</b>를 눌러요.','오른쪽 위 <b>추가</b>를 누르면 워디 아이콘이 생겨요.'];
+  else if(sam)steps=['아래쪽 <b>≡ 메뉴</b>를 눌러요.','<b>현재 페이지 추가</b> → <b>홈 화면</b>을 눌러요.','<b>추가</b>를 누르면 워디 아이콘이 생겨요.'];
+  else if(and)steps=['오른쪽 위 <b>⋮</b> 를 눌러요.','<b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)를 눌러요.','<b>설치</b> 또는 <b>추가</b>를 누르면 워디 아이콘이 생겨요.'];
+  else if(edge)steps=['오른쪽 위 <b>…</b> 를 눌러요.','<b>앱</b> → <b>이 사이트를 앱으로 설치</b>를 눌러요.','<b>설치</b>를 누르면 바탕화면과 시작 메뉴에 워디가 생겨요.'];
+  else steps=['주소창 오른쪽 끝의 <b>설치 아이콘</b>(모니터에 아래 화살표)을 눌러요. 안 보이면 오른쪽 위 <b>⋮</b> → <b>전송, 저장 및 공유</b> → <b>페이지를 앱으로 설치</b>(또는 <b>바로가기 만들기</b>)를 눌러요.','<b>설치</b>를 누르면 바탕화면에 워디가 생겨요.'];
+  modal(`<div style="text-align:center">${bear('go',100)}</div><div class="t" style="font-size:21px;margin:6px 0 10px;text-align:center">바로가기 만들기</div><ol style="padding-left:20px;margin:0 0 16px;line-height:1.7">${steps.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn" id="scok">알겠어요</button>`,()=>{$('#scok').onclick=closeModal});
 }
 
 /* ========== 팝업 도구 ========== */
