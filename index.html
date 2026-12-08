@@ -362,7 +362,7 @@ const Back={
   async progOf(u){if(!USE_FB)return DB.prog(u.id);const d=await F.getDoc(F.doc(fdb,'progress',u.id));let p={};try{p=JSON.parse(d.data()?.data||'{}')}catch(e){}return Object.assign(blankProg(),p)}
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Back.flush()});
-async function refreshRoster(){try{await Back.roster();if(st.user&&!L&&['rank','me','word','sent','review'].includes(st.tab))render()}catch(e){}}
+async function refreshRoster(){try{await Back.flush();await Back.roster();if(st.user&&!L&&['rank','me','word','sent','review'].includes(st.tab))render()}catch(e){}}
 
 /* ========== 데이터 ========== */
 let DATA,W={},S={},WORD_COURSES=[],SENT_COURSES=[];
@@ -478,11 +478,11 @@ function render(){
 }
 function rightPanel(){
   const p=st.p,s=stats(p),t=today(),alive=p.last>=t-1;
-  const rows=ROSTER.map(u=>({u,v:uStats(u).mastered})).sort((a,b)=>b.v-a.v).slice(0,5);
+  const rows=ROSTER.map(u=>({u,s:uStats(u)})).map(r=>(r.v=r.s.learned,r)).sort((a,b)=>b.v-a.v||b.s.week-a.s.week).slice(0,5);
   return `<aside class="rp"><div class="card" style="text-align:center">${bear(s.todayCount>=p.goal?'wow':'happy',90)}<div class="t" style="font-size:20px">${s.todayCount>=p.goal?'오늘 목표 달성!':'오늘 목표까지 '+(p.goal-s.todayCount)+'개'}</div>
   <div class="bar" style="margin:10px 0 4px"><i style="width:${Math.min(100,s.todayCount/p.goal*100)}%"></i></div><div class="muted">${s.todayCount}/${p.goal}개 · 🔥 ${alive?p.streak:0}일 연속</div></div>
   <div class="card"><div class="t" style="font-size:18px;margin-bottom:6px">복습</div><div class="muted" style="margin-bottom:10px">오늘 복습할 것 ${s.due}개</div><button class="btn sky" data-tab="review" ${s.due?'':'disabled'}>복습하러 가기</button></div>
-  <div class="card"><div class="t" style="font-size:18px;margin-bottom:6px">순위 (외운 단어)</div>${rows.map((r,i)=>`<div class="row" style="padding:6px 0"><span class="rank" style="font-size:16px">${i+1}</span>${avatar(r.u,34)}<span class="grow t" style="${r.u.id===st.user.id?'color:var(--pinkD)':''}">${esc(r.u.name)}</span><b class="t">${r.v}</b></div>`).join('')}</div></aside>`;
+  <div class="card"><div class="t" style="font-size:18px;margin-bottom:6px">순위 (배운 것)</div>${rows.map((r,i)=>`<div class="row" style="padding:6px 0"><span class="rank" style="font-size:16px">${i+1}</span>${avatar(r.u,34)}<span class="grow t" style="${r.u.id===st.user.id?'color:var(--pinkD)':''}">${esc(r.u.name)}</span><b class="t">${r.v}</b></div>`).join('')}</div></aside>`;
 }
 document.addEventListener('wheel',e=>{const c=e.target.closest&&e.target.closest('.chips');if(c&&c.scrollWidth>c.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){c.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 let drag=null;document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.chips');if(c&&e.pointerType==='mouse'&&c.scrollWidth>c.clientWidth)drag={c,x:e.clientX,l:c.scrollLeft,m:0}});
@@ -688,14 +688,14 @@ function reviewView(){
 
 /* ========== 화면: 순위 ========== */
 function rankView(){
-  const by=st.rankBy||'mastered',t=today();
-  const rows=ROSTER.map(u=>{const s=uStats(u);return {u,v:by==='mastered'?s.mastered:by==='streak'?s.streak:s.week}}).sort((a,b)=>b.v-a.v);
+  const by=st.rankBy||'learned',t=today();
+  const rows=ROSTER.map(u=>{const s=uStats(u);return {u,s,v:s[by]}}).sort((a,b)=>b.v-a.v||b.s.week-a.s.week||b.s.learned-a.s.learned);
   on('[data-rb]','click',el=>{st.rankBy=el.dataset.rb;render()});
-  const unit={mastered:'개',streak:'일',week:'XP'}[by];
+  const unit={learned:'개',mastered:'개',streak:'일',week:'XP'}[by];
   return `<div style="text-align:center">${bear('wow',96)}<div class="t" style="font-size:26px">가족·친구 순위판</div><div class="muted" style="margin-bottom:12px">누가 제일 열심히 했을까?</div></div>
-  <div class="seg" style="margin-bottom:14px">${[['mastered','외운 단어'],['streak','연속일'],['week','이번 주 XP']].map(x=>`<button class="${by===x[0]?'on':''}" data-rb="${x[0]}">${x[1]}</button>`).join('')}</div>
+  <div class="seg" style="margin-bottom:14px">${[['learned','배운 것'],['mastered','외운 것'],['streak','연속일'],['week','이번 주 XP']].map(x=>`<button class="${by===x[0]?'on':''}" data-rb="${x[0]}">${x[1]}</button>`).join('')}</div>
   <div class="card" style="padding:8px">${rows.map((r,i)=>`<div class="lb-row ${r.u.id===st.user.id?'me':''}"><div class="rank ${i<3?'r'+(i+1):''}">${i<3?['🥇','🥈','🥉'][i]:i+1}</div>${avatar(r.u)}<div class="grow t" style="font-size:18px">${esc(r.u.name)}</div><div class="t" style="font-size:20px">${r.v.toLocaleString()}<small class="muted"> ${unit}</small></div></div>`).join('')}</div>
-  <p class="muted">외운 단어는 3일 뒤 복습까지 맞힌 단어예요. <span class="guess">추측</span></p>`;
+  <p class="muted">${{learned:'배운 것: 레슨에서 한 번이라도 배운 단어·문장 수예요. 레슨을 끝내면 바로 올라가요.',mastered:'외운 것: 다음 날 복습과 3일 뒤 복습을 모두 맞힌 단어·문장 수예요.',streak:'연속일: 하루도 빠지지 않고 공부한 날 수예요. 하루 쉬면 0부터 다시 세요.',week:'이번 주 XP: 최근 7일 동안 레슨·복습으로 받은 점수예요. 레슨 하나에 10점 + 맞힌 문제 수, 다 맞히면 5점 더.'}[by]} 점수가 같으면 이번 주 XP가 높은 사람이 위예요.</p>`;
 }
 
 /* ========== 화면: 나 ========== */
