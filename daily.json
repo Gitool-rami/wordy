@@ -1,0 +1,17 @@
+{"course":"하루 1문장 원어민 따라잡기","stages":[{"id":1,"name":"뼈대 완성","locked":false},{"id":2,"name":"근육 만들기","locked":true},{"id":3,"name":"네이티브","locked":true}],
+"days":[
+{"id":"d008","day":8,"stage":1,"situation":"집","emoji":"🏠","pattern":"I want to ___.","pattern_ko":"~하고 싶어.","example_en":"I want to play outside.","example_ko":"밖에서 놀고 싶어.","scene":"토요일 아침, 워디와 디노",
+"dialogue":[{"who":"Dino","en":"What do you want to do today?","ko":"오늘 뭐 하고 싶어?"},{"who":"Wordy","en":"I want to play outside.","ko":"밖에서 놀고 싶어.","key":true},{"who":"Dino","en":"Me too! It's so sunny.","ko":"나도! 날씨 진짜 좋다."},{"who":"Wordy","en":"I want to ride my bike.","ko":"자전거 타고 싶어.","key":true},{"who":"Dino","en":"Okay! Let's go to the park.","ko":"좋아! 공원 가자."},{"who":"Wordy","en":"Yay! I'll get my helmet.","ko":"신난다! 헬멧 가져올게."}],
+"nuance":["I want ___ (명사) = \"~을 갖고 싶어\", I want to ___ (동사) = \"~하고 싶어\". to 뒤에는 동작이 와요.","원어민은 말할 때 want to를 **\"워너(wanna)\"** 처럼 붙여 말해요. 듣기 연습 포인트!","어른에게 부탁할 땐 조금 직접적으로 들릴 수 있어요. 공손하게는 **I'd like to ___**(2단계에서 배워요)."],
+"swaps":[{"en":"I want to eat pizza.","ko":"피자 먹고 싶어."},{"en":"I want to go home.","ko":"집에 가고 싶어."},{"en":"I want to watch a movie.","ko":"영화 보고 싶어."}],
+"repeat":{"chunks":"I want to / play outside.","tip":"I wanna play outside. (빠르게 2번)"}},
+{"id":"d044","day":44,"stage":1,"situation":"식당","emoji":"🍽️","pattern":"Can I have ___?","pattern_ko":"~ 주시겠어요? / ~ 주세요.","example_en":"Can I have some water?","example_ko":"물 좀 주시겠어요?","scene":"식당에서, 폭시와 점원",
+"dialogue":[{"who":"Server","en":"Hi! Are you ready to order?","ko":"안녕하세요! 주문하시겠어요?"},{"who":"Foxy","en":"Yes. Can I have a cheeseburger?","ko":"네. 치즈버거 주세요.","key":true},{"who":"Server","en":"Sure. Anything to drink?","ko":"네. 음료는요?"},{"who":"Foxy","en":"Can I have some orange juice?","ko":"오렌지 주스 주세요.","key":true},{"who":"Server","en":"Of course. Anything else?","ko":"물론이죠. 더 필요하신 건요?"},{"who":"Foxy","en":"That's all. Thank you!","ko":"그거면 돼요. 감사합니다!"}],
+"nuance":["식당·카페에서 원어민이 제일 많이 쓰는 주문 문장이에요. 정중하지만 딱딱하지 않아요.","\"Give me ___\"는 \"~ 내놔\"처럼 무례하게 들릴 수 있어요. 주문할 땐 Can I have가 안전!","더 공손하게: **Could I have ___?**, 친구 사이에선 **Can I have some?**(나 좀 줄래?)"],
+"swaps":[{"en":"Can I have a spoon?","ko":"숟가락 주시겠어요?"},{"en":"Can I have the menu?","ko":"메뉴판 주시겠어요?"},{"en":"Can I have one more?","ko":"하나 더 주시겠어요?"}],
+"repeat":{"chunks":"Can I have / some water?","tip":"캐나이 해브 (끝을 살짝 올려요 ↗)"}},
+{"id":"d098","day":98,"stage":1,"situation":"친구","emoji":"🎉","pattern":"I can't wait to ___!","pattern_ko":"빨리 ~하고 싶어! / ~하는 게 너무 기다려져!","example_en":"I can't wait to see you!","example_ko":"빨리 보고 싶어!","scene":"방학 전날, 몽이와 타이",
+"dialogue":[{"who":"Mongi","en":"Tomorrow is the first day of vacation!","ko":"내일부터 방학이야!"},{"who":"Tai","en":"I know! I can't wait to go to the beach.","ko":"맞아! 빨리 바다 가고 싶어.","key":true},{"who":"Mongi","en":"Are you going with your family?","ko":"가족이랑 가?"},{"who":"Tai","en":"Yes! I can't wait to swim in the sea.","ko":"응! 바다에서 수영하는 거 너무 기다려져.","key":true},{"who":"Mongi","en":"Send me pictures, okay?","ko":"사진 보내줘, 알았지?"},{"who":"Tai","en":"Sure!","ko":"당연하지!"}],
+"nuance":["직역은 \"기다릴 수 없어\"지만, 진짜 뜻은 **\"너무 신나서 빨리 하고 싶어!\"** 예요. 설렘이 가득한 말!","생일, 여행, 친구 만나기처럼 좋은 일을 앞두고 써요.","비슷한 말 I'm excited to ___ 보다 더 들뜬 느낌이에요."],
+"swaps":[{"en":"I can't wait to open my present.","ko":"빨리 선물 뜯어보고 싶어."},{"en":"I can't wait to eat cake.","ko":"빨리 케이크 먹고 싶어."},{"en":"I can't wait to meet Grandma.","ko":"빨리 할머니 만나고 싶어."}],
+"repeat":{"chunks":"I can't wait / to see you!","tip":"캔트(t는 거의 안 들려요) 웨잇 투 씨 유!"}}]}
