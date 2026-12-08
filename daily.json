@@ -47,38 +47,38 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "Hi, Wordy! How was school?",
-     "ko": "안녕, 워디! 학교 어땠어?",
+     "en": "Hey, sweetie! How was school?",
+     "ko": "왔니, 우리 강아지! 학교 어땠어?",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "It was good. But I'm hungry.",
-     "ko": "좋았어요. 근데 배고파요.",
+     "en": "Good. But Mom, I'm hungry.",
+     "ko": "좋았어요. 근데 엄마, 배고파요.",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Do you want a snack?",
-     "ko": "간식 먹을래?",
+     "en": "Already? You had lunch!",
+     "ko": "벌써? 점심 먹었잖아!",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "Yes, please! I'm so hungry.",
-     "ko": "네, 주세요! 진짜 배고파요.",
+     "en": "That was so long ago. I'm starving!",
+     "ko": "그건 완전 옛날이죠. 배고파 죽겠어요!",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Here's an apple.",
-     "ko": "여기 사과 있어.",
+     "en": "Ha ha, okay. Want an apple?",
+     "ko": "하하, 알았어. 사과 줄까?",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "Thanks, Mom. Now I'm happy!",
-     "ko": "고마워요, 엄마. 이제 행복해요!",
+     "en": "Yes, please! Now I'm happy.",
+     "ko": "네, 주세요! 이제 행복해요.",
      "key": true
     }
    ],
@@ -120,8 +120,8 @@
    "dialogue": [
     {
      "who": "Dad",
-     "en": "Dino, it's nine o'clock.",
-     "ko": "디노야, 9시야.",
+     "en": "Okay, Dino. Bedtime.",
+     "ko": "자, 디노. 잘 시간이야.",
      "key": false
     },
     {
@@ -132,26 +132,32 @@
     },
     {
      "who": "Dad",
-     "en": "Your eyes look sleepy.",
-     "ko": "눈은 졸려 보이는데?",
+     "en": "Really? Your eyes say you are.",
+     "ko": "진짜? 눈은 졸리다고 하는데.",
      "key": false
     },
     {
      "who": "Dino",
-     "en": "No, I'm not tired at all.",
-     "ko": "아니에요, 하나도 안 피곤해요.",
+     "en": "Nope. I'm not tired at all.",
+     "ko": "아니요. 하나도 안 피곤해요.",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "One more story, then bed.",
-     "ko": "이야기 하나만 더 하고 자자.",
+     "en": "Hmm. One more story, then lights out.",
+     "ko": "음. 이야기 하나만 더 하고 불 끄자.",
      "key": false
     },
     {
      "who": "Dino",
-     "en": "Okay... *yawn*",
-     "ko": "알겠어요... (하품)",
+     "en": "Deal! ...Yawn.",
+     "ko": "좋아요! ...하암.",
+     "key": false
+    },
+    {
+     "who": "Dad",
+     "en": "Not sleepy, huh?",
+     "ko": "안 졸리다며?",
      "key": false
     }
    ],
@@ -193,38 +199,44 @@
    "dialogue": [
     {
      "who": "Berry",
-     "en": "Oh no! Pingu fell down.",
-     "ko": "어머! 핑구가 넘어졌어.",
+     "en": "Whoa! Pingu, are you okay?",
+     "ko": "어머! 핑구야, 괜찮아?",
+     "key": false
+    },
+    {
+     "who": "Pingu",
+     "en": "Ow... my knee.",
+     "ko": "아야... 무릎.",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Pingu, are you okay?",
-     "ko": "핑구야, 괜찮아?",
+     "en": "Oh no, it's bleeding. Are you okay to walk?",
+     "ko": "어떡해, 피 난다. 걸을 수 있겠어?",
      "key": true
     },
     {
      "who": "Pingu",
-     "en": "My knee hurts a little.",
-     "ko": "무릎이 조금 아파.",
+     "en": "Yeah, I think so.",
+     "ko": "응, 그런 것 같아.",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Are you sad?",
-     "ko": "속상해?",
+     "en": "Are you sure?",
+     "ko": "진짜 괜찮아?",
      "key": true
     },
     {
      "who": "Pingu",
-     "en": "A little. But I'm okay.",
-     "ko": "조금. 그래도 괜찮아.",
+     "en": "Yeah. It just stings a little.",
+     "ko": "응. 그냥 좀 따가워.",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Let's go to the nurse together.",
-     "ko": "같이 보건실 가자.",
+     "en": "Come on, let's go see the nurse.",
+     "ko": "가자, 보건 선생님한테 가 보자.",
      "key": false
     }
    ],
@@ -272,32 +284,32 @@
     },
     {
      "who": "Mongi",
-     "en": "Aww, it's so cute. I like dogs.",
-     "ko": "와, 너무 귀여워. 나 강아지 좋아해.",
+     "en": "Aww, so cute! I like dogs.",
+     "ko": "와, 너무 귀여워! 나 강아지 좋아해.",
      "key": true
     },
     {
      "who": "Tori",
-     "en": "Me too. Do you have a dog?",
-     "ko": "나도. 너 강아지 키워?",
+     "en": "Me too. Do you have one?",
+     "ko": "나도. 너 키워?",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "No. But I want one.",
-     "ko": "아니. 근데 키우고 싶어.",
+     "en": "No. My mom says they're too much work.",
+     "ko": "아니. 엄마가 키우기 너무 힘들대.",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "I like cats, too.",
-     "ko": "난 고양이도 좋아해.",
+     "en": "Same here. I like cats, too, but... no pets.",
+     "ko": "우리도 그래. 고양이도 좋아하는데... 못 키워.",
      "key": true
     },
     {
      "who": "Mongi",
-     "en": "Cats are cute, too!",
-     "ko": "고양이도 귀엽지!",
+     "en": "Oh well. We can just pet this one!",
+     "ko": "할 수 없지. 이 강아지라도 쓰다듬자!",
      "key": false
     }
    ],
@@ -339,38 +351,44 @@
    "dialogue": [
     {
      "who": "Tai",
-     "en": "Sungi, you didn't eat your carrots.",
-     "ko": "숭이야, 당근 안 먹었네.",
+     "en": "Hey, you didn't touch your carrots.",
+     "ko": "야, 너 당근 손도 안 댔네.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "I don't like carrots.",
-     "ko": "나 당근 싫어.",
+     "en": "Yeah... I don't like carrots.",
+     "ko": "응... 나 당근 싫어.",
      "key": true
     },
     {
      "who": "Tai",
-     "en": "Really? I love them.",
-     "ko": "진짜? 난 엄청 좋아하는데.",
+     "en": "Really? I love 'em.",
+     "ko": "진짜? 난 완전 좋은데.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "I don't like the taste.",
-     "ko": "맛이 별로야.",
+     "en": "I don't like the taste. It's weird.",
+     "ko": "맛이 싫어. 이상해.",
      "key": true
     },
     {
      "who": "Tai",
-     "en": "Try one more bite. It's good for your eyes!",
-     "ko": "한 입만 더 먹어 봐. 눈에 좋대!",
+     "en": "Just try one bite. They're good for your eyes.",
+     "ko": "한 입만 먹어 봐. 눈에 좋대.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Hmm... okay, just one.",
-     "ko": "음... 알겠어, 딱 하나만.",
+     "en": "Ugh, fine. Just one.",
+     "ko": "으, 알았어. 딱 한 입.",
+     "key": false
+    },
+    {
+     "who": "Tai",
+     "en": "See? Not bad, right?",
+     "ko": "봐, 나쁘지 않지?",
      "key": false
     }
    ],
@@ -412,8 +430,8 @@
    "dialogue": [
     {
      "who": "Wordy",
-     "en": "It's so hot today.",
-     "ko": "오늘 진짜 덥다.",
+     "en": "Phew, it's so hot today.",
+     "ko": "휴, 오늘 진짜 덥다.",
      "key": false
     },
     {
@@ -424,26 +442,32 @@
     },
     {
      "who": "Uni",
-     "en": "Yes! I love ice cream.",
-     "ko": "응! 아이스크림 엄청 좋아해.",
+     "en": "Are you kidding? I love ice cream!",
+     "ko": "그걸 말이라고 해? 완전 좋아하지!",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "Do you like chocolate or strawberry?",
-     "ko": "초코가 좋아, 딸기가 좋아?",
+     "en": "Ha ha. Do you like chocolate or strawberry?",
+     "ko": "하하. 초코 좋아해, 딸기 좋아해?",
      "key": true
     },
     {
      "who": "Uni",
-     "en": "Strawberry!",
-     "ko": "딸기!",
+     "en": "Hmm... strawberry. Definitely.",
+     "ko": "음... 딸기. 무조건.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "Me too! Let's get some.",
-     "ko": "나도! 사러 가자.",
+     "en": "Me too! Wanna go get some?",
+     "ko": "나도! 사러 갈래?",
+     "key": false
+    },
+    {
+     "who": "Uni",
+     "en": "Yes! Let's go!",
+     "ko": "좋아! 가자!",
      "key": false
     }
    ],
@@ -485,14 +509,14 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "Lumi, your birthday is next week.",
-     "ko": "루미야, 다음 주가 네 생일이야.",
+     "en": "Lumi, your birthday's next week.",
+     "ko": "루미야, 다음 주가 네 생일이네.",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "What do you want?",
-     "ko": "뭐 갖고 싶어?",
+     "en": "So, what do you want?",
+     "ko": "그래서, 뭐 갖고 싶어?",
      "key": false
     },
     {
@@ -503,21 +527,27 @@
     },
     {
      "who": "Mom",
-     "en": "Hmm, a puppy is a big job.",
-     "ko": "음, 강아지 키우는 건 큰일이야.",
+     "en": "Oh, honey... a puppy is a big job.",
+     "ko": "아이고, 우리 딸... 강아지 키우는 건 큰일이야.",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "Then I want a puppy toy.",
-     "ko": "그럼 강아지 인형 갖고 싶어요.",
-     "key": true
+     "en": "I'll walk it every day! I promise!",
+     "ko": "제가 매일 산책시킬게요! 약속해요!",
+     "key": false
     },
     {
      "who": "Mom",
-     "en": "Good idea!",
-     "ko": "좋은 생각이야!",
+     "en": "Let's talk about it with Dad, okay?",
+     "ko": "아빠랑 같이 얘기해 보자, 응?",
      "key": false
+    },
+    {
+     "who": "Lumi",
+     "en": "Okay. But I really, really want one.",
+     "ko": "알았어요. 근데 진짜진짜 갖고 싶어요.",
+     "key": true
     }
    ],
    "nuance": [
@@ -558,38 +588,38 @@
    "dialogue": [
     {
      "who": "Dino",
-     "en": "What do you want to do today?",
-     "ko": "오늘 뭐 하고 싶어?",
+     "en": "So, what do you wanna do today?",
+     "ko": "그래서, 오늘 뭐 하고 싶어?",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "I want to play outside.",
-     "ko": "밖에서 놀고 싶어.",
+     "en": "I want to play outside!",
+     "ko": "밖에서 놀고 싶어!",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Me too! It's so sunny.",
-     "ko": "나도! 날씨 진짜 좋다.",
+     "en": "Yeah, it's super sunny.",
+     "ko": "그래, 완전 화창하다.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "I want to ride my bike.",
-     "ko": "자전거 타고 싶어.",
+     "en": "Ooh, I want to ride my bike.",
+     "ko": "오, 자전거 타고 싶다.",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Okay! Let's go to the park.",
-     "ko": "좋아! 공원 가자.",
+     "en": "Nice! Park?",
+     "ko": "좋아! 공원?",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "Yay! I'll get my helmet.",
-     "ko": "신난다! 헬멧 가져올게.",
+     "en": "Park. Let me grab my helmet.",
+     "ko": "공원. 헬멧 챙길게.",
      "key": false
     }
    ],
@@ -631,8 +661,14 @@
    "dialogue": [
     {
      "who": "Pugi",
-     "en": "Hi, Cindy!",
-     "ko": "안녕, 신디!",
+     "en": "Hey, Cindy. What are you doing?",
+     "ko": "안녕, 신디. 뭐 해?",
+     "key": false
+    },
+    {
+     "who": "Cindy",
+     "en": "Nothing. Just sitting.",
+     "ko": "아무것도. 그냥 앉아 있어.",
      "key": false
     },
     {
@@ -643,26 +679,26 @@
     },
     {
      "who": "Cindy",
-     "en": "Sure! What do you want to play?",
-     "ko": "좋아! 뭐 하고 놀고 싶어?",
+     "en": "Sure! What do you wanna play?",
+     "ko": "좋아! 뭐 하고 놀래?",
      "key": false
     },
     {
      "who": "Pugi",
-     "en": "Do you want to play tag?",
-     "ko": "술래잡기 할래?",
+     "en": "Hmm... do you want to play tag?",
+     "ko": "음... 술래잡기 할래?",
      "key": true
     },
     {
      "who": "Cindy",
-     "en": "Yes! You're it!",
-     "ko": "응! 네가 술래야!",
+     "en": "Okay! You're it!",
+     "ko": "좋아! 네가 술래!",
      "key": false
     },
     {
      "who": "Pugi",
-     "en": "Okay, run!",
-     "ko": "좋아, 도망가!",
+     "en": "Hey, no fair!",
+     "ko": "야, 반칙이야!",
      "key": false
     }
    ],
@@ -710,32 +746,44 @@
     },
     {
      "who": "Dad",
-     "en": "Did you finish your homework?",
-     "ko": "숙제 다 했어?",
+     "en": "Is your homework done?",
+     "ko": "숙제는 다 했어?",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "Yes! All done.",
+     "en": "Yep! All done.",
      "ko": "네! 다 했어요.",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Okay, but only 30 minutes.",
-     "ko": "좋아, 근데 30분만이야.",
+     "en": "Okay. But only thirty minutes.",
+     "ko": "그래. 근데 30분만이다.",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "Can I have some popcorn, too?",
+     "en": "Can I have popcorn, too?",
      "ko": "팝콘도 먹어도 돼요?",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "Ha ha, okay.",
-     "ko": "하하, 그래.",
+     "en": "Ha ha. Don't push it.",
+     "ko": "하하. 너무 욕심내지 마.",
+     "key": false
+    },
+    {
+     "who": "Foxy",
+     "en": "Pleeease?",
+     "ko": "제바알요?",
+     "key": false
+    },
+    {
+     "who": "Dad",
+     "en": "...Fine. A small bowl.",
+     "ko": "...알았어. 작은 그릇으로.",
      "key": false
     }
    ],
@@ -778,37 +826,37 @@
     {
      "who": "Tai",
      "en": "Dino, can you help me?",
-     "ko": "디노야, 나 좀 도와줄래?",
+     "ko": "디노, 나 좀 도와줄래?",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Sure. What's that?",
-     "ko": "그래. 그게 뭐야?",
+     "en": "Sure. Whoa, what's in that box?",
+     "ko": "그래. 우와, 그 상자에 뭐 들었어?",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "It's a box of books. It's heavy.",
-     "ko": "책 상자야. 무거워.",
+     "en": "Books. It's really heavy.",
+     "ko": "책. 진짜 무거워.",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Can you open the door?",
+     "en": "Can you get the door?",
      "ko": "문 좀 열어 줄래?",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Here you go!",
-     "ko": "자, 열었어!",
+     "en": "Got it!",
+     "ko": "알았어!",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Thanks, Dino!",
-     "ko": "고마워, 디노!",
+     "en": "Thanks, buddy. You're a lifesaver.",
+     "ko": "고마워, 친구. 네 덕에 살았다.",
      "key": false
     }
    ],
@@ -850,26 +898,26 @@
    "dialogue": [
     {
      "who": "Mongi",
-     "en": "It's raining. We can't go out.",
-     "ko": "비 온다. 밖에 못 나가겠다.",
+     "en": "Ugh, it's raining.",
+     "ko": "으, 비 온다.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "I'm bored.",
-     "ko": "심심해.",
+     "en": "I'm so bored.",
+     "ko": "너무 심심해.",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "Let's play a game!",
-     "ko": "게임하자!",
+     "en": "Hey, let's play a game!",
+     "ko": "야, 게임하자!",
      "key": true
     },
     {
      "who": "Wordy",
-     "en": "Good idea. Which game?",
-     "ko": "좋은 생각이야. 무슨 게임?",
+     "en": "Okay. What game?",
+     "ko": "좋아. 무슨 게임?",
      "key": false
     },
     {
@@ -880,8 +928,8 @@
     },
     {
      "who": "Wordy",
-     "en": "Okay! I'll count to ten.",
-     "ko": "좋아! 내가 열까지 셀게.",
+     "en": "Ooh, okay! I'll count. One, two, three...",
+     "ko": "오, 좋아! 내가 셀게. 하나, 둘, 셋...",
      "key": false
     }
    ],
@@ -923,38 +971,44 @@
    "dialogue": [
     {
      "who": "Uni",
-     "en": "That's my toy!",
-     "ko": "그거 내 장난감이야!",
+     "en": "Hey! That's mine!",
+     "ko": "야! 그거 내 거야!",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "But I had it first!",
-     "ko": "근데 내가 먼저 갖고 있었잖아!",
-     "key": false
-    },
-    {
-     "who": "Uni",
-     "en": "...Let's not fight.",
-     "ko": "...우리 싸우지 말자.",
-     "key": true
-    },
-    {
-     "who": "Berry",
-     "en": "Okay. I'm sorry.",
-     "ko": "알았어. 미안해.",
+     "en": "No, I had it first!",
+     "ko": "아니야, 내가 먼저 가지고 있었어!",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "Let's not be sad. Let's take turns!",
-     "ko": "속상해하지 말자. 돌아가면서 하자!",
-     "key": true
+     "en": "No, you didn't!",
+     "ko": "아니거든!",
+     "key": false
     },
     {
      "who": "Berry",
-     "en": "Good idea. You go first.",
-     "ko": "좋은 생각이야. 너 먼저 해.",
+     "en": "...Okay, wait. Let's not fight.",
+     "ko": "...알았어, 잠깐. 우리 싸우지 말자.",
+     "key": true
+    },
+    {
+     "who": "Uni",
+     "en": "...Yeah. Sorry.",
+     "ko": "...그래. 미안.",
+     "key": false
+    },
+    {
+     "who": "Berry",
+     "en": "Let's not be mad. Let's take turns.",
+     "ko": "화내지 말자. 돌아가면서 하자.",
+     "key": true
+    },
+    {
+     "who": "Uni",
+     "en": "Okay. You go first.",
+     "ko": "좋아. 너 먼저 해.",
      "key": false
     }
    ],
@@ -996,38 +1050,38 @@
    "dialogue": [
     {
      "who": "Tori",
-     "en": "Oh no, I forgot my pencil case.",
-     "ko": "아이고, 필통 놓고 왔다.",
+     "en": "Oh no. I forgot my pencil case.",
+     "ko": "이런. 필통 놓고 왔다.",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "Don't worry. I have two pencils.",
+     "en": "No worries. I have two pencils.",
      "ko": "걱정 마. 나 연필 두 개 있어.",
      "key": true
     },
     {
      "who": "Tori",
-     "en": "Can I use one?",
-     "ko": "하나 써도 돼?",
+     "en": "Can I borrow one?",
+     "ko": "하나 빌려도 돼?",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "Sure. Here you go.",
+     "en": "Sure. Here.",
      "ko": "그럼. 여기.",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "Thanks! I have an eraser. Do you need it?",
-     "ko": "고마워! 나 지우개는 있어. 필요해?",
+     "en": "Thanks! Oh, I have an eraser. Want it?",
+     "ko": "고마워! 아, 나 지우개는 있어. 쓸래?",
      "key": true
     },
     {
      "who": "Pingu",
-     "en": "Yes, please!",
-     "ko": "응, 줘!",
+     "en": "Yeah, thanks.",
+     "ko": "응, 고마워.",
      "key": false
     }
    ],
@@ -1075,20 +1129,20 @@
     },
     {
      "who": "Cindy",
-     "en": "Yes. Here.",
+     "en": "Yeah. Here you go.",
      "ko": "응. 여기.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Thanks. Oops, I made a mistake again.",
-     "ko": "고마워. 이런, 또 틀렸다.",
+     "en": "Thanks. ...Oops. Messed up again.",
+     "ko": "고마워. ...아이고. 또 틀렸다.",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "It's okay!",
-     "ko": "괜찮아!",
+     "en": "Ha ha. It's okay.",
+     "ko": "하하. 괜찮아.",
      "key": false
     },
     {
@@ -1099,7 +1153,7 @@
     },
     {
      "who": "Cindy",
-     "en": "Sure. Let's share.",
+     "en": "Yep. Let's share.",
      "ko": "응. 같이 쓰자.",
      "key": false
     }
@@ -1142,20 +1196,20 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "Dino, your shoes look small.",
-     "ko": "디노야, 신발이 작아 보이네.",
+     "en": "Dino, your shoes look kind of small.",
+     "ko": "디노야, 신발이 좀 작아 보이네.",
      "key": false
     },
     {
      "who": "Dino",
-     "en": "Yes. I need new shoes.",
-     "ko": "네. 새 신발 필요해요.",
+     "en": "Yeah, they hurt. I need new shoes.",
+     "ko": "네, 발 아파요. 새 신발 필요해요.",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Okay, let's go to the shoe store.",
-     "ko": "좋아, 신발 가게 가자.",
+     "en": "Okay. Let's go shoe shopping.",
+     "ko": "그래. 신발 사러 가자.",
      "key": false
     },
     {
@@ -1172,8 +1226,8 @@
     },
     {
      "who": "Dino",
-     "en": "Yes, please!",
-     "ko": "네, 주세요!",
+     "en": "Yes, please! Dinosaur socks!",
+     "ko": "네, 주세요! 공룡 양말이요!",
      "key": false
     }
    ],
@@ -1215,38 +1269,38 @@
    "dialogue": [
     {
      "who": "Lumi",
-     "en": "Dad, I need to go to the bathroom.",
-     "ko": "아빠, 저 화장실 가야 해요.",
+     "en": "Dad... I need to go to the bathroom.",
+     "ko": "아빠... 저 화장실 가야 해요.",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "Can you wait ten minutes?",
-     "ko": "10분만 참을 수 있어?",
+     "en": "Right now? Can you wait ten minutes?",
+     "ko": "지금? 10분만 참을 수 있어?",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "I'll try.",
-     "ko": "해 볼게요.",
+     "en": "I'll try...",
+     "ko": "해 볼게요...",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Look, there's a rest stop!",
-     "ko": "봐, 휴게소다!",
+     "en": "Oh, look! There's a rest stop.",
+     "ko": "오, 봐! 휴게소다.",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "Yay! I need to wash my hands, too.",
-     "ko": "야호! 손도 씻어야 해요.",
+     "en": "Phew! I need to wash my hands, too.",
+     "ko": "휴! 손도 씻어야 해요.",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "Okay. Let's go.",
-     "ko": "좋아. 가자.",
+     "en": "Okay, let's go. Quick!",
+     "ko": "그래, 가자. 빨리!",
      "key": false
     }
    ],
@@ -1288,38 +1342,38 @@
    "dialogue": [
     {
      "who": "Wordy",
-     "en": "Mom, where is my sock?",
+     "en": "Mom, where's my sock?",
      "ko": "엄마, 내 양말 어디 있어요?",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Which sock?",
-     "ko": "어떤 양말?",
+     "en": "Which one?",
+     "ko": "어떤 거?",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "My yellow sock. I can only find one.",
-     "ko": "노란 양말이요. 한 짝밖에 없어요.",
+     "en": "The yellow one. I can only find one.",
+     "ko": "노란 거요. 한 짝밖에 없어요.",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Look under your bed.",
-     "ko": "침대 밑에 봐.",
+     "en": "Did you look under your bed?",
+     "ko": "침대 밑에 봤어?",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "Found it! Where is my bag?",
-     "ko": "찾았다! 내 가방은 어디 있어요?",
+     "en": "...Found it! Wait, where's my bag?",
+     "ko": "...찾았다! 잠깐, 내 가방은 어디 있지?",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "It's by the door. Hurry!",
-     "ko": "문 옆에 있어. 서둘러!",
+     "en": "By the door. Hurry up, you're gonna be late!",
+     "ko": "문 옆에. 서둘러, 늦겠다!",
      "key": false
     }
    ],
@@ -1361,38 +1415,44 @@
    "dialogue": [
     {
      "who": "Tori",
-     "en": "Teacher, what is this?",
-     "ko": "선생님, 이거 뭐예요?",
+     "en": "Ms. Kim, what is this?",
+     "ko": "김 선생님, 이거 뭐예요?",
      "key": true
     },
     {
      "who": "Teacher",
-     "en": "It's a caterpillar.",
-     "ko": "애벌레란다.",
+     "en": "That's a caterpillar.",
+     "ko": "그건 애벌레야.",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "Wow, it's so small!",
-     "ko": "와, 엄청 작아요!",
+     "en": "Whoa, it's so tiny!",
+     "ko": "우와, 엄청 작다!",
      "key": false
     },
     {
      "who": "Teacher",
-     "en": "It will be a butterfly soon.",
+     "en": "It's going to be a butterfly soon.",
      "ko": "곧 나비가 될 거야.",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "Really? What is its name?",
-     "ko": "정말요? 이름이 뭐예요?",
+     "en": "No way! What's its name?",
+     "ko": "말도 안 돼! 이름이 뭐예요?",
      "key": true
     },
     {
      "who": "Teacher",
-     "en": "Let's name it together!",
-     "ko": "같이 이름 지어 주자!",
+     "en": "It doesn't have one yet. Wanna name it?",
+     "ko": "아직 없어. 이름 지어 줄래?",
+     "key": false
+    },
+    {
+     "who": "Tori",
+     "en": "Yes! Fluffy!",
+     "ko": "네! 복슬이요!",
      "key": false
     }
    ],
@@ -1434,14 +1494,14 @@
    "dialogue": [
     {
      "who": "Pugi",
-     "en": "Mongi, who is that?",
-     "ko": "몽이야, 저 애 누구야?",
+     "en": "Hey, who's that?",
+     "ko": "야, 쟤 누구야?",
      "key": true
     },
     {
      "who": "Mongi",
-     "en": "That's Uni. She's new.",
-     "ko": "유니야. 새로 왔어.",
+     "en": "Oh, that's Uni. She's new.",
+     "ko": "아, 유니야. 새로 왔어.",
      "key": false
     },
     {
@@ -1452,19 +1512,19 @@
     },
     {
      "who": "Mongi",
-     "en": "Who is your new teacher?",
-     "ko": "너네 새 선생님은 누구야?",
+     "en": "Yeah. Hey, who's your teacher this year?",
+     "ko": "응. 야, 너 올해 담임 누구야?",
      "key": true
     },
     {
      "who": "Pugi",
-     "en": "Ms. Kim. She's really funny.",
-     "ko": "김 선생님. 진짜 재미있으셔.",
+     "en": "Mr. Park. He's so funny.",
+     "ko": "박 선생님. 엄청 웃기셔.",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "Lucky you!",
+     "en": "Lucky!",
      "ko": "좋겠다!",
      "key": false
     }
@@ -1507,38 +1567,44 @@
    "dialogue": [
     {
      "who": "Sungi",
-     "en": "Cindy, when is your birthday?",
-     "ko": "신디야, 너 생일 언제야?",
+     "en": "Hey Cindy, when's your birthday?",
+     "ko": "야 신디, 너 생일 언제야?",
      "key": true
     },
     {
      "who": "Cindy",
-     "en": "It's May 5th.",
-     "ko": "5월 5일이야.",
+     "en": "May 5th.",
+     "ko": "5월 5일.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Wow, that's Children's Day!",
-     "ko": "와, 어린이날이네!",
+     "en": "No way! That's Children's Day!",
+     "ko": "말도 안 돼! 어린이날이잖아!",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "Yes! I get two parties.",
-     "ko": "응! 파티를 두 번 해.",
+     "en": "I know. Double presents!",
+     "ko": "그러니까. 선물 두 배!",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "When is the party?",
-     "ko": "파티는 언제야?",
+     "en": "Lucky you! So when's the party?",
+     "ko": "좋겠다! 그럼 파티는 언제야?",
      "key": true
     },
     {
      "who": "Cindy",
-     "en": "This Saturday. Can you come?",
-     "ko": "이번 주 토요일. 올 수 있어?",
+     "en": "This Saturday. You coming?",
+     "ko": "이번 토요일. 올 거지?",
+     "key": false
+    },
+    {
+     "who": "Sungi",
+     "en": "Of course!",
+     "ko": "당연하지!",
      "key": false
     }
    ],
@@ -1580,38 +1646,44 @@
    "dialogue": [
     {
      "who": "Dad",
-     "en": "Uni, how was school today?",
-     "ko": "유니야, 오늘 학교 어땠어?",
+     "en": "Hey, Uni. How was school?",
+     "ko": "유니야. 학교 어땠어?",
      "key": true
     },
     {
      "who": "Uni",
-     "en": "It was great!",
-     "ko": "엄청 좋았어요!",
+     "en": "So fun!",
+     "ko": "완전 재밌었어요!",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "What did you do?",
-     "ko": "뭐 했는데?",
+     "en": "Yeah? What'd you do?",
+     "ko": "그래? 뭐 했는데?",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "We made clay animals.",
-     "ko": "찰흙으로 동물 만들었어요.",
+     "en": "We made animals out of clay. I made a turtle!",
+     "ko": "찰흙으로 동물 만들었어요. 전 거북이 만들었어요!",
+     "key": false
+    },
+    {
+     "who": "Dad",
+     "en": "Cool!",
+     "ko": "멋지다!",
      "key": false
     },
     {
      "who": "Uni",
      "en": "How was your day, Dad?",
-     "ko": "아빠는 하루 어땠어요?",
+     "ko": "아빠는 오늘 하루 어땠어요?",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "Busy, but good. Thanks for asking!",
-     "ko": "바빴지만 좋았어. 물어봐 줘서 고마워!",
+     "en": "Busy. But better now.",
+     "ko": "바빴지. 근데 지금은 좋아.",
      "key": false
     }
    ],
@@ -1653,8 +1725,8 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "What should we eat for lunch?",
-     "ko": "점심 뭐 먹을까?",
+     "en": "So, what do we want for lunch?",
+     "ko": "자, 점심 뭐 먹을까?",
      "key": false
     },
     {
@@ -1665,26 +1737,26 @@
     },
     {
      "who": "Dad",
-     "en": "We had pizza last week.",
-     "ko": "지난주에 피자 먹었잖아.",
+     "en": "Again? We had pizza last week.",
+     "ko": "또? 지난주에 먹었잖아.",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Then how about noodles?",
-     "ko": "그럼 국수 어때요?",
+     "en": "Hmm... then how about noodles?",
+     "ko": "음... 그럼 국수는요?",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Sounds good!",
-     "ko": "좋다!",
+     "en": "Ooh, that sounds good.",
+     "ko": "오, 좋다.",
      "key": false
     },
     {
-     "who": "Tai",
-     "en": "Yay!",
-     "ko": "야호!",
+     "who": "Dad",
+     "en": "Noodles it is!",
+     "ko": "국수로 결정!",
      "key": false
     }
    ],
@@ -1727,7 +1799,7 @@
     {
      "who": "Foxy",
      "en": "My favorite fruit is grapes.",
-     "ko": "내가 제일 좋아하는 과일은 포도야.",
+     "ko": "난 포도가 제일 좋아.",
      "key": false
     },
     {
@@ -1738,20 +1810,20 @@
     },
     {
      "who": "Berry",
-     "en": "I like watermelon.",
-     "ko": "난 수박 좋아해.",
+     "en": "Watermelon. For sure.",
+     "ko": "수박. 무조건.",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "Yum! What about Mongi?",
-     "ko": "맛있겠다! 몽이는?",
-     "key": false
+     "en": "Nice. What about Sungi?",
+     "ko": "좋다. 숭이는?",
+     "key": true
     },
     {
      "who": "Berry",
-     "en": "Mongi likes bananas.",
-     "ko": "몽이는 바나나 좋아해.",
+     "en": "Bananas, obviously.",
+     "ko": "바나나지, 당연히.",
      "key": false
     },
     {
@@ -1805,32 +1877,32 @@
     },
     {
      "who": "Wordy",
-     "en": "Just one more page, please?",
-     "ko": "한 페이지만 더 읽으면 안 돼요?",
+     "en": "Just one more page? Please?",
+     "ko": "한 페이지만 더요? 네?",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Okay, one more page.",
-     "ko": "좋아, 딱 한 페이지.",
+     "en": "Okay. Just one.",
+     "ko": "그래. 딱 한 장.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "Done! Good night, Mom.",
-     "ko": "다 읽었어요! 잘 자요, 엄마.",
+     "en": "...Done. Night, Mom.",
+     "ko": "...다 읽었어요. 잘 자요, 엄마.",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Good night. Tomorrow, it's time to wake up at seven!",
-     "ko": "잘 자. 내일은 7시에 일어날 시간이야!",
+     "en": "Night, sweetie. Tomorrow, it's time to get up at seven!",
+     "ko": "잘 자, 우리 강아지. 내일은 7시에 일어날 시간이야!",
      "key": true
     },
     {
      "who": "Wordy",
-     "en": "I know!",
-     "ko": "알아요!",
+     "en": "I know, I know.",
+     "ko": "알아요, 알아요.",
      "key": false
     }
    ],
@@ -1872,38 +1944,44 @@
    "dialogue": [
     {
      "who": "Dad",
-     "en": "Dino, it's time for dinner!",
-     "ko": "디노야, 저녁 먹을 시간이야!",
+     "en": "Dino! It's time for dinner!",
+     "ko": "디노! 저녁 먹을 시간이야!",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Five more minutes, please!",
+     "en": "Five more minutes!",
      "ko": "5분만 더요!",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Dinner is getting cold.",
-     "ko": "저녁 식는다.",
+     "en": "It's getting cold, buddy.",
+     "ko": "식는다, 아들.",
      "key": false
     },
     {
      "who": "Dino",
-     "en": "Okay, I'm coming.",
-     "ko": "알았어요, 가요.",
+     "en": "Okay, okay. Coming!",
+     "ko": "알았어요, 알았어요. 가요!",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "After dinner, it's time for a bath.",
-     "ko": "저녁 먹고 나면 목욕 시간이야.",
+     "en": "And after dinner, it's time for a bath.",
+     "ko": "그리고 저녁 먹고 나면 목욕 시간이야.",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Can I take my toy duck?",
-     "ko": "장난감 오리 가져가도 돼요?",
+     "en": "Aww. Can I bring my duck?",
+     "ko": "에이. 오리 데려가도 돼요?",
+     "key": false
+    },
+    {
+     "who": "Dad",
+     "en": "Ha ha. Sure.",
+     "ko": "하하. 그래.",
      "key": false
     }
    ],
@@ -1945,38 +2023,38 @@
    "dialogue": [
     {
      "who": "Pingu",
-     "en": "What are you doing this weekend?",
-     "ko": "이번 주말에 뭐 해?",
+     "en": "So, any plans this weekend?",
+     "ko": "그래서, 이번 주말에 뭐 해?",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "I'm going to visit Grandma.",
-     "ko": "할머니 댁에 갈 거야.",
+     "en": "Yeah! I'm going to visit my grandma.",
+     "ko": "응! 할머니 댁에 갈 거야.",
      "key": true
     },
     {
      "who": "Pingu",
-     "en": "That sounds fun!",
-     "ko": "재밌겠다!",
+     "en": "Oh, nice!",
+     "ko": "오, 좋겠다!",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "We're going to make dumplings.",
+     "en": "We're gonna make dumplings together.",
      "ko": "같이 만두 빚을 거야.",
      "key": true
     },
     {
      "who": "Pingu",
-     "en": "Yum! Bring me one!",
-     "ko": "맛있겠다! 하나 갖다줘!",
+     "en": "Yum! Save me one!",
+     "ko": "맛있겠다! 하나 남겨 줘!",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Ha ha, okay!",
-     "ko": "하하, 알았어!",
+     "en": "Ha ha. No promises.",
+     "ko": "하하. 장담은 못 해.",
      "key": false
     }
    ],
@@ -2018,38 +2096,38 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "Lumi, what are you doing?",
-     "ko": "루미야, 뭐 하고 있어?",
+     "en": "Lumi? What are you up to?",
+     "ko": "루미야? 뭐 하고 있어?",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "I'm doing my homework.",
-     "ko": "숙제하고 있어요.",
+     "en": "I'm doing my homework!",
+     "ko": "숙제하고 있어요!",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Good job! Can you come here?",
-     "ko": "잘했네! 이리 와 볼래?",
+     "en": "Good girl. Can you come here for a sec?",
+     "ko": "착하네. 잠깐 이리 와 볼래?",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "Just a minute. I'm writing a story.",
-     "ko": "잠깐만요. 이야기 쓰는 중이에요.",
+     "en": "Just a minute! I'm writing a story.",
+     "ko": "잠깐만요! 이야기 쓰는 중이에요.",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Okay. Take your time.",
-     "ko": "그래. 천천히 해.",
+     "en": "Okay, no rush.",
+     "ko": "그래, 천천히 해.",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "Thanks, Mom!",
-     "ko": "고마워요, 엄마!",
+     "en": "...Okay, I'm coming!",
+     "ko": "...됐다, 지금 가요!",
      "key": false
     }
    ],
@@ -2091,38 +2169,38 @@
    "dialogue": [
     {
      "who": "Tai",
-     "en": "We have swimming class today.",
-     "ko": "오늘 수영 수업 있어.",
+     "en": "We have swimming today.",
+     "ko": "오늘 수영 있어.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Yay! I can swim.",
-     "ko": "야호! 나 수영할 수 있어.",
+     "en": "Yes! I can swim!",
+     "ko": "앗싸! 나 수영할 줄 알아!",
      "key": true
     },
     {
      "who": "Tai",
-     "en": "Really? I can't swim yet.",
-     "ko": "진짜? 난 아직 수영 못 해.",
+     "en": "Lucky. I can't swim yet.",
+     "ko": "좋겠다. 난 아직 못 해.",
      "key": false
     },
     {
      "who": "Sungi",
      "en": "Don't worry. I can help you.",
      "ko": "걱정 마. 내가 도와줄게.",
-     "key": false
-    },
-    {
-     "who": "Tai",
-     "en": "Thanks! I can kick really fast.",
-     "ko": "고마워! 나 발차기는 엄청 빨라.",
      "key": true
     },
     {
+     "who": "Tai",
+     "en": "Really? Thanks.",
+     "ko": "진짜? 고마워.",
+     "key": false
+    },
+    {
      "who": "Sungi",
-     "en": "Cool!",
-     "ko": "멋지다!",
+     "en": "Just kick your legs really fast. Like a frog!",
+     "ko": "다리만 엄청 빨리 차. 개구리처럼!",
      "key": false
     }
    ],
@@ -2164,8 +2242,8 @@
    "dialogue": [
     {
      "who": "Foxy",
-     "en": "What's wrong, Mongi?",
-     "ko": "몽이야, 무슨 일이야?",
+     "en": "Mongi, what's wrong?",
+     "ko": "몽이야, 왜 그래?",
      "key": false
     },
     {
@@ -2182,20 +2260,20 @@
     },
     {
      "who": "Mongi",
-     "en": "Yes, but I can't see it.",
-     "ko": "응, 근데 안 보여.",
+     "en": "Yeah. Twice. I can't find it anywhere!",
+     "ko": "응. 두 번이나. 아무 데도 없어!",
      "key": true
     },
     {
      "who": "Foxy",
-     "en": "Look! It's under your desk.",
-     "ko": "봐! 책상 밑에 있어.",
+     "en": "Hmm... wait. Look! Under your desk.",
+     "ko": "음... 잠깐. 봐! 책상 밑에.",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "Phew! Thank you!",
-     "ko": "휴! 고마워!",
+     "en": "Oh! Phew. Thanks!",
+     "ko": "아! 휴. 고마워!",
      "key": false
     }
    ],
@@ -2237,14 +2315,14 @@
    "dialogue": [
     {
      "who": "Pugi",
-     "en": "Wow, cookies!",
-     "ko": "와, 쿠키다!",
+     "en": "Ooh, cookies!",
+     "ko": "오, 쿠키다!",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Don't touch it! It's hot.",
-     "ko": "만지지 마! 뜨거워.",
+     "en": "Don't touch! They're hot!",
+     "ko": "만지지 마! 뜨거워!",
      "key": true
     },
     {
@@ -2255,20 +2333,26 @@
     },
     {
      "who": "Mom",
-     "en": "Wait ten minutes.",
+     "en": "Give them ten minutes.",
      "ko": "10분만 기다려.",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "And don't eat them all!",
-     "ko": "그리고 다 먹으면 안 돼!",
+     "en": "And don't eat them all, okay?",
+     "ko": "그리고 다 먹으면 안 된다, 알았지?",
      "key": true
     },
     {
      "who": "Pugi",
-     "en": "Ha ha, I won't!",
-     "ko": "하하, 안 그럴게요!",
+     "en": "Me? I would never.",
+     "ko": "제가요? 절대 안 그러죠.",
+     "key": false
+    },
+    {
+     "who": "Mom",
+     "en": "Uh-huh.",
+     "ko": "아무렴.",
      "key": false
     }
    ],
@@ -2310,38 +2394,38 @@
    "dialogue": [
     {
      "who": "Tori",
-     "en": "Shh! The baby is sleeping.",
+     "en": "Shh! The baby's sleeping.",
      "ko": "쉿! 아기 자고 있어.",
      "key": false
     },
     {
      "who": "Tori",
      "en": "Please be quiet.",
-     "ko": "조용히 해 줘.",
+     "ko": "조용히 좀 해 줘.",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Oops. Sorry!",
-     "ko": "앗. 미안!",
+     "en": "Oops. Sorry.",
+     "ko": "앗. 미안.",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "Please close the door slowly.",
-     "ko": "문은 천천히 닫아 줘.",
+     "en": "And please close the door slowly.",
+     "ko": "그리고 문 천천히 닫아 줘.",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Okay. Like this?",
-     "ko": "알았어. 이렇게?",
+     "en": "Like this?",
+     "ko": "이렇게?",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "Perfect. Thank you!",
-     "ko": "완벽해. 고마워!",
+     "en": "Perfect. Thanks.",
+     "ko": "완벽해. 고마워.",
      "key": false
     }
    ],
@@ -2383,39 +2467,45 @@
    "dialogue": [
     {
      "who": "Cindy",
-     "en": "Oh no, my books!",
-     "ko": "아이고, 내 책들!",
+     "en": "Oh no! My books!",
+     "ko": "아이고! 내 책!",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "Let me help.",
-     "ko": "내가 도와줄게.",
+     "en": "Here, let me help.",
+     "ko": "자, 내가 도와줄게.",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "That's all of them.",
-     "ko": "이게 다야.",
+     "en": "Thanks. I think that's all of them.",
+     "ko": "고마워. 이게 다인 것 같아.",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "Thank you for helping me.",
-     "ko": "도와줘서 고마워.",
+     "en": "Seriously, thank you for helping me.",
+     "ko": "진짜, 도와줘서 고마워.",
      "key": true
     },
     {
      "who": "Uni",
      "en": "No problem!",
-     "ko": "별말을!",
+     "ko": "별거 아니야!",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "And thank you for the candy yesterday.",
-     "ko": "그리고 어제 사탕도 고마웠어.",
+     "en": "Oh, and thank you for the candy yesterday. It was so good!",
+     "ko": "아, 그리고 어제 사탕 고마웠어. 진짜 맛있었어!",
      "key": true
+    },
+    {
+     "who": "Uni",
+     "en": "Ha ha, anytime.",
+     "ko": "하하, 언제든지.",
+     "key": false
     }
    ],
    "nuance": [
@@ -2456,19 +2546,19 @@
    "dialogue": [
     {
      "who": "Tai",
-     "en": "Wordy! You're here!",
-     "ko": "워디! 왔구나!",
+     "en": "Wordy! There you are!",
+     "ko": "워디! 드디어 왔네!",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "I'm sorry for being late.",
-     "ko": "늦어서 미안해.",
+     "en": "I'm so sorry for being late.",
+     "ko": "늦어서 진짜 미안해.",
      "key": true
     },
     {
      "who": "Tai",
-     "en": "It's okay. What happened?",
+     "en": "It's fine. What happened?",
      "ko": "괜찮아. 무슨 일 있었어?",
      "key": false
     },
@@ -2480,14 +2570,14 @@
     },
     {
      "who": "Wordy",
-     "en": "And I'm sorry for not calling you.",
-     "ko": "그리고 전화 안 해서 미안해.",
+     "en": "And I'm sorry for not calling. My phone died.",
+     "ko": "그리고 전화 안 해서 미안. 폰이 꺼졌어.",
      "key": true
     },
     {
      "who": "Tai",
-     "en": "Don't worry. Let's play!",
-     "ko": "걱정 마. 놀자!",
+     "en": "Don't worry about it. Let's play!",
+     "ko": "신경 쓰지 마. 놀자!",
      "key": false
     }
    ],
@@ -2529,19 +2619,19 @@
    "dialogue": [
     {
      "who": "Pingu",
-     "en": "My birthday party is on Sunday. Can you come?",
-     "ko": "내 생일 파티 일요일이야. 올 수 있어?",
+     "en": "My birthday party's on Sunday. Can you come?",
+     "ko": "내 생일 파티 일요일인데. 올 수 있어?",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "I'm sorry, but I can't come.",
-     "ko": "미안하지만 못 가.",
+     "en": "Oh... I'm sorry, but I can't.",
+     "ko": "아... 미안한데 못 가.",
      "key": true
     },
     {
      "who": "Pingu",
-     "en": "Oh, why not?",
+     "en": "Aw, why not?",
      "ko": "아, 왜?",
      "key": false
     },
@@ -2552,14 +2642,20 @@
      "key": false
     },
     {
+     "who": "Pingu",
+     "en": "Oh, okay.",
+     "ko": "아, 그렇구나.",
+     "key": false
+    },
+    {
      "who": "Foxy",
-     "en": "I'm sorry, but I'll get you a present!",
-     "ko": "미안해, 그래도 선물은 줄게!",
+     "en": "I'm sorry, but hey, I'll still get you a present!",
+     "ko": "미안해, 그래도 선물은 꼭 줄게!",
      "key": true
     },
     {
      "who": "Pingu",
-     "en": "Yay! Good luck at the contest!",
+     "en": "Yay! Good luck at your contest!",
      "ko": "야호! 대회 잘해!",
      "key": false
     }
@@ -2602,38 +2698,38 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "Berry! Here is your bag.",
-     "ko": "베리야! 여기 네 가방.",
+     "en": "Berry! Wait! Here's your bag.",
+     "ko": "베리! 잠깐! 여기 가방.",
      "key": true
     },
     {
      "who": "Berry",
-     "en": "Oh! Thanks, Mom.",
-     "ko": "아! 고마워요, 엄마.",
+     "en": "Oops! Thanks, Mom.",
+     "ko": "앗! 고마워요, 엄마.",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "And here is your lunch.",
+     "en": "And here's your lunch.",
      "ko": "그리고 여기 도시락.",
      "key": true
     },
     {
      "who": "Berry",
-     "en": "Yay, sandwiches!",
-     "ko": "야호, 샌드위치다!",
+     "en": "Ooh, sandwiches?",
+     "ko": "오, 샌드위치예요?",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Here you go. Your water bottle, too.",
-     "ko": "자, 물통도.",
+     "en": "Yep. And here you go, your water bottle.",
+     "ko": "응. 그리고 자, 물통.",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Thank you! Bye!",
-     "ko": "고마워요! 다녀올게요!",
+     "en": "Thanks! Love you, bye!",
+     "ko": "고마워요! 사랑해요, 다녀올게요!",
      "key": false
     }
    ],
@@ -2675,38 +2771,38 @@
    "dialogue": [
     {
      "who": "Sungi",
-     "en": "Dad, look! There is a cat on the roof.",
-     "ko": "아빠, 봐요! 지붕에 고양이가 있어요.",
+     "en": "Dad, look! There's a cat on the roof!",
+     "ko": "아빠, 봐요! 지붕에 고양이 있어요!",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "Oh, you're right. It's sleeping.",
-     "ko": "오, 그러네. 자고 있다.",
+     "en": "Oh, you're right. Is it sleeping?",
+     "ko": "오, 그러네. 자는 건가?",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "How did it get up there?",
-     "ko": "저기 어떻게 올라갔을까요?",
+     "en": "How did it even get up there?",
+     "ko": "저기는 어떻게 올라간 거지?",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Cats are good climbers.",
-     "ko": "고양이는 잘 올라가거든.",
+     "en": "Cats are great climbers.",
+     "ko": "고양이는 진짜 잘 올라가거든.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "There are two birds, too!",
-     "ko": "새도 두 마리 있어요!",
+     "en": "Oh, and there are two birds next to it!",
+     "ko": "아, 그리고 옆에 새도 두 마리 있어요!",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "Shh, don't wake the cat.",
-     "ko": "쉿, 고양이 깨우지 마.",
+     "en": "Uh-oh. That cat's gonna wake up soon.",
+     "ko": "어이쿠. 저 고양이 곧 깨겠네.",
      "key": false
     }
    ],
@@ -2744,42 +2840,48 @@
    "pattern_ko": "~ 있어요?",
    "example_en": "Is there a bathroom here?",
    "example_ko": "여기 화장실 있어요?",
-   "scene": "동물원에서 직원에게 묻는 몽이",
+   "scene": "동물원에서 직원에게 묻는 숭이",
    "dialogue": [
     {
-     "who": "Mongi",
+     "who": "Sungi",
      "en": "Excuse me. Is there a bathroom here?",
-     "ko": "실례합니다. 여기 화장실 있어요?",
+     "ko": "저기요. 여기 화장실 있어요?",
      "key": true
     },
     {
      "who": "Clerk",
-     "en": "Yes. It's next to the gift shop.",
-     "ko": "네. 기념품 가게 옆에 있어요.",
+     "en": "Yes. It's right next to the gift shop.",
+     "ko": "네. 기념품 가게 바로 옆이에요.",
      "key": false
     },
     {
-     "who": "Mongi",
-     "en": "Thank you!",
+     "who": "Sungi",
+     "en": "Thanks!",
      "ko": "감사합니다!",
      "key": false
     },
     {
-     "who": "Mongi",
+     "who": "Sungi",
      "en": "Oh, and is there a monkey house?",
-     "ko": "아, 그리고 원숭이 집 있어요?",
+     "ko": "아, 그리고 원숭이 사는 곳도 있어요?",
      "key": true
     },
     {
      "who": "Clerk",
-     "en": "Yes! Go straight and turn left.",
-     "ko": "네! 쭉 가서 왼쪽으로 가세요.",
+     "en": "Sure. Go straight and turn left.",
+     "ko": "그럼요. 쭉 가서 왼쪽으로 가세요.",
      "key": false
     },
     {
-     "who": "Mongi",
-     "en": "Yay! My friends live there!",
-     "ko": "야호! 내 친구들이 거기 살아요!",
+     "who": "Sungi",
+     "en": "Great! I wanna say hi to my cousins.",
+     "ko": "잘됐다! 제 사촌들한테 인사하고 싶거든요.",
+     "key": false
+    },
+    {
+     "who": "Clerk",
+     "en": "...Your cousins?",
+     "ko": "...사촌이요?",
      "key": false
     }
    ],
@@ -2821,38 +2923,38 @@
    "dialogue": [
     {
      "who": "Tori",
-     "en": "Look at the sky. It's so dark.",
-     "ko": "하늘 봐. 엄청 어둡다.",
+     "en": "Whoa, look at the sky. It's so dark.",
+     "ko": "우와, 하늘 봐. 엄청 어둡다.",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "I think it's going to rain.",
+     "en": "I think it's gonna rain.",
      "ko": "비 올 것 같아.",
      "key": true
     },
     {
      "who": "Tori",
      "en": "Oh no. What about our picnic?",
-     "ko": "이런. 우리 소풍은?",
+     "ko": "안 돼. 우리 소풍은?",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "I think we need an umbrella.",
-     "ko": "우산이 필요할 것 같아.",
+     "en": "Hmm. I think we need a plan B.",
+     "ko": "음. 다른 계획이 필요할 것 같아.",
      "key": true
     },
     {
      "who": "Tori",
-     "en": "Or let's have a picnic inside!",
-     "ko": "아니면 집 안에서 소풍하자!",
+     "en": "Ooh! Let's have a picnic inside!",
+     "ko": "오! 집 안에서 소풍하자!",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "Great idea!",
-     "ko": "좋은 생각이야!",
+     "en": "I love that!",
+     "ko": "완전 좋아!",
      "key": false
     }
    ],
@@ -2895,13 +2997,13 @@
     {
      "who": "Dino",
      "en": "Let's climb that big tree!",
-     "ko": "저 큰 나무에 올라가자!",
+     "ko": "저 큰 나무 올라가자!",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Hmm, I don't think it's a good idea.",
-     "ko": "음, 좋은 생각이 아닌 것 같아.",
+     "en": "Um... I don't think that's a good idea.",
+     "ko": "음... 그건 좋은 생각이 아닌 것 같아.",
      "key": true
     },
     {
@@ -2912,20 +3014,26 @@
     },
     {
      "who": "Berry",
-     "en": "It's too high. I don't think it's safe.",
+     "en": "It's way too high. I don't think it's safe.",
      "ko": "너무 높아. 안전하지 않은 것 같아.",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "You're right. Let's play on the slide.",
-     "ko": "네 말이 맞아. 미끄럼틀 타자.",
+     "en": "Hmm... yeah, you're right.",
+     "ko": "음... 그래, 네 말이 맞네.",
+     "key": false
+    },
+    {
+     "who": "Dino",
+     "en": "Slide instead?",
+     "ko": "대신 미끄럼틀?",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Okay!",
-     "ko": "좋아!",
+     "en": "Slide!",
+     "ko": "미끄럼틀!",
      "key": false
     }
    ],
@@ -2967,38 +3075,38 @@
    "dialogue": [
     {
      "who": "Teacher",
-     "en": "What is five plus seven?",
-     "ko": "5 더하기 7은 뭘까요?",
+     "en": "Okay, what's five plus seven?",
+     "ko": "자, 5 더하기 7은?",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "I know the answer!",
-     "ko": "저 답 알아요!",
+     "en": "Ooh! I know! I know!",
+     "ko": "오! 저 알아요! 저 알아요!",
      "key": true
     },
     {
      "who": "Teacher",
-     "en": "Okay, Cindy.",
-     "ko": "그래, 신디.",
+     "en": "Go ahead, Cindy.",
+     "ko": "말해 보렴, 신디.",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "It's twelve!",
+     "en": "Twelve!",
      "ko": "12요!",
      "key": false
     },
     {
      "who": "Teacher",
-     "en": "That's right. Great job!",
-     "ko": "맞아요. 잘했어요!",
+     "en": "That's right! Nice job.",
+     "ko": "맞았어! 잘했어.",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "I know my math facts!",
-     "ko": "저 셈 다 알아요!",
+     "en": "Yes! I knew it!",
+     "ko": "앗싸! 알 줄 알았어!",
      "key": true
     }
    ],
@@ -3052,26 +3160,32 @@
     },
     {
      "who": "Pugi",
-     "en": "\"Giraffe.\"",
-     "ko": "\"Giraffe.\"",
+     "en": "This one. G-I-R-A-F-F-E.",
+     "ko": "이거. G-I-R-A-F-F-E.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "It means 기린. It's a tall animal.",
-     "ko": "기린이라는 뜻이야. 키 큰 동물이야.",
+     "en": "Oh, giraffe! It's 기린.",
+     "ko": "아, giraffe! 기린이야.",
      "key": false
     },
     {
      "who": "Pugi",
-     "en": "Oh! I don't know how to say it.",
-     "ko": "아! 어떻게 읽는지 모르겠어.",
+     "en": "Ohh. I didn't know it was that. I don't know how to say it, though.",
+     "ko": "아. 그런 줄 몰랐어. 근데 어떻게 읽는지 모르겠어.",
      "key": true
     },
     {
      "who": "Wordy",
-     "en": "Say \"juh-RAF\".",
+     "en": "Say \"juh-RAF.\"",
      "ko": "\"저래프\"라고 해 봐.",
+     "key": false
+    },
+    {
+     "who": "Pugi",
+     "en": "Juh-RAF! Got it.",
+     "ko": "저래프! 알겠다.",
      "key": false
     }
    ],
@@ -3113,39 +3227,45 @@
    "dialogue": [
     {
      "who": "Dad",
-     "en": "Phew, these bags are heavy.",
-     "ko": "휴, 봉지가 무겁네.",
+     "en": "Phew. These bags are so heavy.",
+     "ko": "휴. 봉지 진짜 무겁다.",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Let me help you, Dad.",
-     "ko": "제가 도와줄게요, 아빠.",
+     "en": "Here, Dad. Let me help.",
+     "ko": "아빠, 제가 도와줄게요.",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "Thanks, Tai!",
-     "ko": "고마워, 타이!",
+     "en": "Oh, thanks, Tai!",
+     "ko": "오, 고마워, 타이!",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Where does this go?",
-     "ko": "이건 어디에 둬요?",
+     "en": "Where does the milk go?",
+     "ko": "우유는 어디에 둬요?",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "In the fridge, please.",
-     "ko": "냉장고에 넣어 줘.",
+     "en": "In the fridge.",
+     "ko": "냉장고에.",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Okay. Let me see... here!",
-     "ko": "네. 어디 보자... 여기!",
+     "en": "Okay, let me see... there!",
+     "ko": "네, 어디 보자... 됐다!",
      "key": true
+    },
+    {
+     "who": "Dad",
+     "en": "What would I do without you?",
+     "ko": "너 없으면 아빠 어쩔 뻔했니?",
+     "key": false
     }
    ],
    "nuance": [
@@ -3186,14 +3306,14 @@
    "dialogue": [
     {
      "who": "Server",
-     "en": "Hi! Are you ready to order?",
+     "en": "Hi there! Ready to order?",
      "ko": "안녕하세요! 주문하시겠어요?",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "Yes. Can I have a cheeseburger?",
-     "ko": "네. 치즈버거 주세요.",
+     "en": "Yes. Can I have a cheeseburger, please?",
+     "ko": "네. 치즈버거 하나 주세요.",
      "key": true
     },
     {
@@ -3204,20 +3324,20 @@
     },
     {
      "who": "Foxy",
-     "en": "Can I have some orange juice?",
+     "en": "Can I have an orange juice?",
      "ko": "오렌지 주스 주세요.",
      "key": true
     },
     {
      "who": "Server",
-     "en": "Of course. Anything else?",
-     "ko": "물론이죠. 더 필요하신 건요?",
+     "en": "You got it. Anything else?",
+     "ko": "알겠습니다. 더 필요하신 건요?",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "That's all. Thank you!",
-     "ko": "그거면 돼요. 감사합니다!",
+     "en": "Nope, that's it. Thanks!",
+     "ko": "아니요, 그거면 돼요. 감사합니다!",
      "key": false
     }
    ],
@@ -3259,39 +3379,45 @@
    "dialogue": [
     {
      "who": "Clerk",
-     "en": "What can I get for you?",
-     "ko": "뭘 드릴까요?",
+     "en": "Hi! What can I get you?",
+     "ko": "안녕하세요! 뭘 드릴까요?",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "I'd like a coffee, please.",
-     "ko": "커피 한 잔 주세요.",
+     "en": "I'd like a latte, please.",
+     "ko": "라테 한 잔 주세요.",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "I'd like a hot chocolate, please.",
-     "ko": "저는 핫초코로 할게요.",
+     "en": "And I'd like a hot chocolate, please!",
+     "ko": "그리고 저는 핫초코 주세요!",
      "key": true
     },
     {
      "who": "Clerk",
-     "en": "Small or large?",
-     "ko": "작은 거요, 큰 거요?",
+     "en": "Sure. Small or large?",
+     "ko": "네. 작은 거, 큰 거?",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "I'd like a small one.",
-     "ko": "작은 걸로 할게요.",
-     "key": true
+     "en": "Um... large?",
+     "ko": "음... 큰 거?",
+     "key": false
     },
     {
-     "who": "Clerk",
-     "en": "Okay! Coming right up.",
-     "ko": "네! 바로 드릴게요.",
+     "who": "Mom",
+     "en": "Uni...",
+     "ko": "유니야...",
      "key": false
+    },
+    {
+     "who": "Uni",
+     "en": "Ha ha. I'd like a small one, please.",
+     "ko": "하하. 작은 걸로 주세요.",
+     "key": true
     }
    ],
    "nuance": [
@@ -3332,38 +3458,38 @@
    "dialogue": [
     {
      "who": "Pingu",
-     "en": "Excuse me. How much is this?",
-     "ko": "실례합니다. 이거 얼마예요?",
+     "en": "Excuse me, how much is this?",
+     "ko": "저기요, 이거 얼마예요?",
      "key": true
     },
     {
      "who": "Clerk",
-     "en": "The sticker book? It's 3 dollars.",
+     "en": "The sticker book? That's three dollars.",
      "ko": "스티커북이요? 3달러예요.",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "And how much is this pen?",
-     "ko": "그리고 이 펜은 얼마예요?",
+     "en": "Okay. And how much is this pen?",
+     "ko": "네. 그럼 이 펜은 얼마예요?",
      "key": true
     },
     {
      "who": "Clerk",
-     "en": "It's 1 dollar.",
-     "ko": "1달러예요.",
+     "en": "That one's a dollar.",
+     "ko": "그건 1달러예요.",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "I'll take both.",
-     "ko": "둘 다 살게요.",
+     "en": "Great. I'll take both.",
+     "ko": "좋아요. 둘 다 살게요.",
      "key": false
     },
     {
      "who": "Clerk",
-     "en": "That's 4 dollars. Thank you!",
-     "ko": "4달러입니다. 감사합니다!",
+     "en": "So that's four dollars.",
+     "ko": "그럼 4달러입니다.",
      "key": false
     }
    ],
@@ -3405,38 +3531,38 @@
    "dialogue": [
     {
      "who": "Lumi",
-     "en": "What do you think of this hat?",
-     "ko": "이 모자 어때?",
+     "en": "What do you think?",
+     "ko": "어때?",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "It looks great on you!",
-     "ko": "너한테 정말 잘 어울려!",
+     "en": "Ooh, it looks great on you!",
+     "ko": "오, 너한테 완전 잘 어울려!",
      "key": true
     },
     {
      "who": "Lumi",
-     "en": "Really? It's a little big.",
-     "ko": "진짜? 좀 큰데.",
+     "en": "Really? It's a little big, though.",
+     "ko": "진짜? 근데 좀 커.",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "Hmm, it looks a little big. Try this one.",
-     "ko": "음, 좀 커 보이긴 하네. 이거 써 봐.",
+     "en": "Hmm, yeah, it looks a bit big. Try this one.",
+     "ko": "음, 그러네, 좀 커 보인다. 이거 써 봐.",
      "key": true
     },
     {
      "who": "Lumi",
-     "en": "How about this?",
+     "en": "How's this?",
      "ko": "이건 어때?",
      "key": false
     },
     {
      "who": "Mongi",
      "en": "Perfect!",
-     "ko": "완벽해!",
+     "ko": "딱이야!",
      "key": false
     }
    ],
@@ -3478,8 +3604,8 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "Try my new soup!",
-     "ko": "새로 만든 수프 먹어 봐!",
+     "en": "Okay, try my new soup!",
+     "ko": "자, 새로 만든 수프 먹어 봐!",
      "key": false
     },
     {
@@ -3490,26 +3616,26 @@
     },
     {
      "who": "Dad",
-     "en": "Yes, it's great.",
-     "ko": "응, 최고야.",
+     "en": "Wow, yeah. It's really good.",
+     "ko": "와, 진짜. 정말 맛있다.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "It tastes a little salty, but I like it.",
-     "ko": "조금 짜지만 좋아요.",
+     "en": "It tastes a little salty... but I love it!",
+     "ko": "조금 짜긴 한데... 완전 좋아요!",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Thank you!",
-     "ko": "고마워!",
+     "en": "Ha ha. Thanks, honey.",
+     "ko": "하하. 고마워, 얘야.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Can I have more?",
-     "ko": "더 먹어도 돼요?",
+     "en": "Can I have seconds?",
+     "ko": "한 그릇 더 먹어도 돼요?",
      "key": false
     }
    ],
@@ -3551,38 +3677,38 @@
    "dialogue": [
     {
      "who": "Dino",
-     "en": "I'm going to camp in the mountains!",
-     "ko": "나 산으로 캠핑 갈 거야!",
+     "en": "Guess what? I'm going camping!",
+     "ko": "있잖아! 나 캠핑 가!",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "That sounds fun!",
-     "ko": "재밌겠다!",
+     "en": "Ooh, that sounds fun!",
+     "ko": "오, 재밌겠다!",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "We're going to sleep in a tent.",
+     "en": "We're gonna sleep in a tent.",
      "ko": "텐트에서 잘 거야.",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "That sounds cool. But isn't it scary?",
-     "ko": "멋지다. 근데 무섭지 않아?",
+     "en": "That sounds kind of scary, though.",
+     "ko": "근데 좀 무섭겠다.",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "No, my dad will be there.",
-     "ko": "아니, 아빠가 같이 있을 거야.",
+     "en": "Nah. My dad's gonna be there.",
+     "ko": "아니야. 아빠가 같이 있을 거야.",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "That sounds great. Have fun!",
-     "ko": "좋겠다. 재밌게 놀아!",
+     "en": "Okay, that sounds great then. Have fun!",
+     "ko": "그럼 좋겠다. 재밌게 놀아!",
      "key": false
     }
    ],
@@ -3624,8 +3750,8 @@
    "dialogue": [
     {
      "who": "Tori",
-     "en": "Dad, it's so hot.",
-     "ko": "아빠, 너무 더워요.",
+     "en": "Dad, it's sooo hot.",
+     "ko": "아빠, 너무너무 더워요.",
      "key": false
     },
     {
@@ -3636,20 +3762,20 @@
     },
     {
      "who": "Dad",
-     "en": "Me too! Let's go get some.",
-     "ko": "아빠도! 사러 가자.",
+     "en": "Ooh, me too. Wanna go get some?",
+     "ko": "오, 아빠도. 사러 갈까?",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "Yay!",
-     "ko": "야호!",
+     "en": "Yes!",
+     "ko": "네!",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Hmm, I don't feel like walking. Let's ride our bikes.",
-     "ko": "음, 걷기는 싫은데. 자전거 타고 가자.",
+     "en": "Hmm, but I don't feel like walking. Bikes?",
+     "ko": "음, 근데 걷기는 싫은데. 자전거?",
      "key": true
     },
     {
@@ -3697,38 +3823,38 @@
    "dialogue": [
     {
      "who": "Pugi",
-     "en": "Wow, Foxy! Your picture is amazing.",
-     "ko": "와, 폭시! 네 그림 대단하다.",
+     "en": "Whoa, Foxy. Your drawing is amazing!",
+     "ko": "우와, 폭시. 네 그림 대박이다!",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "Thanks! I'm good at drawing.",
-     "ko": "고마워! 나 그림 잘 그려.",
+     "en": "Thanks! I'm pretty good at drawing.",
+     "ko": "고마워! 나 그림 좀 그려.",
      "key": true
     },
     {
      "who": "Pugi",
-     "en": "I'm not. My cat looks like a potato.",
-     "ko": "난 못 그려. 내 고양이가 감자 같아.",
+     "en": "I'm not. Look. My cat looks like a potato.",
+     "ko": "난 못 그려. 봐. 내 고양이 감자 같아.",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "Ha ha! It's cute.",
-     "ko": "하하! 귀여운데.",
+     "en": "Ha ha! It's kinda cute, though.",
+     "ko": "하하! 근데 좀 귀여운데.",
      "key": false
     },
     {
      "who": "Pugi",
-     "en": "But I'm good at singing!",
-     "ko": "근데 나 노래는 잘해!",
+     "en": "Well, I'm good at singing!",
+     "ko": "뭐, 난 노래는 잘해!",
      "key": true
     },
     {
      "who": "Foxy",
-     "en": "Then let's make a song about your potato cat!",
-     "ko": "그럼 네 감자 고양이 노래 만들자!",
+     "en": "Then sing a song about your potato cat!",
+     "ko": "그럼 네 감자 고양이 노래 불러 봐!",
      "key": false
     }
    ],
@@ -3770,38 +3896,38 @@
    "dialogue": [
     {
      "who": "Mongi",
-     "en": "I'm not good at jumping rope.",
-     "ko": "나 줄넘기 잘 못해.",
+     "en": "Ugh. I'm not good at jumping rope.",
+     "ko": "으. 나 줄넘기 잘 못해.",
      "key": true
     },
     {
      "who": "Tai",
-     "en": "That's okay. Let's practice together.",
-     "ko": "괜찮아. 같이 연습하자.",
+     "en": "That's okay. Wanna practice with me?",
+     "ko": "괜찮아. 나랑 연습할래?",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "I always trip.",
-     "ko": "나 맨날 걸려.",
+     "en": "I always trip, though.",
+     "ko": "근데 맨날 걸려.",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Try slowly first. One, two, jump!",
-     "ko": "먼저 천천히 해 봐. 하나, 둘, 점프!",
+     "en": "Go slow first. Ready? One, two, jump!",
+     "ko": "먼저 천천히 해. 준비? 하나, 둘, 점프!",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "I did it!",
-     "ko": "했다!",
+     "en": "...I did it! I did it!",
+     "ko": "...했다! 했어!",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "See? You're getting better!",
-     "ko": "봤지? 점점 잘하잖아!",
+     "en": "See? You're getting better already!",
+     "ko": "봤지? 벌써 늘었잖아!",
      "key": true
     }
    ],
@@ -3843,8 +3969,8 @@
    "dialogue": [
     {
      "who": "Berry",
-     "en": "I'm so hungry.",
-     "ko": "나 진짜 배고파.",
+     "en": "I'm starving.",
+     "ko": "나 배고파 죽겠어.",
      "key": false
     },
     {
@@ -3860,21 +3986,21 @@
      "key": false
     },
     {
-     "who": "Berry",
-     "en": "What do you want to drink?",
-     "ko": "넌 뭐 마시고 싶어?",
-     "key": true
-    },
-    {
      "who": "Wordy",
-     "en": "Banana milk!",
-     "ko": "바나나 우유!",
+     "en": "Yes! Good call.",
+     "ko": "좋아! 탁월한 선택.",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Perfect. Let's go!",
-     "ko": "완벽해. 가자!",
+     "en": "What do you wanna drink?",
+     "ko": "넌 뭐 마실래?",
+     "key": true
+    },
+    {
+     "who": "Wordy",
+     "en": "Banana milk, of course.",
+     "ko": "당연히 바나나 우유지.",
      "key": false
     }
    ],
@@ -3928,27 +4054,33 @@
     },
     {
      "who": "Mom",
-     "en": "Ha ha. Can I guess?",
-     "ko": "하하. 맞혀 봐도 돼?",
+     "en": "Ooh. Can I guess?",
+     "ko": "오. 맞혀 봐도 돼?",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "Okay. What are you thinking?",
-     "ko": "좋아요. 뭐라고 생각하세요?",
-     "key": true
+     "en": "Okay. One guess.",
+     "ko": "좋아요. 한 번만.",
+     "key": false
     },
     {
      "who": "Mom",
-     "en": "Is it a card for Dad?",
-     "ko": "아빠 줄 카드?",
+     "en": "Is it... a card for Dad?",
+     "ko": "혹시... 아빠 줄 카드?",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "Yes! Don't tell him!",
-     "ko": "맞아요! 아빠한테 말하지 마세요!",
+     "en": "How did you know?! Don't tell him!",
+     "ko": "어떻게 알았어요?! 아빠한테 말하면 안 돼요!",
      "key": false
+    },
+    {
+     "who": "Mom",
+     "en": "My lips are sealed. Hey, what are you drawing on it?",
+     "ko": "입 꾹 다물게. 근데 거기 뭐 그리고 있어?",
+     "key": true
     }
    ],
    "nuance": [
@@ -3989,8 +4121,8 @@
    "dialogue": [
     {
      "who": "Sungi",
-     "en": "Hi, Pingu!",
-     "ko": "안녕, 핑구!",
+     "en": "Hey, Pingu!",
+     "ko": "야, 핑구!",
      "key": false
     },
     {
@@ -4001,26 +4133,32 @@
     },
     {
      "who": "Pingu",
-     "en": "I'm going to the library.",
-     "ko": "도서관 가.",
+     "en": "The library. You?",
+     "ko": "도서관. 너는?",
+     "key": false
+    },
+    {
+     "who": "Sungi",
+     "en": "The pool!",
+     "ko": "수영장!",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "Where are you going?",
-     "ko": "넌 어디 가?",
+     "en": "Oh, nice. Where are you going after that?",
+     "ko": "오, 좋겠다. 그다음엔 어디 가?",
      "key": true
     },
     {
      "who": "Sungi",
-     "en": "To the swimming pool.",
-     "ko": "수영장.",
+     "en": "Home. I'll be so tired.",
+     "ko": "집. 엄청 피곤할 거야.",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "Have fun! See you later!",
-     "ko": "재밌게 놀아! 나중에 봐!",
+     "en": "Ha ha. Have fun! See ya!",
+     "ko": "하하. 재밌게 놀아! 또 봐!",
      "key": false
     }
    ],
@@ -4074,26 +4212,26 @@
     },
     {
      "who": "Lumi",
-     "en": "I'm a little nervous.",
+     "en": "I'm kinda nervous.",
      "ko": "난 좀 떨려.",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "You'll be fine!",
-     "ko": "잘할 거야!",
+     "en": "Aw, you'll be fine!",
+     "ko": "에이, 잘할 거야!",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "Are you ready? Let's do our best!",
-     "ko": "준비됐어? 우리 최선을 다하자!",
+     "en": "Okay... are you ready? Let's do this!",
+     "ko": "좋아... 준비됐어? 해 보자!",
      "key": true
     },
     {
      "who": "Tori",
-     "en": "Yes!",
-     "ko": "응!",
+     "en": "Let's do this!",
+     "ko": "해 보자!",
      "key": false
     }
    ],
@@ -4135,20 +4273,20 @@
    "dialogue": [
     {
      "who": "Dino",
-     "en": "Mom! I'm done with my homework.",
-     "ko": "엄마! 숙제 다 했어요.",
+     "en": "Mom! I'm done with my homework!",
+     "ko": "엄마! 숙제 다 했어요!",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Great! Let me check.",
-     "ko": "잘했어! 한번 볼게.",
+     "en": "Already? Let me see.",
+     "ko": "벌써? 어디 보자.",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Good job. Can you set the table?",
-     "ko": "잘했네. 상 차려 줄래?",
+     "en": "Nice work. Can you set the table?",
+     "ko": "잘했네. 상 좀 차려 줄래?",
      "key": false
     },
     {
@@ -4159,14 +4297,14 @@
     },
     {
      "who": "Mom",
-     "en": "Are you done with your milk?",
-     "ko": "우유 다 마셨어?",
+     "en": "Oh, and are you done with your milk?",
+     "ko": "아, 그리고 우유 다 마셨어?",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Yes, I'm done!",
-     "ko": "네, 다 먹었어요!",
+     "en": "Yep! All done.",
+     "ko": "네! 다 마셨어요.",
      "key": false
     }
    ],
@@ -4214,32 +4352,32 @@
     },
     {
      "who": "Cindy",
-     "en": "Me too! We're going to the aquarium.",
-     "ko": "나도! 우리 수족관 가잖아.",
+     "en": "Me too! The aquarium!",
+     "ko": "나도! 수족관이잖아!",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "I want to see the sharks.",
+     "en": "I wanna see the sharks.",
      "ko": "상어 보고 싶어.",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "I'm excited about the penguins!",
-     "ko": "난 펭귄이 기대돼!",
+     "en": "I'm excited about the penguins.",
+     "ko": "난 펭귄이 기대돼.",
      "key": true
     },
     {
      "who": "Mongi",
-     "en": "Pingu will love it, too.",
-     "ko": "핑구도 엄청 좋아하겠다.",
+     "en": "Pingu's gonna love it.",
+     "ko": "핑구가 엄청 좋아하겠다.",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "Ha ha, yes!",
-     "ko": "하하, 맞아!",
+     "en": "Ha ha, he'll think it's a family trip!",
+     "ko": "하하, 가족 여행인 줄 알겠다!",
      "key": false
     }
    ],
@@ -4281,38 +4419,38 @@
    "dialogue": [
     {
      "who": "Wordy",
-     "en": "Dad, the lights went out!",
-     "ko": "아빠, 불이 나갔어요!",
+     "en": "Dad?! The lights went out!",
+     "ko": "아빠?! 불이 나갔어요!",
      "key": false
     },
     {
      "who": "Wordy",
      "en": "I'm scared of the dark.",
-     "ko": "저 어두운 게 무서워요.",
+     "ko": "저 어두운 거 무서워요.",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "It's okay. I'm right here.",
-     "ko": "괜찮아. 아빠 바로 여기 있어.",
+     "en": "It's okay, buddy. I'm right here.",
+     "ko": "괜찮아, 아들. 아빠 바로 여기 있어.",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Here's a flashlight.",
-     "ko": "여기 손전등.",
+     "en": "Here. Take this flashlight.",
+     "ko": "자. 이 손전등 들어.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "I'm not scared now.",
-     "ko": "이제 안 무서워요.",
+     "en": "Okay... I'm not scared now.",
+     "ko": "됐다... 이제 안 무서워요.",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "You're very brave!",
-     "ko": "정말 용감하구나!",
+     "en": "That's my brave boy.",
+     "ko": "역시 우리 용감한 아들.",
      "key": false
     }
    ],
@@ -4366,26 +4504,32 @@
     },
     {
      "who": "Pugi",
-     "en": "It's been 30 minutes!",
-     "ko": "30분째예요!",
+     "en": "We've been here forever!",
+     "ko": "여기서 엄청 오래 있었잖아요!",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Let's play a word game.",
-     "ko": "단어 게임하자.",
+     "en": "It's been ten minutes.",
+     "ko": "10분밖에 안 됐어.",
      "key": false
     },
     {
      "who": "Pugi",
-     "en": "Okay. I'm tired of standing, too.",
-     "ko": "좋아요. 서 있는 것도 힘들어요.",
+     "en": "It feels like an hour. I'm tired of standing!",
+     "ko": "한 시간 같아요. 서 있는 거 지겨워요!",
      "key": true
     },
     {
      "who": "Mom",
      "en": "Look! It's our turn!",
      "ko": "봐! 우리 차례다!",
+     "key": false
+    },
+    {
+     "who": "Pugi",
+     "en": "Finally!",
+     "ko": "드디어!",
      "key": false
     }
    ],
@@ -4427,38 +4571,38 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "Dino, be careful on the stairs!",
-     "ko": "디노야, 계단 조심해!",
+     "en": "Dino! Be careful on the stairs!",
+     "ko": "디노! 계단 조심해!",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Okay!",
-     "ko": "네!",
+     "en": "I am!",
+     "ko": "조심하고 있어요!",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "And don't run.",
-     "ko": "그리고 뛰지 마.",
+     "en": "And no running.",
+     "ko": "그리고 뛰지 말고.",
      "key": false
     },
     {
      "who": "Dino",
-     "en": "Look, Mom! A big dinosaur!",
-     "ko": "봐요, 엄마! 큰 공룡이에요!",
+     "en": "Mom, look! A giant dinosaur! It looks like me!",
+     "ko": "엄마, 봐요! 거대한 공룡! 저랑 닮았어요!",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Wow! Be careful with your juice.",
-     "ko": "와! 주스 조심해.",
+     "en": "Ha ha. Be careful with your juice!",
+     "ko": "하하. 주스 조심해!",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Oops. Almost!",
-     "ko": "앗. 쏟을 뻔!",
+     "en": "Whoa! ...That was close.",
+     "ko": "앗! ...쏟을 뻔했다.",
      "key": false
     }
    ],
@@ -4506,32 +4650,32 @@
     },
     {
      "who": "Berry",
-     "en": "Yes, teacher!",
-     "ko": "네, 선생님!",
+     "en": "Okay!",
+     "ko": "네!",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Wordy, don't forget!",
-     "ko": "워디야, 잊지 마!",
+     "en": "Wordy, don't forget! You always forget.",
+     "ko": "워디야, 잊지 마! 너 맨날 까먹잖아.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "I won't. I'll write it down.",
-     "ko": "안 잊어. 적어 놓을게.",
+     "en": "I won't! I'll write it down.",
+     "ko": "안 까먹어! 적어 둘게.",
      "key": false
     },
     {
      "who": "Teacher",
-     "en": "And don't forget to read every day.",
-     "ko": "그리고 매일 책 읽는 거 잊지 마세요.",
+     "en": "And don't forget to read every day!",
+     "ko": "그리고 매일 책 읽는 거 잊지 마세요!",
      "key": true
     },
     {
      "who": "Wordy",
-     "en": "Okay!",
-     "ko": "네!",
+     "en": "Got it!",
+     "ko": "알겠어요!",
      "key": false
     }
    ],
@@ -4573,38 +4717,38 @@
    "dialogue": [
     {
      "who": "Cindy",
-     "en": "Everyone, remember to wash your hands!",
-     "ko": "얘들아, 손 씻는 거 기억해!",
+     "en": "Okay, everyone! Remember to wash your hands!",
+     "ko": "자, 얘들아! 손 씻는 거 잊지 마!",
      "key": true
     },
     {
      "who": "Sungi",
-     "en": "I did!",
-     "ko": "나 씻었어!",
+     "en": "Already did!",
+     "ko": "벌써 씻었어!",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "Good. Uni, did you?",
+     "en": "Good. Uni?",
      "ko": "좋아. 유니는?",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "Oops. I'll go now.",
-     "ko": "앗. 지금 갈게.",
+     "en": "Oops... going now!",
+     "ko": "앗... 지금 갈게!",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "And remember to use soap.",
-     "ko": "그리고 비누 쓰는 거 기억해.",
+     "en": "And remember to use soap!",
+     "ko": "그리고 꼭 비누 써!",
      "key": true
     },
     {
      "who": "Uni",
-     "en": "Okay!",
-     "ko": "응!",
+     "en": "Yes, boss!",
+     "ko": "네, 대장님!",
      "key": false
     }
    ],
@@ -4653,30 +4797,36 @@
     {
      "who": "Foxy",
      "en": "Sure. Which part?",
-     "ko": "그럼. 어느 부분?",
+     "ko": "그래. 어느 부분?",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "The sky part. It's all blue!",
-     "ko": "하늘 부분. 다 파란색이야!",
+     "en": "The sky. It's all blue!",
+     "ko": "하늘. 다 파란색이야!",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "Look at the shapes. This one fits here.",
-     "ko": "모양을 봐. 이게 여기 맞아.",
+     "en": "Look at the shapes. See? This one goes here.",
+     "ko": "모양을 봐. 봤지? 이건 여기야.",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Wow! Can you help me find the corners?",
-     "ko": "와! 모서리 찾는 것도 도와줄래?",
+     "en": "Whoa, you're good.",
+     "ko": "우와, 잘한다.",
+     "key": false
+    },
+    {
+     "who": "Tai",
+     "en": "Can you help me find the corners, too?",
+     "ko": "모서리 찾는 것도 도와줄래?",
      "key": true
     },
     {
      "who": "Foxy",
-     "en": "Of course!",
+     "en": "Sure thing!",
      "ko": "물론이지!",
      "key": false
     }
@@ -4725,32 +4875,32 @@
     },
     {
      "who": "Lumi",
-     "en": "It's 12:50.",
-     "ko": "12시 50분이야.",
+     "en": "Uh... 12:50.",
+     "ko": "어... 12시 50분.",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "Oh no! Lunch is almost over.",
-     "ko": "이런! 점심시간 거의 끝났다.",
+     "en": "What? Lunch is almost over!",
+     "ko": "뭐? 점심시간 거의 끝났잖아!",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "What time is our next class?",
-     "ko": "다음 수업 몇 시야?",
+     "en": "Wait, what time is our next class?",
+     "ko": "잠깐, 다음 수업 몇 시지?",
      "key": true
     },
     {
      "who": "Mongi",
-     "en": "One o'clock. Let's run!",
-     "ko": "1시. 뛰자!",
+     "en": "One! Let's go!",
+     "ko": "1시! 가자!",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "Wait! Don't run. Walk fast!",
-     "ko": "잠깐! 뛰지 마. 빨리 걸어!",
+     "en": "Don't run! Walk fast!",
+     "ko": "뛰지 마! 빨리 걸어!",
      "key": false
     }
    ],
@@ -4792,32 +4942,32 @@
    "dialogue": [
     {
      "who": "Tori",
-     "en": "Can I have some cookies?",
-     "ko": "쿠키 좀 주세요.",
+     "en": "Hi! Can I get some cookies?",
+     "ko": "안녕하세요! 쿠키 좀 살 수 있을까요?",
      "key": false
     },
     {
      "who": "Clerk",
-     "en": "Sure. How many do you want?",
-     "ko": "네. 몇 개 드릴까요?",
+     "en": "Sure! How many do you want?",
+     "ko": "그럼요! 몇 개 드릴까요?",
      "key": true
     },
     {
      "who": "Tori",
-     "en": "Hmm... We're four people.",
-     "ko": "음... 우리 가족이 네 명이에요.",
+     "en": "Hmm... there are four of us.",
+     "ko": "음... 우리 가족이 네 명이니까.",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "Four cookies, please.",
-     "ko": "쿠키 네 개 주세요.",
+     "en": "Four, please. No, wait, five. One for me later!",
+     "ko": "네 개요. 아, 잠깐, 다섯 개요. 하나는 나중에 제가 먹을 거요!",
      "key": false
     },
     {
      "who": "Clerk",
-     "en": "How many bags do you need?",
-     "ko": "봉투는 몇 개 필요하세요?",
+     "en": "Ha ha. Smart! How many bags?",
+     "ko": "하하. 똑똑하네요! 봉투는 몇 개요?",
      "key": true
     },
     {
@@ -4866,7 +5016,7 @@
     {
      "who": "Dad",
      "en": "Uni, you need a new pencil case.",
-     "ko": "유니야, 새 필통이 필요하구나.",
+     "ko": "유니야, 새 필통 필요하지.",
      "key": false
     },
     {
@@ -4877,8 +5027,8 @@
     },
     {
      "who": "Uni",
-     "en": "The rabbit one or the rocket one...",
-     "ko": "토끼 거랑 로켓 거...",
+     "en": "Hmm... the bunny one? Or the rocket one?",
+     "ko": "음... 토끼? 아니면 로켓?",
      "key": false
     },
     {
@@ -4895,8 +5045,14 @@
     },
     {
      "who": "Uni",
-     "en": "Then I'll take the rocket one!",
-     "ko": "그럼 로켓 걸로 할게요!",
+     "en": "Rocket it is!",
+     "ko": "로켓으로 결정!",
+     "key": false
+    },
+    {
+     "who": "Dad",
+     "en": "Ha ha. Good choice.",
+     "ko": "하하. 잘 골랐어.",
      "key": false
     }
    ],
@@ -4945,19 +5101,19 @@
     {
      "who": "Wordy",
      "en": "Why don't we go to the beach?",
-     "ko": "우리 바다 가는 게 어때?",
+     "ko": "바다 가는 거 어때?",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Yes! Let's build a sandcastle.",
-     "ko": "좋아! 모래성 쌓자.",
+     "en": "Yes! Sandcastles!",
+     "ko": "좋아! 모래성!",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "But it's far.",
-     "ko": "근데 멀잖아.",
+     "en": "But it's kinda far.",
+     "ko": "근데 좀 멀잖아.",
      "key": false
     },
     {
@@ -4968,8 +5124,8 @@
     },
     {
      "who": "Berry",
-     "en": "Good idea!",
-     "ko": "좋은 생각이야!",
+     "en": "Ooh, good idea!",
+     "ko": "오, 좋은 생각!",
      "key": false
     }
    ],
@@ -5018,31 +5174,37 @@
     {
      "who": "Pingu",
      "en": "I lost my favorite toy.",
-     "ko": "제일 좋아하는 장난감을 잃어버렸어.",
+     "ko": "제일 좋아하는 장난감 잃어버렸어.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Oh no. Where did you have it last?",
-     "ko": "이런. 마지막에 어디 있었어?",
+     "en": "Oh no. Where did you see it last?",
+     "ko": "이런. 마지막으로 어디서 봤어?",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "I don't know.",
-     "ko": "모르겠어.",
+     "en": "I don't know...",
+     "ko": "몰라...",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Why are you crying? We can find it together!",
-     "ko": "왜 울어? 같이 찾으면 돼!",
+     "en": "Hey, why are you crying? We can find it together!",
+     "ko": "야, 왜 울어? 같이 찾으면 되지!",
      "key": true
     },
     {
      "who": "Pingu",
-     "en": "Really? Thank you, Sungi.",
-     "ko": "정말? 고마워, 숭이야.",
+     "en": "Really?",
+     "ko": "정말?",
+     "key": false
+    },
+    {
+     "who": "Sungi",
+     "en": "Of course. Come on!",
+     "ko": "당연하지. 가자!",
      "key": false
     }
    ],
@@ -5091,31 +5253,37 @@
     {
      "who": "Tai",
      "en": "Not mine.",
-     "ko": "내 거 아니야.",
+     "ko": "내 거 아냐.",
      "key": false
     },
     {
      "who": "Foxy",
      "en": "It has a star on it.",
-     "ko": "별 그림이 있어.",
+     "ko": "별 그려져 있어.",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "Oh! It's mine. Thank you!",
-     "ko": "아! 내 거야. 고마워!",
+     "en": "Oh! That's mine. Thanks!",
+     "ko": "아! 그거 내 거야. 고마워!",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "And whose pencil is this?",
-     "ko": "그리고 이건 누구 연필이야?",
+     "en": "Okay, and whose pencil is this?",
+     "ko": "좋아, 그럼 이 연필은 누구 거야?",
      "key": true
     },
     {
      "who": "Tai",
-     "en": "That's mine!",
-     "ko": "그건 내 거야!",
+     "en": "Oh, that's mine.",
+     "ko": "아, 그건 내 거.",
+     "key": false
+    },
+    {
+     "who": "Foxy",
+     "en": "You guys drop everything!",
+     "ko": "너희 진짜 다 떨어뜨리고 다닌다!",
      "key": false
     }
    ],
@@ -5157,38 +5325,44 @@
    "dialogue": [
     {
      "who": "Dino",
-     "en": "Six! I move six spaces.",
-     "ko": "6이다! 여섯 칸 간다.",
+     "en": "Six! One, two, three, four, five, six!",
+     "ko": "6이다! 하나, 둘, 셋, 넷, 다섯, 여섯!",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Now it's my turn to roll the dice.",
-     "ko": "이제 내가 주사위 굴릴 차례야.",
+     "en": "Okay, it's my turn to roll!",
+     "ko": "좋아, 이제 내가 굴릴 차례야!",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Go, Berry!",
-     "ko": "가라, 베리!",
+     "en": "Go, go, go!",
+     "ko": "가라, 가라!",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Two...",
-     "ko": "2...",
+     "en": "...Two. Aww.",
+     "ko": "...2. 에이.",
      "key": false
     },
     {
      "who": "Dino",
-     "en": "Ha ha! It's my turn again!",
-     "ko": "하하! 다시 내 차례야!",
+     "en": "Ha ha! My turn again!",
+     "ko": "하하! 또 내 차례!",
      "key": true
     },
     {
      "who": "Berry",
-     "en": "Wait! You skipped Mongi!",
-     "ko": "잠깐! 몽이 건너뛰었잖아!",
+     "en": "Wait, no! It's Mongi's turn!",
+     "ko": "잠깐, 아니지! 몽이 차례야!",
+     "key": false
+    },
+    {
+     "who": "Dino",
+     "en": "Oops.",
+     "ko": "앗.",
      "key": false
     }
    ],
@@ -5230,8 +5404,8 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "Who wants to wash the dishes?",
-     "ko": "설거지할 사람?",
+     "en": "Okay. Who's doing the dishes?",
+     "ko": "자. 설거지 누가 할래?",
      "key": false
     },
     {
@@ -5242,26 +5416,26 @@
     },
     {
      "who": "Mom",
-     "en": "Really? Thank you, Wordy!",
-     "ko": "정말? 고마워, 워디!",
+     "en": "Really? Wow, thanks, honey!",
+     "ko": "정말? 와, 고마워, 얘야!",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Then I'll dry them.",
-     "ko": "그럼 아빠가 닦을게.",
+     "en": "Then I'll dry.",
+     "ko": "그럼 아빠는 닦을게.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "And I'll put them away, too.",
-     "ko": "그리고 정리도 제가 할게요.",
+     "en": "And I'll put them away, too!",
+     "ko": "그리고 정리도 제가 할게요!",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "What a great team!",
-     "ko": "정말 멋진 팀이네!",
+     "en": "What a team!",
+     "ko": "완전 멋진 팀이네!",
      "key": false
     }
    ],
@@ -5303,8 +5477,8 @@
    "dialogue": [
     {
      "who": "Dad",
-     "en": "Oh! I forgot the milk.",
-     "ko": "아! 우유를 깜빡했다.",
+     "en": "Oh, shoot. I forgot the milk.",
+     "ko": "아, 이런. 우유를 깜빡했네.",
      "key": false
     },
     {
@@ -5315,26 +5489,26 @@
     },
     {
      "who": "Pugi",
-     "en": "Okay. I'll be here.",
+     "en": "Okay. I'll be right here.",
      "ko": "네. 여기 있을게요.",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Don't go anywhere!",
-     "ko": "아무 데도 가지 마!",
+     "en": "Don't go anywhere, okay?",
+     "ko": "아무 데도 가지 마, 알았지?",
      "key": false
     },
     {
      "who": "Pugi",
-     "en": "I'll be good, I promise.",
-     "ko": "얌전히 있을게요, 약속해요.",
+     "en": "I won't. I'll be good. Promise.",
+     "ko": "안 가요. 얌전히 있을게요. 약속.",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "Good boy.",
-     "ko": "착하구나.",
+     "en": "Thanks, buddy.",
+     "ko": "고마워, 아들.",
      "key": false
     }
    ],
@@ -5382,20 +5556,20 @@
     },
     {
      "who": "Dad",
-     "en": "Sure. Which book?",
-     "ko": "그래. 어떤 책?",
+     "en": "Sure. Which one?",
+     "ko": "그래. 어떤 거?",
      "key": false
     },
     {
      "who": "Tori",
-     "en": "The one about the dragon.",
-     "ko": "용 나오는 거요.",
+     "en": "The dragon one!",
+     "ko": "용 나오는 거요!",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Okay. Once upon a time...",
-     "ko": "좋아. 옛날 옛적에...",
+     "en": "Again? Okay. \"Once upon a time...\"",
+     "ko": "또? 알았어. \"옛날 옛적에...\"",
      "key": false
     },
     {
@@ -5406,8 +5580,8 @@
     },
     {
      "who": "Dad",
-     "en": "Of course.",
-     "ko": "물론이지.",
+     "en": "Of course I will.",
+     "ko": "당연하지.",
      "key": false
     }
    ],
@@ -5461,14 +5635,14 @@
     },
     {
      "who": "Cindy",
-     "en": "Yes. I have to go to my piano lesson.",
-     "ko": "응. 피아노 학원 가야 해.",
+     "en": "Yeah. I have to go to piano.",
+     "ko": "응. 피아노 가야 해.",
      "key": true
     },
     {
      "who": "Mongi",
-     "en": "Okay. See you tomorrow!",
-     "ko": "알았어. 내일 봐!",
+     "en": "Aww. Okay. See you tomorrow!",
+     "ko": "에이. 알았어. 내일 봐!",
      "key": false
     },
     {
@@ -5522,26 +5696,32 @@
    "dialogue": [
     {
      "who": "Uni",
-     "en": "Mom, I'm late! I'm late!",
-     "ko": "엄마, 늦었어요! 늦었어요!",
+     "en": "Mom! I'm late! I'm late!",
+     "ko": "엄마! 늦었어요! 늦었어요!",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Uni, you don't have to hurry.",
-     "ko": "유니야, 서두르지 않아도 돼.",
+     "en": "Uni, honey. You don't have to hurry.",
+     "ko": "유니야. 서두르지 않아도 돼.",
      "key": true
     },
     {
      "who": "Uni",
-     "en": "Why?",
-     "ko": "왜요?",
+     "en": "What? Why not?",
+     "ko": "네? 왜요?",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "It's Saturday!",
-     "ko": "오늘 토요일이야!",
+     "en": "It's Saturday.",
+     "ko": "오늘 토요일이야.",
+     "key": false
+    },
+    {
+     "who": "Uni",
+     "en": "...Oh.",
+     "ko": "...아.",
      "key": false
     },
     {
@@ -5552,8 +5732,8 @@
     },
     {
      "who": "Uni",
-     "en": "Yay! Back to bed!",
-     "ko": "야호! 다시 침대로!",
+     "en": "Yes! Back to bed!",
+     "ko": "앗싸! 다시 침대로!",
      "key": false
     }
    ],
@@ -5595,8 +5775,8 @@
    "dialogue": [
     {
      "who": "Dino",
-     "en": "Tai, I want to draw.",
-     "ko": "타이 형, 나 그림 그리고 싶어.",
+     "en": "Tai, I wanna draw something.",
+     "ko": "타이 형, 나 뭐 그리고 싶어.",
      "key": false
     },
     {
@@ -5607,26 +5787,26 @@
     },
     {
      "who": "Dino",
-     "en": "Really? Thanks!",
+     "en": "For real? Thanks!",
      "ko": "진짜? 고마워!",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "You can sit at my desk, too.",
-     "ko": "내 책상에 앉아도 돼.",
+     "en": "And you can sit at my desk.",
+     "ko": "그리고 내 책상에 앉아도 돼.",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "You're the best brother!",
-     "ko": "형 최고야!",
+     "en": "You're the best brother ever!",
+     "ko": "형 세상에서 최고야!",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Just clean up later, okay?",
-     "ko": "나중에 치우기만 해, 알았지?",
+     "en": "Just clean up after, okay?",
+     "ko": "다 하고 치우기만 해, 알았지?",
      "key": false
     }
    ],
@@ -5668,14 +5848,14 @@
    "dialogue": [
     {
      "who": "Lumi",
-     "en": "Excuse me. May I come in?",
-     "ko": "실례합니다. 들어가도 될까요?",
+     "en": "Excuse me, Ms. Kim. May I come in?",
+     "ko": "실례합니다, 김 선생님. 들어가도 될까요?",
      "key": true
     },
     {
      "who": "Teacher",
-     "en": "Yes, come in, Lumi.",
-     "ko": "그래, 들어오렴, 루미야.",
+     "en": "Of course. Come on in, Lumi.",
+     "ko": "물론이지. 들어오렴, 루미야.",
      "key": false
     },
     {
@@ -5686,20 +5866,20 @@
     },
     {
      "who": "Teacher",
-     "en": "Thank you.",
-     "ko": "고마워.",
+     "en": "Oh, thank you.",
+     "ko": "아, 고마워.",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "May I ask a question?",
-     "ko": "질문 하나 해도 될까요?",
+     "en": "Um, may I ask you a question?",
+     "ko": "음, 질문 하나 해도 될까요?",
      "key": true
     },
     {
      "who": "Teacher",
-     "en": "Of course!",
-     "ko": "물론이지!",
+     "en": "Sure. What is it?",
+     "ko": "그럼. 뭔데?",
      "key": false
     }
    ],
@@ -5747,33 +5927,39 @@
     },
     {
      "who": "Sungi",
-     "en": "Yes. I'm looking for a gift for my mom.",
-     "ko": "네. 엄마 선물을 찾고 있어요.",
+     "en": "Yes. I'm looking for a present for my mom.",
+     "ko": "네. 엄마 선물 찾고 있어요.",
      "key": true
     },
     {
      "who": "Clerk",
-     "en": "How about these flowers?",
-     "ko": "이 꽃은 어때요?",
+     "en": "Aw, that's sweet. How about these flowers?",
+     "ko": "어머, 착하다. 이 꽃은 어때요?",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "They're pretty! How much are they?",
-     "ko": "예뻐요! 얼마예요?",
+     "en": "Ooh, pretty! How much are they?",
+     "ko": "오, 예쁘다! 얼마예요?",
      "key": false
     },
     {
      "who": "Clerk",
-     "en": "5 dollars.",
+     "en": "Five dollars.",
      "ko": "5달러예요.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Great. I'm also looking for a card.",
-     "ko": "좋아요. 카드도 찾고 있어요.",
+     "en": "Perfect. Oh, I'm also looking for a card.",
+     "ko": "딱이에요. 아, 카드도 찾고 있어요.",
      "key": true
+    },
+    {
+     "who": "Clerk",
+     "en": "Right over there.",
+     "ko": "바로 저쪽에 있어요.",
+     "key": false
     }
    ],
    "nuance": [
@@ -5820,32 +6006,32 @@
     },
     {
      "who": "Wordy",
-     "en": "I'm on my way to school.",
-     "ko": "학교 가는 중이야.",
+     "en": "I'm on my way to school!",
+     "ko": "학교 가는 중이야!",
      "key": true
     },
     {
      "who": "Berry",
-     "en": "Hurry! The bell rings in five minutes.",
-     "ko": "서둘러! 5분 뒤에 종 쳐.",
+     "en": "Hurry! The bell rings in five minutes!",
+     "ko": "서둘러! 5분 있으면 종 쳐!",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "I know! I'm running.",
-     "ko": "알아! 뛰고 있어.",
+     "en": "I know, I know! I'm running!",
+     "ko": "알아, 알아! 뛰고 있어!",
      "key": false
     },
     {
      "who": "Wordy",
      "en": "I'm on my way!",
-     "ko": "가고 있어!",
+     "ko": "가고 있다고!",
      "key": true
     },
     {
      "who": "Berry",
-     "en": "See you soon!",
-     "ko": "곧 보자!",
+     "en": "Okay, see you soon!",
+     "ko": "알았어, 이따 봐!",
      "key": false
     }
    ],
@@ -5887,8 +6073,8 @@
    "dialogue": [
     {
      "who": "Mom",
-     "en": "How is it?",
-     "ko": "어때?",
+     "en": "So? How is it?",
+     "ko": "어때? 맞아?",
      "key": false
     },
     {
@@ -5899,26 +6085,26 @@
     },
     {
      "who": "Mom",
-     "en": "Let's try a smaller size.",
-     "ko": "더 작은 사이즈 입어 보자.",
+     "en": "Okay, let's try a smaller size.",
+     "ko": "그래, 작은 사이즈 입어 보자.",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "This one is good.",
-     "ko": "이건 좋아요.",
+     "en": "Ooh, this one fits!",
+     "ko": "오, 이거 맞아요!",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "But it's too expensive.",
-     "ko": "근데 너무 비싸요.",
+     "en": "Wait... it's too expensive.",
+     "ko": "잠깐... 너무 비싸요.",
      "key": true
     },
     {
      "who": "Mom",
      "en": "Ha ha, don't worry. It's on sale!",
-     "ko": "하하, 걱정 마. 할인 중이야!",
+     "ko": "하하, 걱정 마. 세일 중이야!",
      "key": false
     }
    ],
@@ -5960,26 +6146,26 @@
    "dialogue": [
     {
      "who": "Mongi",
-     "en": "Dad, is this tent okay?",
-     "ko": "아빠, 이 텐트 괜찮아요?",
+     "en": "Dad, what about this tent?",
+     "ko": "아빠, 이 텐트는 어때요?",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Let me see. Yes, it's big enough.",
-     "ko": "어디 보자. 응, 충분히 커.",
+     "en": "Let me see. Yeah, it's big enough.",
+     "ko": "어디 보자. 응, 충분히 크네.",
      "key": true
     },
     {
      "who": "Mongi",
-     "en": "For all of us?",
-     "ko": "우리 다 들어가요?",
+     "en": "For all four of us?",
+     "ko": "우리 넷 다?",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Yes. Four people.",
-     "ko": "응. 네 명.",
+     "en": "Yep.",
+     "ko": "응.",
      "key": false
     },
     {
@@ -5990,8 +6176,8 @@
     },
     {
      "who": "Dad",
-     "en": "Hmm, not for winter. Only for summer.",
-     "ko": "음, 겨울은 안 돼. 여름용이야.",
+     "en": "Hmm, nope. Summer only.",
+     "ko": "음, 아니. 여름용이야.",
      "key": false
     }
    ],
@@ -6033,8 +6219,8 @@
    "dialogue": [
     {
      "who": "Foxy",
-     "en": "Uni, I like your shoes!",
-     "ko": "유니야, 네 신발 멋지다!",
+     "en": "Uni! I like your shoes!",
+     "ko": "유니! 네 신발 예쁘다!",
      "key": true
     },
     {
@@ -6045,25 +6231,31 @@
     },
     {
      "who": "Foxy",
-     "en": "They light up!",
-     "ko": "불도 들어오네!",
+     "en": "Wait, they light up?!",
+     "ko": "잠깐, 불 들어와?!",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "Yes! Look!",
+     "en": "Yep! Watch!",
      "ko": "응! 봐 봐!",
      "key": false
     },
     {
+     "who": "Foxy",
+     "en": "So cool!",
+     "ko": "완전 멋져!",
+     "key": false
+    },
+    {
      "who": "Uni",
-     "en": "I like your hair clip, too.",
-     "ko": "나도 네 머리핀 예뻐.",
+     "en": "Oh, and I like your hair clip!",
+     "ko": "아, 그리고 네 머리핀 예쁘다!",
      "key": true
     },
     {
      "who": "Foxy",
-     "en": "Thank you! My grandma gave it to me.",
+     "en": "Thanks! It's from my grandma.",
      "ko": "고마워! 할머니가 주셨어.",
      "key": false
     }
@@ -6107,19 +6299,19 @@
     {
      "who": "Cindy",
      "en": "Tai, you look happy today!",
-     "ko": "타이야, 오늘 기분 좋아 보인다!",
+     "ko": "타이, 오늘 기분 좋아 보인다!",
      "key": true
     },
     {
      "who": "Tai",
-     "en": "I am! I got a new puppy.",
-     "ko": "맞아! 새 강아지가 생겼어.",
+     "en": "I am! We got a puppy!",
+     "ko": "맞아! 우리 강아지 생겼어!",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "Wow! What's its name?",
-     "ko": "와! 이름이 뭐야?",
+     "en": "No way! What's its name?",
+     "ko": "말도 안 돼! 이름이 뭐야?",
      "key": false
     },
     {
@@ -6130,14 +6322,14 @@
     },
     {
      "who": "Tai",
-     "en": "You look tired. Are you okay?",
-     "ko": "넌 피곤해 보인다. 괜찮아?",
+     "en": "Hey, you look kinda tired. You okay?",
+     "ko": "근데 너 좀 피곤해 보여. 괜찮아?",
      "key": true
     },
     {
      "who": "Cindy",
-     "en": "I stayed up late. But I'm okay.",
-     "ko": "늦게 잤어. 근데 괜찮아.",
+     "en": "Yeah. I went to bed late.",
+     "ko": "응. 늦게 잤어.",
      "key": false
     }
    ],
@@ -6179,20 +6371,20 @@
    "dialogue": [
     {
      "who": "Lumi",
-     "en": "What a beautiful day!",
-     "ko": "정말 좋은 날이다!",
+     "en": "Wow! What a beautiful day!",
+     "ko": "와! 날씨 진짜 좋다!",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "The sky is so blue.",
-     "ko": "하늘이 정말 파랗다.",
+     "en": "I know. The sky is so blue.",
+     "ko": "그러게. 하늘이 엄청 파랗다.",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "It's perfect for a picnic.",
-     "ko": "소풍 가기 딱 좋아요.",
+     "en": "Perfect for a picnic!",
+     "ko": "소풍 가기 딱이에요!",
      "key": false
     },
     {
@@ -6203,14 +6395,20 @@
     },
     {
      "who": "Lumi",
-     "en": "Gimbap! What a nice surprise!",
-     "ko": "김밥이다! 정말 신난다!",
+     "en": "Wait... is it gimbap?",
+     "ko": "잠깐... 김밥이에요?",
+     "key": false
+    },
+    {
+     "who": "Lumi",
+     "en": "What a nice surprise!",
+     "ko": "완전 서프라이즈다!",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Have fun!",
-     "ko": "재밌게 놀아!",
+     "en": "Ha ha. Have fun, sweetie!",
+     "ko": "하하. 재밌게 놀아, 우리 딸!",
      "key": false
     }
    ],
@@ -6252,32 +6450,32 @@
    "dialogue": [
     {
      "who": "Dino",
-     "en": "Dad! I got my yellow belt!",
-     "ko": "아빠! 저 노란 띠 땄어요!",
+     "en": "Dad! Dad! I got my yellow belt!",
+     "ko": "아빠! 아빠! 저 노란 띠 땄어요!",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "Wow! I'm so proud of you.",
-     "ko": "와! 정말 자랑스럽다.",
+     "en": "Whoa! I'm so proud of you!",
+     "ko": "우와! 정말 자랑스럽다!",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "I practiced every day.",
-     "ko": "매일 연습했어요.",
+     "en": "I practiced every single day.",
+     "ko": "진짜 하루도 안 빼고 연습했어요.",
      "key": false
     },
     {
      "who": "Dad",
-     "en": "I know. You worked hard.",
-     "ko": "알지. 열심히 했잖아.",
+     "en": "I know. You worked so hard.",
+     "ko": "알지. 정말 열심히 했잖아.",
      "key": false
     },
     {
      "who": "Dino",
-     "en": "I'm proud of myself, too!",
-     "ko": "저도 제가 자랑스러워요!",
+     "en": "I'm kinda proud of myself, too.",
+     "ko": "저도 제가 좀 자랑스러워요.",
      "key": true
     },
     {
@@ -6325,20 +6523,20 @@
    "dialogue": [
     {
      "who": "Berry",
-     "en": "Mom, I miss Grandma.",
-     "ko": "엄마, 할머니 보고 싶어요.",
+     "en": "Mom... I miss Grandma.",
+     "ko": "엄마... 할머니 보고 싶어요.",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Me too. Let's call her.",
-     "ko": "엄마도. 전화해 보자.",
+     "en": "Aw, me too. Wanna call her?",
+     "ko": "아, 엄마도. 전화해 볼까?",
      "key": false
     },
     {
      "who": "Grandma",
-     "en": "Hello, Berry!",
-     "ko": "여보세요, 베리야!",
+     "en": "Hello? Berry?",
+     "ko": "여보세요? 베리니?",
      "key": false
     },
     {
@@ -6349,14 +6547,20 @@
     },
     {
      "who": "Grandma",
-     "en": "I miss you, too, sweetie.",
-     "ko": "할머니도 보고 싶단다, 우리 강아지.",
+     "en": "Oh, I miss you too, sweetie.",
+     "ko": "아이고, 할머니도 보고 싶어, 우리 강아지.",
      "key": false
     },
     {
      "who": "Berry",
-     "en": "Can I visit again soon?",
-     "ko": "곧 또 가도 돼요?",
+     "en": "Can I come visit again soon?",
+     "ko": "곧 또 놀러 가도 돼요?",
+     "key": false
+    },
+    {
+     "who": "Grandma",
+     "en": "Anytime!",
+     "ko": "언제든지!",
      "key": false
     }
    ],
@@ -6398,38 +6602,44 @@
    "dialogue": [
     {
      "who": "Sungi",
-     "en": "You're really good at soccer!",
-     "ko": "너 축구 진짜 잘한다!",
+     "en": "Dude, you're really good at soccer!",
+     "ko": "야, 너 축구 진짜 잘한다!",
      "key": false
     },
     {
      "who": "Pugi",
      "en": "Thanks! I love playing soccer.",
-     "ko": "고마워! 축구하는 거 정말 좋아.",
+     "ko": "고마워! 나 축구하는 거 완전 좋아해.",
      "key": true
     },
     {
      "who": "Pugi",
-     "en": "What do you like doing?",
-     "ko": "넌 뭐 하는 거 좋아해?",
+     "en": "What about you? What do you like doing?",
+     "ko": "너는? 뭐 하는 거 좋아해?",
      "key": false
     },
     {
      "who": "Sungi",
      "en": "I love climbing trees!",
-     "ko": "난 나무 타는 거 정말 좋아!",
+     "ko": "난 나무 타는 거 완전 좋아해!",
      "key": true
     },
     {
      "who": "Pugi",
-     "en": "Ha ha, of course you do!",
-     "ko": "하하, 역시!",
+     "en": "Ha ha, of course you do.",
+     "ko": "하하, 역시 그렇겠지.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Let's play soccer, then climb!",
-     "ko": "축구하고 나무 타자!",
+     "en": "Soccer first, then trees?",
+     "ko": "축구 먼저, 그다음 나무?",
+     "key": false
+    },
+    {
+     "who": "Pugi",
+     "en": "Deal!",
+     "ko": "콜!",
      "key": false
     }
    ],
@@ -6472,13 +6682,13 @@
     {
      "who": "Pingu",
      "en": "Hi! I'm Pingu.",
-     "ko": "안녕! 나는 핑구야.",
+     "ko": "안녕! 난 핑구야.",
      "key": false
     },
     {
      "who": "Tori",
      "en": "Hi, Pingu. I'm Tori.",
-     "ko": "안녕, 핑구. 나는 토리야.",
+     "ko": "안녕, 핑구. 난 토리야.",
      "key": false
     },
     {
@@ -6490,12 +6700,12 @@
     {
      "who": "Tori",
      "en": "Nice to meet you, too!",
-     "ko": "나도 만나서 반가워!",
+     "ko": "나도 반가워!",
      "key": true
     },
     {
      "who": "Pingu",
-     "en": "Do you want to sit with me?",
+     "en": "Wanna sit with me?",
      "ko": "나랑 같이 앉을래?",
      "key": false
     },
@@ -6550,26 +6760,26 @@
     },
     {
      "who": "Dad",
-     "en": "Sure. It's hot, right?",
+     "en": "Sure. Hot in here, huh?",
      "ko": "그럼. 덥지?",
      "key": false
     },
     {
      "who": "Cindy",
-     "en": "Yes. Ah, much better.",
+     "en": "Yeah. Ahh, much better.",
      "ko": "네. 아, 훨씬 낫다.",
      "key": false
     },
     {
      "who": "Cindy",
      "en": "Is it okay if I play some music?",
-     "ko": "음악 틀어도 괜찮아요?",
+     "ko": "음악 좀 틀어도 괜찮아요?",
      "key": true
     },
     {
      "who": "Dad",
-     "en": "Okay, but not too loud.",
-     "ko": "좋아, 근데 너무 크게는 말고.",
+     "en": "Sure. Just not too loud.",
+     "ko": "그래. 너무 크게만 말고.",
      "key": false
     },
     {
@@ -6623,32 +6833,32 @@
     },
     {
      "who": "Mom",
-     "en": "Hmm, it's a little cold.",
-     "ko": "음, 좀 추운데.",
+     "en": "Hmm... it's kinda cold out.",
+     "ko": "음... 밖에 좀 추운데.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "Please! Can we see the penguins?",
-     "ko": "제발요! 펭귄 봐도 돼요?",
+     "en": "Please? Can we see the penguins?",
+     "ko": "제발요? 펭귄 보면 안 돼요?",
      "key": true
     },
     {
      "who": "Mom",
-     "en": "Penguins like the cold!",
-     "ko": "펭귄은 추운 거 좋아하지!",
+     "en": "Well... penguins do like the cold.",
+     "ko": "하긴... 펭귄은 추운 거 좋아하지.",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "Okay. Let's go after lunch.",
-     "ko": "좋아. 점심 먹고 가자.",
+     "en": "Okay. After lunch.",
+     "ko": "좋아. 점심 먹고.",
      "key": false
     },
     {
      "who": "Wordy",
-     "en": "Yay! Thank you, Mom!",
-     "ko": "야호! 고마워요, 엄마!",
+     "en": "Yes! Thank you!",
+     "ko": "앗싸! 고마워요!",
      "key": false
     }
    ],
@@ -6690,20 +6900,20 @@
    "dialogue": [
     {
      "who": "Foxy",
-     "en": "I'll make the poster.",
-     "ko": "내가 포스터 만들게.",
+     "en": "Okay, I'll make the poster.",
+     "ko": "좋아, 내가 포스터 만들게.",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "Then I'll write the story.",
-     "ko": "그럼 내가 이야기 쓸게.",
+     "en": "And I'll write the story.",
+     "ko": "그럼 난 이야기 쓸게.",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "Let me know if you need help.",
-     "ko": "도움 필요하면 알려 줘.",
+     "en": "Cool. Let me know if you need help.",
+     "ko": "좋아. 도움 필요하면 알려 줘.",
      "key": true
     },
     {
@@ -6714,14 +6924,14 @@
     },
     {
      "who": "Mongi",
-     "en": "Let me know when you're done.",
-     "ko": "다 하면 알려 줘.",
+     "en": "And let me know when you're done, okay?",
+     "ko": "그리고 다 하면 알려 줘, 알았지?",
      "key": true
     },
     {
      "who": "Foxy",
-     "en": "Okay! I'll text you.",
-     "ko": "알았어! 문자할게.",
+     "en": "Sure. I'll text you.",
+     "ko": "응. 문자할게.",
      "key": false
     }
    ],
@@ -6764,37 +6974,43 @@
     {
      "who": "Uni",
      "en": "Tai! What's wrong with your arm?",
-     "ko": "타이야! 팔 왜 그래?",
+     "ko": "타이! 팔 왜 그래?",
      "key": true
     },
     {
      "who": "Tai",
      "en": "I fell off my bike.",
-     "ko": "자전거에서 넘어졌어.",
+     "ko": "자전거 타다 넘어졌어.",
      "key": false
     },
     {
      "who": "Uni",
      "en": "Oh no! Does it hurt?",
-     "ko": "이런! 아파?",
+     "ko": "어떡해! 아파?",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "A little.",
-     "ko": "조금.",
+     "en": "A little. I'm okay.",
+     "ko": "조금. 괜찮아.",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "What's wrong with your bike?",
-     "ko": "자전거는 어떻게 됐어?",
+     "en": "What about your bike? What's wrong with it?",
+     "ko": "자전거는? 어떻게 됐어?",
      "key": true
     },
     {
      "who": "Tai",
-     "en": "The wheel is broken.",
+     "en": "The wheel's broken.",
      "ko": "바퀴가 망가졌어.",
+     "key": false
+    },
+    {
+     "who": "Uni",
+     "en": "Aw, poor bike.",
+     "ko": "아이고, 불쌍한 자전거.",
      "key": false
     }
    ],
@@ -6842,32 +7058,32 @@
     },
     {
      "who": "Sungi",
-     "en": "Um... I don't know.",
-     "ko": "음... 모르겠어요.",
+     "en": "Um... I don't know?",
+     "ko": "음... 몰라요?",
      "key": false
     },
     {
      "who": "Mom",
-     "en": "You have cream on your face.",
-     "ko": "얼굴에 크림 묻었는데.",
+     "en": "Really? You've got cream on your face.",
+     "ko": "그래? 얼굴에 크림 묻었는데.",
      "key": false
     },
     {
      "who": "Sungi",
-     "en": "Oops. I'm sorry, Mom.",
-     "ko": "앗. 죄송해요, 엄마.",
+     "en": "...Oops. Sorry, Mom.",
+     "ko": "...앗. 죄송해요, 엄마.",
      "key": false
     },
     {
      "who": "Mom",
      "en": "Ha ha. What happened to \"I don't know\"?",
-     "ko": "하하. \"모르겠어요\"는 어떻게 된 거야?",
+     "ko": "하하. \"몰라요\"는 어디 갔어?",
      "key": true
     },
     {
      "who": "Sungi",
-     "en": "It was so yummy!",
-     "ko": "너무 맛있었어요!",
+     "en": "It was just too yummy!",
+     "ko": "너무 맛있었단 말이에요!",
      "key": false
     }
    ],
@@ -6910,13 +7126,13 @@
     {
      "who": "Berry",
      "en": "Dino, did you finish your homework?",
-     "ko": "디노야, 숙제 다 했어?",
+     "ko": "디노, 숙제 다 했어?",
      "key": true
     },
     {
      "who": "Dino",
-     "en": "Oh no! What homework?",
-     "ko": "앗! 무슨 숙제?",
+     "en": "What homework?",
+     "ko": "무슨 숙제?",
      "key": false
     },
     {
@@ -6927,8 +7143,8 @@
     },
     {
      "who": "Dino",
-     "en": "I forgot!",
-     "ko": "깜빡했어!",
+     "en": "Oh no. I totally forgot!",
+     "ko": "이런. 완전 까먹었다!",
      "key": false
     },
     {
@@ -6939,8 +7155,8 @@
     },
     {
      "who": "Dino",
-     "en": "Yes! Thanks, Berry.",
-     "ko": "응! 고마워, 베리.",
+     "en": "Yeah, it's in my bag. Thanks!",
+     "ko": "응, 가방에 있어. 고마워!",
      "key": false
     }
    ],
@@ -6983,37 +7199,37 @@
     {
      "who": "Teacher",
      "en": "Who broke the vase?",
-     "ko": "누가 꽃병 깨뜨렸니?",
+     "ko": "꽃병 누가 깼니?",
      "key": false
     },
     {
      "who": "Pingu",
      "en": "I didn't do it!",
-     "ko": "저 안 그랬어요!",
+     "ko": "저 아니에요!",
      "key": true
     },
     {
      "who": "Teacher",
-     "en": "Hmm. Then who?",
-     "ko": "음. 그럼 누구지?",
+     "en": "Hmm. Then who did?",
+     "ko": "음. 그럼 누가 그랬지?",
      "key": false
     },
     {
      "who": "Foxy",
-     "en": "Look! The window is open. It was the wind.",
-     "ko": "보세요! 창문이 열려 있어요. 바람 때문이에요.",
+     "en": "Look! The window's open. It was the wind!",
+     "ko": "보세요! 창문이 열려 있어요. 바람 때문이에요!",
      "key": false
     },
     {
      "who": "Pingu",
-     "en": "See? I didn't touch it.",
-     "ko": "거봐요. 저 안 만졌어요.",
+     "en": "See? I didn't even touch it.",
+     "ko": "거봐요. 저 손도 안 댔어요.",
      "key": true
     },
     {
      "who": "Teacher",
-     "en": "Sorry, Pingu.",
-     "ko": "미안하다, 핑구야.",
+     "en": "Oh. Sorry, Pingu.",
+     "ko": "아. 미안하다, 핑구야.",
      "key": false
     }
    ],
@@ -7055,14 +7271,14 @@
    "dialogue": [
     {
      "who": "Wordy",
-     "en": "Let's eat!",
-     "ko": "먹자!",
+     "en": "Lunchtime!",
+     "ko": "점심시간이다!",
      "key": false
     },
     {
      "who": "Mongi",
      "en": "Oh no... I forgot my lunch box.",
-     "ko": "이런... 도시락 깜빡했어.",
+     "ko": "이런... 도시락 깜빡했다.",
      "key": true
     },
     {
@@ -7073,20 +7289,20 @@
     },
     {
      "who": "Mongi",
-     "en": "Really? Thank you, Wordy!",
-     "ko": "진짜? 고마워, 워디!",
+     "en": "Really? You're the best!",
+     "ko": "진짜? 너 최고야!",
      "key": false
     },
     {
      "who": "Mongi",
-     "en": "I forgot to say... you're the best!",
-     "ko": "말하는 걸 깜빡했는데... 너 최고야!",
+     "en": "Oh, and I forgot to tell you... happy birthday!",
+     "ko": "아, 그리고 말하는 걸 깜빡했는데... 생일 축하해!",
      "key": true
     },
     {
      "who": "Wordy",
-     "en": "Ha ha. You're welcome!",
-     "ko": "하하. 별말을!",
+     "en": "Ha ha. That was yesterday.",
+     "ko": "하하. 그거 어제였어.",
      "key": false
     }
    ],
@@ -7134,20 +7350,20 @@
     },
     {
      "who": "Tai",
-     "en": "I know! I can't wait to go to the beach.",
-     "ko": "맞아! 빨리 바다 가고 싶어.",
+     "en": "I know! I can't wait to go to the beach!",
+     "ko": "그러니까! 빨리 바다 가고 싶어!",
      "key": true
     },
     {
      "who": "Mongi",
-     "en": "Are you going with your family?",
-     "ko": "가족이랑 가?",
+     "en": "With your family?",
+     "ko": "가족이랑?",
      "key": false
     },
     {
      "who": "Tai",
-     "en": "Yes! I can't wait to swim in the sea.",
-     "ko": "응! 바다에서 수영하는 거 너무 기다려져.",
+     "en": "Yep! I can't wait to swim in the ocean!",
+     "ko": "응! 바다에서 수영하는 거 너무 기대돼!",
      "key": true
     },
     {
@@ -7158,7 +7374,7 @@
     },
     {
      "who": "Tai",
-     "en": "Sure!",
+     "en": "For sure!",
      "ko": "당연하지!",
      "key": false
     }
@@ -7213,25 +7429,25 @@
     },
     {
      "who": "Uni",
-     "en": "Wait! Are you coming to the library on Saturday?",
-     "ko": "잠깐! 토요일에 도서관 와?",
+     "en": "Oh wait! You're coming to the library on Saturday, right?",
+     "ko": "아 잠깐! 토요일에 도서관 오는 거지?",
      "key": false
     },
     {
      "who": "Lumi",
-     "en": "Yes!",
+     "en": "Yep!",
      "ko": "응!",
      "key": false
     },
     {
      "who": "Uni",
-     "en": "Great! See you on Saturday, then.",
-     "ko": "좋아! 그럼 토요일에 봐.",
+     "en": "Cool. See you on Saturday, then!",
+     "ko": "좋아. 그럼 토요일에 봐!",
      "key": true
     },
     {
      "who": "Lumi",
-     "en": "See you!",
+     "en": "See ya!",
      "ko": "또 봐!",
      "key": false
     }
@@ -7280,8 +7496,8 @@
     },
     {
      "who": "Dad",
-     "en": "Bye, Wordy! Have a nice day!",
-     "ko": "잘 다녀와, 워디! 좋은 하루 보내!",
+     "en": "Bye, buddy! Have a nice day!",
+     "ko": "잘 다녀와, 아들! 좋은 하루 보내!",
      "key": true
     },
     {
