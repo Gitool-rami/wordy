@@ -753,6 +753,14 @@ function voxFor(who){const k=String(who||'').toLowerCase(),id=k==='tai'?'tyg':k,
   const sex=v[0]==='k'?(i%2?'m':'f'):v[0]==='g'?'f':v[0];
   return {voice:voicePick(sex,v[0]==='k'||v[0]==='g'?0:i)||voice,pitch:v[1],rate:v[2]*(st.p?st.p.rate:.9)}}
 function utter(t,who,slow){const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-US';const o=who?voxFor(who):{voice,pitch:1,rate:st.p?st.p.rate:.9};if(o.voice){u.voice=o.voice;u.lang=o.voice.lang}u.pitch=Math.min(2,o.pitch);u.rate=o.rate*(slow?.7:1);return u}
+/* 녹음된 AI 음성(audio/dXXX/*.mp3)이 있으면 그걸, 없으면 기기 목소리 */
+let AUD=null;
+function stopAud(){if(AUD){AUD.onended=null;AUD.onerror=null;try{AUD.pause()}catch(e){}AUD=null}try{speechSynthesis.cancel()}catch(e){}}
+function ttsOne(t,who,slow,done){try{const u=utter(t,who,slow);u.onend=()=>done&&done();speechSynthesis.speak(u)}catch(e){done&&done()}}
+function playClip(src,t,who,slow,done){stopAud();if(!src){ttsOne(t,who,slow,done);return}
+  const a=new Audio(src);AUD=a;let fb=false;const fail=()=>{if(fb||AUD!==a)return;fb=true;AUD=null;ttsOne(t,who,slow,done)};
+  a.onerror=fail;a.onended=()=>{if(AUD===a){AUD=null;done&&done()}};if(slow){a.playbackRate=.72;a.preservesPitch=true}a.play().catch(fail)}
+function playSeq(items,k=0){if(k>=items.length)return;const x=items[k];playClip(x.src,x.en,x.who,false,()=>{if(AUD===null)setTimeout(()=>playSeq(items,k+1),250)})}
 function speakAs(t,who){try{speechSynthesis.cancel();speechSynthesis.speak(utter(t,who))}catch(e){}}
 function speakSeq(list){try{speechSynthesis.cancel();for(const x of list)speechSynthesis.speak(utter(x.en,x.who))}catch(e){}}
 function markStudy(p,t){if(p.last!==t){p.streak=p.last===t-1?p.streak+1:1;p.last=t;p.best=Math.max(p.best,p.streak)}}
@@ -777,16 +785,17 @@ function openDay(d){
   const p=st.p,steps=['오늘의 문장','상황 대화','뉘앙스','바꿔 말하기','따라 말하기'];let i=0,rec=null;
   L={daily:true,timer:null,ids:[]};
   $('#layer').innerHTML=`<div class="lesson"><div class="in"><div class="lhead"><button class="x" id="lx" aria-label="그만하기">✕</button><div class="bar"><i id="lbar" style="width:0"></i></div></div><div class="lbody" id="lb"></div></div></div>`;
-  $('#lx').onclick=()=>{try{speechSynthesis.cancel();rec&&rec.abort()}catch(e){}$('#layer').innerHTML='';L=null;render()};
-  const spk=(t,c='')=>`<button class="spk ${c}" data-dsay="${esc(plain(t))}" aria-label="듣기">🔊</button>`;
+  $('#lx').onclick=()=>{stopAud();try{rec&&rec.abort()}catch(e){}$('#layer').innerHTML='';L=null;render()};
+  const A=f=>`audio/${d.id}/${f}.mp3`;
+  const spk=(t,f)=>`<button class="spk" data-dsay="${esc(plain(t))}" data-aud="${A(f)}" data-who="Wordy" aria-label="듣기">🔊</button>`;
   const first=d.dialogue&&d.dialogue[0]&&d.dialogue[0].who;
   const body=[
    ()=>`<div style="text-align:center">${bear('happy',110)}<div class="muted">${d.emoji||''} ${esc(d.situation||'')} · Day ${d.day}</div><div class="dpat en" style="font-size:34px;margin:8px 0">${esc(d.pattern)}</div><div class="t" style="font-size:20px">${esc(d.pattern_ko)}</div></div>
-     <div class="card dex"><div class="row">${spk(d.example_en)}<div class="grow"><div class="en" style="font-size:20px">${esc(d.example_en)}</div><div class="muted">${esc(d.example_ko)}</div></div></div></div>`,
-   ()=>`<div class="muted" style="text-align:center;margin-bottom:8px">🎬 ${esc(d.scene||'')}</div><div class="chat">${(d.dialogue||[]).map(x=>{const w=whoOf(x.who),r=x.who!==first;return `<div class="cl ${r?'r':''}">${w.av}<div class="cb ${x.key?'key':''}" data-dsay="${esc(plain(x.en))}" data-who="${esc(x.who)}"><small>${esc(w.name)}</small><div class="en">${md(x.en)}</div><div class="muted">${esc(x.ko)}</div></div></div>`}).join('')}</div>
+     <div class="card dex"><div class="row">${spk(d.example_en,'ex')}<div class="grow"><div class="en" style="font-size:20px">${esc(d.example_en)}</div><div class="muted">${esc(d.example_ko)}</div></div></div></div>`,
+   ()=>`<div class="muted" style="text-align:center;margin-bottom:8px">🎬 ${esc(d.scene||'')}</div><div class="chat">${(d.dialogue||[]).map((x,j)=>{const w=whoOf(x.who),r=x.who!==first;return `<div class="cl ${r?'r':''}">${w.av}<div class="cb ${x.key?'key':''}" data-dsay="${esc(plain(x.en))}" data-who="${esc(x.who)}" data-aud="${A('l'+(j+1))}"><small>${esc(w.name)}</small><div class="en">${md(x.en)}</div><div class="muted">${esc(x.ko)}</div></div></div>`}).join('')}</div>
      <button class="btn sky" id="dall" style="margin-top:12px">🔊 대화 전체 듣기</button><p class="muted" style="text-align:center">말풍선을 누르면 한 줄씩 들을 수 있어요. 노란 줄이 오늘의 문장이에요.</p>`,
    ()=>`<div style="text-align:center">${bear('think',100)}<div class="t" style="font-size:22px">원어민은 이런 느낌으로 써요</div></div><div class="card"><ul class="dnu">${(d.nuance||[]).map(x=>`<li>${md(x)}</li>`).join('')}</ul></div>`,
-   ()=>`<div class="t" style="font-size:22px;text-align:center;margin-bottom:10px">단어만 바꿔서 말해 봐요</div>${(d.swaps||[]).map(x=>`<div class="card dex"><div class="row">${spk(x.en)}<div class="grow"><div class="en" style="font-size:19px">${md(x.en)}</div><div class="muted">${esc(x.ko)}</div></div></div></div>`).join('')}`,
+   ()=>`<div class="t" style="font-size:22px;text-align:center;margin-bottom:10px">단어만 바꿔서 말해 봐요</div>${(d.swaps||[]).map((x,j)=>`<div class="card dex"><div class="row">${spk(x.en,'s'+(j+1))}<div class="grow"><div class="en" style="font-size:19px">${md(x.en)}</div><div class="muted">${esc(x.ko)}</div></div></div></div>`).join('')}`,
    ()=>{const sr=window.SpeechRecognition||window.webkitSpeechRecognition;return `<div style="text-align:center">${bear('go',100)}<div class="t" style="font-size:22px">끊어서 따라 말해 봐요</div><div class="dpat en" style="font-size:26px;margin:10px 0">${esc(d.repeat&&d.repeat.chunks||d.example_en)}</div><div class="muted" style="font-size:16px">${md(d.repeat&&d.repeat.tip||'')}</div></div>
      <div class="row" style="gap:10px;margin-top:14px"><button class="btn sky" id="dl1">🔊 듣기</button><button class="btn ghost" id="dl2">🐢 천천히</button></div>
      ${sr?`<button class="btn" id="dmic" style="margin-top:12px;background:var(--mint);box-shadow:0 5px 0 var(--mintD)">🎤 말해 보기</button><div id="dres" class="card" style="display:none;text-align:center;margin-top:12px"></div>`:`<p class="muted" style="text-align:center;margin-top:12px">소리 내서 3번 따라 말해 보세요!</p>`}`}
@@ -795,10 +804,10 @@ function openDay(d){
     $('#lbar').style.width=(i/steps.length*100)+'%';
     $('#lb').innerHTML=`<div class="dstep"><div class="dtag">${i+1}. ${steps[i]}</div>${body[i]()}</div><button class="btn" id="dnext" style="margin-top:16px">${i<steps.length-1?'다음':'완료!'}</button>`;
     $('#lb').scrollTop=0;
-    document.querySelectorAll('#lb [data-dsay]').forEach(b=>b.onclick=()=>b.dataset.who?speakAs(b.dataset.dsay,b.dataset.who):speak(b.dataset.dsay));
-    if($('#dall'))$('#dall').onclick=()=>speakSeq(d.dialogue||[]);
-    if($('#dl1'))$('#dl1').onclick=()=>speak(d.example_en);
-    if($('#dl2'))$('#dl2').onclick=()=>speak(d.example_en,true);
+    document.querySelectorAll('#lb [data-dsay]').forEach(b=>b.onclick=()=>playClip(b.dataset.aud,b.dataset.dsay,b.dataset.who));
+    if($('#dall'))$('#dall').onclick=()=>playSeq((d.dialogue||[]).map((x,j)=>({src:A('l'+(j+1)),en:x.en,who:x.who})));
+    if($('#dl1'))$('#dl1').onclick=()=>playClip(A('ex'),d.example_en,'Wordy');
+    if($('#dl2'))$('#dl2').onclick=()=>playClip(A('ex'),d.example_en,'Wordy',true);
     if($('#dmic'))$('#dmic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;try{rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=3;
       $('#dmic').textContent='🎤 듣고 있어요... 말해 보세요';$('#dmic').disabled=true;
       const norm=s=>plain(s).toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
@@ -808,7 +817,7 @@ function openDay(d){
         r.innerHTML=`<div class="t" style="font-size:26px;color:${sc>=80?'var(--mintD)':sc>=50?'#C79A12':'var(--redD)'}">${sc>=80?'잘했어요! 🎉':sc>=50?'거의 다 왔어요!':'한 번 더 해 볼까요?'} ${sc}점</div><div class="muted">내가 말한 것: <span class="en">${esc(bt)}</span></div>`};
       rec.onerror=()=>{const r=$('#dres');if(r){r.style.display='block';r.innerHTML='<div class="muted">잘 못 들었어요. 마이크를 허락했는지 확인하고 다시 해 봐요.</div>'}};
       rec.onend=()=>{const b=$('#dmic');if(b){b.disabled=false;b.textContent='🎤 다시 말해 보기'}};rec.start()}catch(e){toast('이 기기에서는 말하기 확인을 쓸 수 없어요')}};
-    $('#dnext').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}if(i<steps.length-1){i++;draw()}else finish()};
+    $('#dnext').onclick=()=>{stopAud();if(i<steps.length-1){i++;draw()}else finish()};
   };
   const finish=()=>{const t=today(),first=!p.daily[d.id];p.daily=p.daily||{};p.daily[d.id]=t;if(first)p.stars=(p.stars||0)+1;
     p.xp[t]=(p.xp[t]||0)+10;markStudy(p,t);save();Back.flush();
