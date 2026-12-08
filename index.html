@@ -351,6 +351,12 @@ const Back={
     if(old!=null){const S2=await this.sec();try{const c=await F.signInWithEmailAndPassword(S2.auth,mail(u.name),fbpw(old));await F.deleteUser(c.user)}catch(e){}finally{F.deleteApp(S2.a)}}
     for(const c of ['progress','pins','users'])await F.deleteDoc(F.doc(fdb,c,u.id));
   },
+  async changeMyPin(oldPin,newPin){
+    if(!USE_FB){const us=DB.users(),x=us.find(y=>y.id===st.user.id);if(!x||x.pw!==hash(oldPin))throw {code:'wrong'};x.pw=hash(newPin);DB.saveUsers(us);return}
+    try{await F.signInWithEmailAndPassword(fauth,mail(st.user.name),fbpw(oldPin))}catch(e){throw {code:'wrong'}}
+    await F.updatePassword(fauth.currentUser,fbpw(newPin));
+    await F.setDoc(F.doc(fdb,'pins',st.user.id),{pin:String(newPin)});
+  },
   async progOf(u){if(!USE_FB)return DB.prog(u.id);const d=await F.getDoc(F.doc(fdb,'progress',u.id));let p={};try{p=JSON.parse(d.data()?.data||'{}')}catch(e){}return Object.assign(blankProg(),p)}
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Back.flush()});
@@ -694,6 +700,12 @@ function meView(){
   on('[data-voice]','click',el=>{p.voice=el.dataset.voice;save();pickVoice();speak('Hello! Nice to meet you. This is my voice.');render()});
   on('[data-rate]','click',el=>{p.rate=+el.dataset.rate;save();speak('Hello! Nice to meet you.');render()});
   on('[data-ch]','click',async el=>{const ch=el.dataset.ch;try{await Back.setCh(ch)}catch(e){toast('저장하지 못했어요');return}st.user=Object.assign({},st.user,{ch});const r=ROSTER.find(x=>x.id===st.user.id);if(r)r.ch=ch;curCh=chOf(st.user);toast(`${CH[curCh][1]}와 함께 공부해요!`);render()});
+  on('#mypw','click',()=>modal(`<div class="t" style="font-size:21px;margin-bottom:8px">내 비밀번호 바꾸기</div><label class="lb" for="op">지금 비밀번호</label><input class="field" id="op" type="password" inputmode="numeric" autocomplete="current-password"><label class="lb" for="n1">새 비밀번호</label><input class="field" id="n1" type="password" inputmode="numeric" autocomplete="new-password"><label class="lb" for="n2">새 비밀번호 한 번 더</label><input class="field" id="n2" type="password" inputmode="numeric" autocomplete="new-password"><div id="perr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn" id="pok">바꾸기</button><button class="btn ghost" style="margin-top:10px" id="pno">취소</button>`,()=>{
+    $('#pno').onclick=closeModal;
+    $('#pok').onclick=async()=>{const o=$('#op').value,a=$('#n1').value,b=$('#n2').value,e=m=>{$('#perr').textContent=m};
+      if(!o||!a)return e('빈 칸을 채워 주세요');if(a!==b)return e('새 비밀번호 두 칸이 달라요');
+      $('#pok').disabled=true;try{await Back.changeMyPin(o,a);closeModal();toast('비밀번호를 바꿨어요 🔑')}
+      catch(x){$('#pok').disabled=false;e(x.code==='wrong'?'지금 비밀번호가 맞지 않아요':'바꾸지 못했어요: '+(x.code||x.message))}}}));
   on('#out','click',async()=>{await Back.logout();st.user=null;loginSel=null;curCh='wordy';render()});
   on('#adm','click',()=>{st.admin=true;render()});
   const seg=(attr,vals,cur,fmt)=>`<div class="seg">${vals.map(v=>`<button class="${cur===v?'on':''}" data-${attr}="${v}">${fmt(v)}</button>`).join('')}</div>`;
@@ -710,7 +722,8 @@ function meView(){
    <div><label class="lb">발음 목소리 (원어민 영어 목소리만 보여요)</label>${(pickVoice(),enVoices.length)?`<div class="vlist">${enVoices.slice(0,6).map(v=>`<button class="vopt ${voice&&voice.name===v.name?'on':''}" data-voice="${esc(v.name)}"><span class="grow">${esc(v.name.replace(/Microsoft |Google /,''))}<br><span class="muted">${/GB/i.test(v.lang)?'영국':/AU/i.test(v.lang)?'호주':/US/i.test(v.lang)?'미국':esc(v.lang)} 영어</span></span><span class="spk" style="width:38px;height:38px;font-size:16px">🔊</span></button>`).join('')}</div>`:!HAS_TTS?`<div class="warn">지금 열린 화면(앱 안 미리보기)에서는 소리를 낼 수 없어요. 크롬 브라우저에서 열면 발음이 나와요.</div>`:`<div class="warn">이 기기에는 영어 목소리가 없어서 한국어 목소리로 읽고 있어요.<br><b>안드로이드:</b> 설정 → 일반(또는 접근성) → 텍스트 음성 변환 → Google 엔진 톱니바퀴 → 음성 데이터 설치 → 영어(미국) 받기<br><b>PC:</b> 크롬이나 엣지 최신 버전을 쓰면 원어민 목소리가 들어 있어요.</div>`}</div>
    <div><label class="lb">발음 속도</label>${seg('rate',[.7,.9,1.05],p.rate,v=>({0.7:'천천히',0.9:'보통',1.05:'빠르게'})[v])}</div>
   </div>
-  <button class="btn ghost" id="out" style="margin-top:18px">로그아웃 (다른 사람으로 바꾸기)</button>`;
+  <button class="btn ghost" id="mypw" style="margin-top:18px">🔑 내 비밀번호 바꾸기</button>
+  <button class="btn ghost" id="out" style="margin-top:14px">로그아웃 (다른 사람으로 바꾸기)</button>`;
 }
 
 /* ========== 화면: 관리자 ========== */
