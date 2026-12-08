@@ -261,7 +261,7 @@ function seed(){
    - 미리보기(Claude 화면)에서는 이 기기에만 저장해요. */
 const FBCONF={apiKey:"AIzaSyCIMy8VD7fPBbytry0tT2zvUWYQigfv3jM",authDomain:"wordy-dcf82.firebaseapp.com",projectId:"wordy-dcf82",storageBucket:"wordy-dcf82.firebasestorage.app",messagingSenderId:"1086894607407",appId:"1:1086894607407:web:3ba36366425eb68395cada"};
 const USE_FB=/github\.io$/.test(location.hostname)||/[?&]fb=1/.test(location.search);
-const ADMIN_NAME='성은';
+const ADMIN_NAME='아빠';
 const hex=t=>Array.from(new TextEncoder().encode(t.trim())).map(b=>b.toString(16).padStart(2,'0')).join('');
 const mail=n=>'u'+hex(n)+'@wordy-family.app';
 const fbpw=pin=>'wordy-'+String(pin).trim()+'-key';

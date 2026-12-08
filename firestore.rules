@@ -2,8 +2,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    // 관리자 = 성은 (앱 안에서 이름 '성은'으로 만든 계정)
-    function isAdmin() { return signedIn() && request.auth.token.email == 'uec84b1ec9d80@wordy-family.app'; }
+    // 관리자 = 아빠 (앱 안에서 이름 '아빠'로 만든 계정)
+    function isAdmin() { return signedIn() && request.auth.token.email == 'uec9584ebb9a0@wordy-family.app'; }
 
     // 처음 설정을 했는지 표시 (누구나 읽기, 관리자만 쓰기)
     match /meta/{docId} {
