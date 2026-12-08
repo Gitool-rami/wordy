@@ -746,8 +746,8 @@ function dailyView(){
   if(!DAILY){if(!dailyErr)loadDaily();return `<div class="card" style="text-align:center;margin-top:20px">${bear(dailyErr?'sad':'normal',100)}<div class="t" style="font-size:19px">${dailyErr?'하루 1문장을 아직 준비하고 있어요':'불러오는 중이에요'}</div></div>`}
   const p=st.p,t=today();p.daily=p.daily||{};
   const stg=st.dstage||DAILY.stages.find(s=>!s.locked).id;
-  let h=`<div class="seg dseg" style="margin-bottom:12px">${DAILY.stages.map(s=>`<button class="${s.id===stg?'on':''} ${s.locked?'lk':''}" data-dst="${s.id}" data-lk="${s.locked?1:''}">${s.locked?'🔒 ':''}${esc(s.name)}</button>`).join('')}</div>`;
-  on('[data-dst]','click',el=>{if(el.dataset.lk){document.querySelectorAll('.dbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='dbub pop';b.textContent='업데이트 예정입니다';el.appendChild(b);setTimeout(()=>b.remove(),1800);return}st.dstage=+el.dataset.dst;render()});
+  let h=`<div class="seg dseg" style="margin-bottom:12px">${DAILY.stages.map(s=>`<button class="${s.id===stg?'on':''} ${s.locked?'lk':''}" data-dst="${s.id}" data-lk="${s.locked?esc(s.note||'업데이트 예정입니다'):''}">${s.locked?'🔒 ':''}${esc(s.name)}</button>`).join('')}</div>`;
+  on('[data-dst]','click',el=>{if(el.dataset.lk){document.querySelectorAll('.dbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='dbub pop';b.textContent=el.dataset.lk;el.appendChild(b);setTimeout(()=>b.remove(),1800);return}st.dstage=+el.dataset.dst;render()});
   const items=DAILY.days.filter(d=>d.stage===stg).sort((a,b)=>a.day-b.day);
   if(!items.length)return h+`<div class="card" style="text-align:center">${bear('normal',100)}<div class="t" style="font-size:19px">곧 열려요!</div></div>`;
   const nx=items.findIndex(d=>!p.daily[d.id]),doneN=items.filter(d=>p.daily[d.id]).length,todayDone=Object.values(p.daily).includes(t);
