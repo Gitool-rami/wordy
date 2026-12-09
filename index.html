@@ -759,7 +759,7 @@ function utter(t,who,slow){const u=new SpeechSynthesisUtterance(fixSay(plain(t))
 /* 녹음된 AI 음성(audio/dXXX/*.mp3)이 있으면 그걸, 없으면 기기 목소리 */
 let AUD=null;
 function stopAud(){if(AUD){AUD.onended=null;AUD.onerror=null;try{AUD.pause()}catch(e){}AUD=null}try{speechSynthesis.cancel()}catch(e){}}
-function ttsOne(t,who,slow,done){try{const u=utter(t,who,slow);u.onend=()=>done&&done();speechSynthesis.speak(u)}catch(e){done&&done()}}
+function ttsOne(t,who,slow,done){let fired=false;const fin=()=>{if(fired)return;fired=true;done&&done()};setTimeout(fin,1200+String(t).length*110*(slow?1.4:1));try{const u=utter(t,who,slow);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}}
 function playClip(src,t,who,slow,done){stopAud();if(!src){ttsOne(t,who,slow,done);return}
   const a=new Audio(src);AUD=a;let fb=false;const fail=()=>{if(fb||AUD!==a)return;fb=true;AUD=null;ttsOne(t,who,slow,done)};
   a.onerror=fail;a.onended=()=>{if(AUD===a){AUD=null;done&&done()}};if(slow){a.playbackRate=.72;a.preservesPitch=true}a.play().catch(fail)}
@@ -788,7 +788,7 @@ function openDay(d){
   const p=st.p,steps=['오늘의 문장','상황 대화','뉘앙스','바꿔 말하기','따라 말하기'];let i=0,rec=null;
   L={daily:true,timer:null,ids:[]};
   $('#layer').innerHTML=`<div class="lesson"><div class="in"><div class="lhead"><button class="x" id="lx" aria-label="그만하기">✕</button><div class="bar"><i id="lbar" style="width:0"></i></div></div><div class="lbody" id="lb"></div></div></div>`;
-  $('#lx').onclick=()=>{stopAud();try{rec&&rec.abort()}catch(e){}$('#layer').innerHTML='';L=null;render()};
+  $('#lx').onclick=()=>{autoT.forEach(clearTimeout);stopAud();try{rec&&rec.abort()}catch(e){}$('#layer').innerHTML='';L=null;render()};
   const A=f=>`audio/${d.id}/${f}.mp3`;
   const spk=(t,f)=>`<button class="spk" data-dsay="${esc(plain(t))}" data-aud="${A(f)}" data-who="Wordy" aria-label="듣기">🔊</button>`;
   const first=d.dialogue&&d.dialogue[0]&&d.dialogue[0].who;
@@ -803,11 +803,13 @@ function openDay(d){
      <div class="row" style="gap:10px;margin-top:14px"><button class="btn sky" id="dl1">🔊 듣기</button><button class="btn ghost" id="dl2">🐢 천천히</button></div>
      ${sr?`<button class="btn" id="dmic" style="margin-top:12px;background:var(--mint);box-shadow:0 5px 0 var(--mintD)">🎤 말해 보기</button><div id="dres" class="card" style="display:none;text-align:center;margin-top:12px"></div>`:`<p class="muted" style="text-align:center;margin-top:12px">소리 내서 3번 따라 말해 보세요!</p>`}`}
   ];
-  const draw=()=>{
+  let autoT=[];const patSay=String(d.pattern||'').replace(/_+\w*/g,' ').replace(/[.!?,\s/]+$/,'').replace(/\s+/g,' ').trim();
+  const draw=()=>{autoT.forEach(clearTimeout);autoT=[];
     $('#lbar').style.width=(i/steps.length*100)+'%';
     $('#lb').innerHTML=`<div class="dstep"><div class="dtag">${i+1}. ${steps[i]}</div>${body[i]()}</div><button class="btn" id="dnext" style="margin-top:16px">${i<steps.length-1?'다음':'완료!'}</button>`;
     $('#lb').scrollTop=0;
     document.querySelectorAll('#lb [data-dsay]').forEach(b=>b.onclick=()=>playClip(b.dataset.aud,b.dataset.dsay,b.dataset.who));
+    if(i===0)autoT.push(setTimeout(()=>{if(i!==0)return;playClip(A('pt'),patSay,'Wordy',false,()=>{if(i===0)autoT.push(setTimeout(()=>{if(i===0)playClip(A('ex'),d.example_en,'Wordy')},700))})},1000));
     if($('#dall'))$('#dall').onclick=()=>playSeq((d.dialogue||[]).map((x,j)=>({src:A('l'+(j+1)),en:x.en,who:x.who})));
     if($('#dl1'))$('#dl1').onclick=()=>playClip(A('ex'),d.example_en,'Wordy');
     if($('#dl2'))$('#dl2').onclick=()=>playClip(A('ex'),d.example_en,'Wordy',true);
