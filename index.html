@@ -434,7 +434,9 @@ function pickVoice(){let v=[];try{v=HAS_TTS?speechSynthesis.getVoices():[]}catch
   enVoices=v.filter(x=>/^en([-_]|$)/i.test(x.lang)).sort((a,b)=>vScore(b)-vScore(a));
   const want=st.p&&st.p.voice;voice=(want&&enVoices.find(x=>x.name===want))||enVoices[0]||null}
 try{pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(st.user&&st.tab==='me'&&!st.admin&&!L)render()}}catch(e){}
-function speak(t,slow){try{if(!voice||st.p&&st.p.voice&&voice.name!==st.p.voice)pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(st.p?st.p.rate:.9)*(slow?.7:1);speechSynthesis.speak(u)}catch(e){}}
+/* 관사 a를 알파벳 '에이'로 읽지 않게: 'a' 한 단어는 'uh', 문장 앞 대문자 A는 소문자로 */
+function fixSay(t){t=String(t||'').trim();if(/^a[.!?]?$/i.test(t))return 'uh';return t.replace(/(^|[.!?"“]\s*)A(?=\s+[a-z])/g,'$1a')}
+function speak(t,slow){t=fixSay(t);try{if(!voice||st.p&&st.p.voice&&voice.name!==st.p.voice)pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(st.p?st.p.rate:.9)*(slow?.7:1);speechSynthesis.speak(u)}catch(e){}}
 
 /* ========== 화면: 로그인 ========== */
 let loginSel=null,needSetup=false;
@@ -752,7 +754,7 @@ function voxFor(who){const k=String(who||'').toLowerCase(),id=k==='tai'?'tyg':k,
   const order=Object.keys(VOX),i=Math.max(0,order.indexOf(id));
   const sex=v[0]==='k'?(i%2?'m':'f'):v[0]==='g'?'f':v[0];
   return {voice:voicePick(sex,v[0]==='k'||v[0]==='g'?0:i)||voice,pitch:v[1],rate:v[2]*(st.p?st.p.rate:.9)}}
-function utter(t,who,slow){const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-US';const o=who?voxFor(who):{voice,pitch:1,rate:st.p?st.p.rate:.9};if(o.voice){u.voice=o.voice;u.lang=o.voice.lang}u.pitch=Math.min(2,o.pitch);u.rate=o.rate*(slow?.7:1);return u}
+function utter(t,who,slow){const u=new SpeechSynthesisUtterance(fixSay(plain(t)));u.lang='en-US';const o=who?voxFor(who):{voice,pitch:1,rate:st.p?st.p.rate:.9};if(o.voice){u.voice=o.voice;u.lang=o.voice.lang}u.pitch=Math.min(2,o.pitch);u.rate=o.rate*(slow?.7:1);return u}
 /* 녹음된 AI 음성(audio/dXXX/*.mp3)이 있으면 그걸, 없으면 기기 목소리 */
 let AUD=null;
 function stopAud(){if(AUD){AUD.onended=null;AUD.onerror=null;try{AUD.pause()}catch(e){}AUD=null}try{speechSynthesis.cancel()}catch(e){}}
