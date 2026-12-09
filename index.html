@@ -593,14 +593,15 @@ function learnStep(){
   const ex=w?(x[6]?[x[6],x[7]]:null):null;
   $('#lb').innerHTML=`<div class="learn" id="lc">
     <div class="t muted" style="font-size:15px">${w?'새 단어':'새 문장'} ${L.i+1}/${L.ids.length}</div>
-    ${hasPic?`<div class="pic pop">${esc(x[9])}</div>`:''}
-    <div class="${s>=1?'pop':'hid'}"><div class="word en" style="${w?'':'font-size:30px'}">${esc(x[1])}</div><button class="spk" id="sp" aria-label="발음 듣기" style="margin-top:8px">🔊</button></div>
-    <div class="mean ${s>=2?'pop':'hid'}">${esc(x[2])}</div>
-    ${ex?`<div class="ex ${s>=3?'pop':'hid'}"><div class="e1">${esc(ex[0])} <button class="spk" id="sp2" style="width:36px;height:36px;font-size:16px;border-radius:10px">🔊</button></div><div class="e2">${esc(ex[1])}</div></div>`:''}
+    ${hasPic?`<div class="pic ${s===0?'pop':''}">${esc(x[9])}</div>`:''}
+    <div class="${s===1?'pop':s>1?'':'hid'}"><div class="word en" style="${w?'':'font-size:30px'}">${esc(x[1])}</div><button class="spk" id="sp" aria-label="발음 듣기" style="margin-top:8px">🔊</button></div>
+    <div class="mean ${s===2?'pop':s>2?'':'hid'}">${esc(x[2])}</div>
+    ${ex?`<div class="ex ${s===3?'pop':s>3?'':'hid'}"><div class="e1">${esc(ex[0])} <button class="spk" id="sp2" style="width:36px;height:36px;font-size:16px;border-radius:10px">🔊</button></div><div class="e2">${esc(ex[1])}</div></div>`:''}
     ${s<(ex?3:2)?'<div class="taphint">화면을 누르면 바로 다음이 나와요</div>':''}
   </div><div class="lfoot">${s>=(ex?3:2)?`<button class="btn" id="nx">${L.i<L.ids.length-1?'다음 단어':'퀴즈 풀러 가기!'}</button>`:''}</div>`;
   const max=ex?3:2;
   if(s===1&&!L.spoke){L.spoke=true;speak(x[1])}
+  if(s===3&&ex&&L.spokeEx!==L.i){L.spokeEx=L.i;speak(ex[0])}
   $('#sp').onclick=e=>{e.stopPropagation();speak(x[1])};
   if($('#sp2'))$('#sp2').onclick=e=>{e.stopPropagation();speak(ex[0])};
   const adv=()=>{if(L.stage<max){L.stage++;learnStep()}};
@@ -794,8 +795,8 @@ function openDay(d){
   const body=[
    ()=>`<div style="text-align:center">${bear('happy',110)}<div class="muted">${d.emoji||''} ${esc(d.situation||'')} · Day ${d.day}</div><div class="dpat en" style="font-size:34px;margin:8px 0">${esc(d.pattern)}</div><div class="t" style="font-size:20px">${esc(d.pattern_ko)}</div></div>
      <div class="card dex"><div class="row">${spk(d.example_en,'ex')}<div class="grow"><div class="en" style="font-size:20px">${esc(d.example_en)}</div><div class="muted">${esc(d.example_ko)}</div></div></div></div>`,
-   ()=>`<div class="muted" style="text-align:center;margin-bottom:8px">🎬 ${esc(d.scene||'')}</div><div class="chat">${(d.dialogue||[]).map((x,j)=>{const w=whoOf(x.who),r=x.who!==first;return `<div class="cl ${r?'r':''}">${w.av}<div class="cb ${x.key?'key':''}" data-dsay="${esc(plain(x.en))}" data-who="${esc(x.who)}" data-aud="${A('l'+(j+1))}"><small>${esc(w.name)}</small><div class="en">${md(x.en)}</div><div class="muted">${esc(x.ko)}</div></div></div>`}).join('')}</div>
-     <button class="btn sky" id="dall" style="margin-top:12px">🔊 대화 전체 듣기</button><p class="muted" style="text-align:center">말풍선을 누르면 한 줄씩 들을 수 있어요. 노란 줄이 오늘의 문장이에요.</p>`,
+   ()=>`<div class="muted" style="text-align:center;margin-bottom:8px">🎬 ${esc(d.scene||'')}</div><button class="btn sky" id="dall" style="margin-bottom:12px">▶ 시작</button><div class="chat">${(d.dialogue||[]).map((x,j)=>{const w=whoOf(x.who),r=x.who!==first;return `<div class="cl ${r?'r':''}">${w.av}<div class="cb ${x.key?'key':''}" data-dsay="${esc(plain(x.en))}" data-who="${esc(x.who)}" data-aud="${A('l'+(j+1))}"><small>${esc(w.name)}</small><div class="en">${md(x.en)}</div><div class="muted">${esc(x.ko)}</div></div></div>`}).join('')}</div>
+     <p class="muted" style="text-align:center;margin-top:10px">말풍선을 누르면 한 줄씩 들을 수 있어요. 노란 줄이 오늘의 문장이에요.</p>`,
    ()=>`<div style="text-align:center">${bear('think',100)}<div class="t" style="font-size:22px">원어민은 이런 느낌으로 써요</div></div><div class="card"><ul class="dnu">${(d.nuance||[]).map(x=>`<li>${md(x)}</li>`).join('')}</ul></div>`,
    ()=>`<div class="t" style="font-size:22px;text-align:center;margin-bottom:10px">단어만 바꿔서 말해 봐요</div>${(d.swaps||[]).map((x,j)=>`<div class="card dex"><div class="row">${spk(x.en,'s'+(j+1))}<div class="grow"><div class="en" style="font-size:19px">${md(x.en)}</div><div class="muted">${esc(x.ko)}</div></div></div></div>`).join('')}`,
    ()=>{const sr=window.SpeechRecognition||window.webkitSpeechRecognition;return `<div style="text-align:center">${bear('go',100)}<div class="t" style="font-size:22px">끊어서 따라 말해 봐요</div><div class="dpat en" style="font-size:26px;margin:10px 0">${esc(d.repeat&&d.repeat.chunks||d.example_en)}</div><div class="muted" style="font-size:16px">${md(d.repeat&&d.repeat.tip||'')}</div></div>
