@@ -809,7 +809,7 @@ function openDay(d){
     $('#lb').innerHTML=`<div class="dstep"><div class="dtag">${i+1}. ${steps[i]}</div>${body[i]()}</div><button class="btn" id="dnext" style="margin-top:16px">${i<steps.length-1?'다음':'완료!'}</button>`;
     $('#lb').scrollTop=0;
     document.querySelectorAll('#lb [data-dsay]').forEach(b=>b.onclick=()=>playClip(b.dataset.aud,b.dataset.dsay,b.dataset.who));
-    if(i===0)autoT.push(setTimeout(()=>{if(i!==0)return;playClip(A('pt'),patSay,'Wordy',false,()=>{if(i===0)autoT.push(setTimeout(()=>{if(i===0)playClip(A('ex'),d.example_en,'Wordy')},700))})},1000));
+    if(i===0)autoT.push(setTimeout(()=>{if(i!==0)return;playClip(A('pt'),patSay,'Wordy',false,()=>{if(i===0)autoT.push(setTimeout(()=>{if(i===0)playClip(A('ex'),d.example_en,'Wordy')},500))})},500));
     if($('#dall'))$('#dall').onclick=()=>playSeq((d.dialogue||[]).map((x,j)=>({src:A('l'+(j+1)),en:x.en,who:x.who})));
     if($('#dl1'))$('#dl1').onclick=()=>playClip(A('ex'),d.example_en,'Wordy');
     if($('#dl2'))$('#dl2').onclick=()=>playClip(A('ex'),d.example_en,'Wordy',true);
