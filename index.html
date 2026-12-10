@@ -76,7 +76,7 @@ input{font:inherit;font-size:17px}
 .pbtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:104px;min-height:56px;padding:8px 14px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:'Jua';font-size:18px}.pbtn small{font-family:'Gowun Dodum';font-size:13px;color:var(--soft)}
 .pbtn.snd{background:var(--sky);border-color:transparent;color:#fff;box-shadow:0 4px 0 var(--skyD)}.pbtn.snd small{color:#fff;opacity:.9}.pbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .pwords{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;width:100%}
-.pw{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}.pw .e{font-size:40px;line-height:1.2}.pw .en{font-size:20px}.pwords.p4{grid-template-columns:repeat(4,1fr);gap:6px}.pwords.p4 .en{font-size:17px}.pw small{color:var(--soft);font-size:13px}
+.pw{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}.pw .e{font-size:40px;line-height:1.2}.pw .en{font-size:20px}.pwords.p4{grid-template-columns:repeat(4,1fr);gap:6px}.pwords.p4 .en{font-size:17px}.pw.on{border-color:var(--lemon);background:#FFF8DB;transform:translateY(-4px)}.pw{transition:transform .15s}.pw small{color:var(--soft);font-size:13px}
 .hl{color:var(--red);font-weight:700}
 .ptiles{display:flex;justify-content:center;gap:8px;margin:8px 0}
 .ptile{min-width:62px;height:72px;padding:0 10px;border-radius:18px;background:#fff;border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-family:'Fredoka';font-weight:600;font-size:44px;color:var(--ink);transition:transform .12s,background .12s}
@@ -970,6 +970,8 @@ function phBlend(it,slowWord){
   seq.push(d=>{tiles.forEach(t=>t.classList.remove('on'));phWord(it.w,d)});
   phSeq(seq);
 }
+// 그림 단어를 차례로 읽으며 그 카드에 불 켜기
+const phWordsSeq=it=>it.words.map((w,j)=>d=>{document.querySelectorAll('[data-pw]').forEach(e=>e.classList.toggle('on',+e.dataset.pw===j));phWord(w[0],()=>{const e=document.querySelector(`[data-pw="${j}"]`);if(e)e.classList.remove('on');d&&d()})});
 function phLearn(){
   phBar();phStop();
   const it=PL.s.items[PL.i],last=PL.i===PL.s.items.length-1;let h='',auto=null;
@@ -979,7 +981,7 @@ function phLearn(){
     <div class="row" style="justify-content:center;gap:10px;margin:4px 0 10px"><button class="pbtn" id="pn">🔤 이름<small>${esc(it.name)}</small></button><button class="pbtn snd" id="ps">🔊 소리<small>/${esc(sd.ipa)}/ ${esc(sd.ko)}</small></button></div>
     <div class="pwords">${it.words.map((w,j)=>`<button class="pw" data-pw="${j}"><span class="e">${esc(w[1])}</span><span class="en">${phHL([w[0].slice(0,w[0].indexOf(it.l)<0?0:w[0].indexOf(it.l)),it.l,w[0].slice(w[0].indexOf(it.l)+1)].filter(Boolean),it.l)}</span><small>${esc(w[2])}</small></button>`).join('')}</div>
     ${it.l==='x'?'<div class="muted">x는 주로 단어 끝에서 /ks/ 소리가 나요</div>':''}`;
-    auto=()=>phSeq([d=>phName(it.l,d),d=>phSnd(it.s,d),d=>phSnd(it.s,d),d=>phWord(it.words[0][0],d)]);
+    auto=()=>phSeq([d=>phName(it.l,d),d=>phSnd(it.s,d),d=>phSnd(it.s,d),...phWordsSeq(it)]);
   }else if(it.t==='W'||it.t==='E'){
     const base=it.base;
     h=`${head}<div class="pic pop">${esc(it.pic)}</div>
@@ -993,7 +995,7 @@ function phLearn(){
     h=`${head}<div class="phl en"><span>${esc(it.p)}</span></div>
     <button class="pbtn snd" id="ps" style="margin:2px auto 10px">🔊 소리<small>/${esc(sd.ipa)}/ ${esc(sd.ko)}</small></button>
     <div class="pwords p4">${it.words.map((w,j)=>`<button class="pw" data-pw="${j}"><span class="e">${esc(w[1])}</span><span class="en">${phHL(w[3],it.p)}</span><small>${esc(w[2])}</small></button>`).join('')}</div>`;
-    auto=()=>phSeq([d=>phSnd(it.s,d),d=>phSnd(it.s,d),d=>phWord(it.words[0][0],d)]);
+    auto=()=>phSeq([d=>phSnd(it.s,d),d=>phSnd(it.s,d),...phWordsSeq(it)]);
   }else{
     const ex=esc(it.ex).replace(new RegExp(`\\b(${it.w.replace(/[^A-Za-z]/g,'')})\\b`,'i'),'<b class="hl">$1</b>');
     h=`${head}<div class="phl en sw"><span>${esc(it.w)}</span></div><div class="mean">${esc(it.ko)}</div>
