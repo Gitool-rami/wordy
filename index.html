@@ -175,6 +175,7 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 .vopt.on{border-color:var(--sky);background:#EAF6FF}
 .vopt .grow{font-size:15px}
 .warn{background:#FFE5E8;border:2px dashed #FFB3BC;border-radius:16px;padding:10px 12px;font-size:14px;margin:8px 0}
+.seh{font-family:'Fredoka';font-weight:700;font-size:24px}
 .eplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .ep{display:block;text-align:left;background:#fff;border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 4px 0 var(--line);padding:0}
 .ep.dn{border-color:#BFE3B4}.ep.soon{border-style:dashed;box-shadow:none;background:#FBF8F3}
@@ -182,6 +183,10 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 .epin{padding:10px 14px 14px}.epin small{font-family:'Jua';color:var(--pinkD);font-size:14px}.ep.dn .epin small{color:var(--mintD)}
 .epin .en{font-family:'Fredoka';font-weight:600;font-size:21px;line-height:1.2;margin:2px 0}
 .epch{display:flex;align-items:center;gap:6px;margin-top:8px;font-family:'Jua';font-size:15px;color:var(--soft)}.epch img{width:34px;height:34px;object-fit:contain}
+.chc.vil{position:relative;border-color:#E2B33C;background:linear-gradient(160deg,#FFF9E3,#FFF1C2);box-shadow:0 3px 0 #C9951F,0 0 0 2px #F7DC8A inset}
+.chc.vil::before{content:'VILLAIN';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#D9A22B,#F5CF5B,#D9A22B);color:#5A3A00;font-family:'Fredoka';font-weight:700;font-size:10px;letter-spacing:1px;padding:2px 8px;border-radius:9px;white-space:nowrap}
+.chc.vil.on{border-color:#C9951F;background:linear-gradient(160deg,#FFF4C8,#FFE58A);box-shadow:0 3px 0 #A97A10,0 0 0 3px #F2C94C inset}
+.chc.vil.lk{background:linear-gradient(160deg,#FBF6E6,#F3EBD0)}
 .chc.lk{position:relative;background:#F6F3EE;color:var(--soft)}.chc.lk img{filter:grayscale(1) brightness(1.15);opacity:.45}.modal .cug{max-height:52vh;overflow:auto;grid-template-columns:repeat(3,1fr)}.modal .cug .chc img{width:56px;height:56px}.modal .cug .chc .lki{top:20px}
 .chc .lki{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:26px}
 .story{position:fixed;inset:0;z-index:15;background:#FFFDF8;display:flex;flex-direction:column}
@@ -264,6 +269,7 @@ const CHARS=[['wordy','워디','고양이','새로운 단어 발견 & 공유'],[
 const CH={};CHARS.forEach(c=>CH[c[0]]=c);
 let curCh='wordy';
 /* 캐릭터 해금: 워디는 기본, 친구들은 초급 시즌1 동화를 읽으면, 녹스는 중급 시즌1을 다 읽으면. 관리자는 전부. 관리자가 사용자별로 cu{ch:1 해금|0 잠금} 지정 */
+const VILLAINS=new Set(['nox']);const vil=c=>VILLAINS.has(c)?' vil':'';
 const LOCK_HINT={nox:'중급 동화 시즌1을<br>다 읽으면 만나요'};
 function storyChs(u){if(!u)return [];if(st.user&&u.id===st.user.id&&st.p)return st.p.chars||[];if(USE_FB)return (u.sum&&u.sum.chs)||[];try{return DB.prog(u.id).chars||[]}catch(e){return []}}
 function charsOf(u){if(!u)return new Set(['wordy']);if(u.admin)return new Set(CHARS.map(c=>c[0]));const s=new Set(['wordy',...storyChs(u)]);for(const [k,v] of Object.entries(u.cu||{}))v?s.add(k):s.delete(k);s.add('wordy');return s}
@@ -895,9 +901,9 @@ function storyView(){
   if(!STORIES){if(!storyErr)loadStories();return `<div class="card" style="text-align:center;margin-top:20px">${bear(storyErr?'sad':'normal',100)}<div class="t" style="font-size:19px">${storyErr?'동화를 불러오지 못했어요':'불러오는 중이에요'}</div></div>`}
   const p=st.p,rd=p.stories||{};
   on('[data-story]','click',el=>openStory(STORIES.stories.find(x=>x.id===el.dataset.story)));
-  return `<div class="card row dhero" style="gap:12px">${bear('normal',84,'wordy')}<div class="grow"><div class="t" style="font-size:22px">워디와 친구들 동화</div><div class="muted">영어로 직접 읽어 봐요. 모르는 단어는 눌러 보세요!</div></div></div>
-  ${STORIES.seasons.map(se=>{const eps=STORIES.stories.filter(x=>x.season===se.no);return `<div class="h2" style="margin-top:20px">${esc(se.title)} <span class="muted" style="font-family:'Gowun Dodum';font-size:14px">${esc(se.sub||'')}</span></div>
-  <div class="eplist">${eps.map(x=>{const done=rd[x.id],uk=(x.unlock||[])[0],u=uk&&CH[uk];return `<button class="ep ${done?'dn':''}" data-story="${x.id}"><img class="epimg" src="${x.pages[0].img}" alt="" loading="lazy"><div class="epin"><small>${x.no}화${done?' · ✓ 읽었어요':' · NEW'}</small><div class="en">${esc(x.title_en)}</div><div class="muted">${esc(x.title_ko)}</div>${u?`<div class="epch"><img src="img/${uk}.webp" alt="">${done?`${u[1]}를 만났어요`:`읽으면 ${u[1]}를 만나요`}</div>`:''}</div></button>`}).join('')}
+  return `<div class="card row dhero" style="gap:12px">${bear('normal',84,'wordy')}<div class="grow"><div style="font-family:'Fredoka';font-weight:700;font-size:25px;color:var(--pinkD);line-height:1.15">Wordy and Friends</div><div class="muted">영어로 직접 읽어 봐요. 모르는 단어는 눌러 보세요!</div></div></div>
+  ${STORIES.seasons.map(se=>{const eps=STORIES.stories.filter(x=>x.season===se.no);return `<div class="h2 seh" style="margin-top:20px">Season ${se.no}. ${esc(se.title_en||'')}</div><div class="muted" style="margin:-8px 0 12px">${esc(se.sub||'')}</div>
+  <div class="eplist">${eps.map(x=>{const done=rd[x.id],uk=(x.unlock||[])[0],u=uk&&CH[uk];return `<button class="ep ${done?'dn':''}" data-story="${x.id}"><img class="epimg" src="${x.pages[0].img}" alt="" loading="lazy"><div class="epin"><small>Season ${x.season}. Episode ${x.no}${done?' · ✓ 읽었어요':' · NEW'}</small><div class="en">${esc(x.title_en)}</div><div class="muted">${esc(x.title_ko)}</div>${u?`<div class="epch"><img src="img/${uk}.webp" alt="">${done?`${u[1]}를 만났어요`:`읽으면 ${u[1]}를 만나요`}</div>`:''}</div></button>`}).join('')}
   <div class="ep soon"><div class="epin"><small>다음 이야기</small><div class="en">Coming soon!</div><div class="muted">새 친구를 만나러 곧 찾아올게요</div></div></div></div>`}).join('')}`;
 }
 function storyWords(en){const re=/[A-Za-z]+(?:[-'][A-Za-z]+)*/g;let o='',last=0,m;while((m=re.exec(en))){o+=esc(en.slice(last,m.index))+`<button class="sw" data-w="${esc(m[0].toLowerCase())}">${esc(m[0])}</button>`;last=re.lastIndex}return (o+esc(en.slice(last))).replace(/\n/g,'<br>')}
@@ -926,7 +932,7 @@ function finishStory(){
   const {s}=SR,p=st.p,first=!(p.stories||{})[s.id];p.stories=p.stories||{};p.stories[s.id]=today();if(first)p.stars=(p.stars||0)+1;
   const u=(s.unlock||[])[0],newCh=u&&!myChars().has(u);p.chars=p.chars||[];(s.unlock||[]).forEach(c=>{if(!p.chars.includes(c))p.chars.push(c)});save();
   const isMine=u&&chOf(st.user)===u;
-  $('#layer').innerHTML=`<div class="story"><div class="sfin">${u?bear('happy',150,u):bear('happy',150)}<div class="t" style="font-size:28px">${s.no}화를 다 읽었어요!</div>${first?'<div class="lvchip" style="margin:8px auto">⭐ 별 +1</div>':''}
+  $('#layer').innerHTML=`<div class="story"><div class="sfin">${u?bear('happy',150,u):bear('happy',150)}<div class="muted t" style="font-size:16px">Season ${s.season}. Episode ${s.no}</div><div class="t" style="font-size:28px">다 읽었어요!</div>${first?'<div class="lvchip" style="margin:8px auto">⭐ 별 +1</div>':''}
   ${u?`<div class="card" style="margin:14px 0;text-align:center"><div class="t" style="font-size:20px">${newCh?'🎉 새 친구 ':''}${CH[u][1]}를 만났어요!</div><div class="muted">${isMine?`지금 ${CH[u][1]}와 함께 공부하고 있어요`:`이제 '나' 탭에서 ${CH[u][1]}를 내 캐릭터로 고를 수 있어요`}</div></div>`:''}
   <div class="h2" style="font-size:20px;margin-bottom:8px">오늘의 단어</div><div class="kws">${(s.keywords||[]).map(k=>`<button class="kw" data-say="${esc(k[0])}"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></button>`).join('')}</div>
   ${u&&!isMine?`<button class="btn" id="fch" style="margin-top:18px">${CH[u][1]}와 함께하기</button>`:''}<button class="btn ${u&&!isMine?'ghost':''}" id="fend" style="margin-top:14px">동화 목록으로</button></div></div>`;
@@ -944,7 +950,7 @@ function meView(){
   on('[data-voice]','click',el=>{p.voice=el.dataset.voice;save();pickVoice();speak('Hello! Nice to meet you. This is my voice.');render()});
   on('[data-rate]','click',el=>{p.rate=+el.dataset.rate;save();speak('Hello! Nice to meet you.');render()});
   on('[data-ch]','click',async el=>{const ch=el.dataset.ch;try{await Back.setCh(ch)}catch(e){toast('저장하지 못했어요');return}st.user=Object.assign({},st.user,{ch});const r=ROSTER.find(x=>x.id===st.user.id);if(r)r.ch=ch;curCh=chOf(st.user);toast(`${CH[curCh][1]}와 함께 공부해요!`);render()});
-  on('[data-chl]','click',el=>{const e=unlockEp(el.dataset.chl);toast(e?`동화 ${e.no}화 "${e.title_en}"를 읽으면 만날 수 있어요 📖`:(LOCK_HINT[el.dataset.chl]||'초급 동화 시즌1에서 곧 만나요').replace('<br>',' ')+' 📖')});
+  on('[data-chl]','click',el=>{const e=unlockEp(el.dataset.chl);toast(e?`Season ${e.season}. Episode ${e.no} "${e.title_en}"를 읽으면 만날 수 있어요 📖`:(LOCK_HINT[el.dataset.chl]||'초급 동화 시즌1에서 곧 만나요').replace('<br>',' ')+' 📖')});
   if(!STORIES&&!storyErr)loadStories();
   on('#shortcut','click',makeShortcut);
   on('#mypw','click',()=>modal(`<div class="t" style="font-size:21px;margin-bottom:8px">내 비밀번호 바꾸기</div><label class="lb" for="op">지금 비밀번호</label><input class="field" id="op" type="password" autocomplete="current-password"><label class="lb" for="n1">새 비밀번호</label><input class="field" id="n1" type="password" autocomplete="new-password"><label class="lb" for="n2">새 비밀번호 한 번 더</label><input class="field" id="n2" type="password" autocomplete="new-password"><div id="perr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn" id="pok">바꾸기</button><button class="btn ghost" style="margin-top:10px" id="pno">취소</button>`,()=>{
@@ -959,7 +965,7 @@ function meView(){
   return `<div class="card row">${avatar(st.user,64)}<div class="grow"><div class="t" style="font-size:24px">${esc(st.user.name)}</div><div class="lvchip">${lvText(p.level||1)} · ⭐ ${p.stars||0}</div><div class="muted">배운 ${s.learned.toLocaleString()}개 · 외운 ${s.mastered.toLocaleString()}개 · 최고 ${p.best}일 연속</div></div></div>
   ${st.user.admin?`<button class="btn lav" id="adm" style="margin-top:14px;background:var(--lav);box-shadow:0 5px 0 var(--lavD)">👑 관리자 화면<span class="bsub">계정 만들기 · 진도 보기</span></button>`:''}
   <div class="h2" style="margin-top:20px">내 캐릭터 <span class="muted" style="font-family:'Gowun Dodum';font-size:14px">공부할 때 응원해 줘요</span></div>
-  <div class="chgrid">${(()=>{const mine=myChars();return CHARS.map(c=>mine.has(c[0])?`<button class="chc ${chOf(st.user)===c[0]?'on':''}" data-ch="${c[0]}"><img src="img/${c[0]}.webp" alt="">${c[1]}<small>${c[2]}<br>${c[3]}</small></button>`:`<button class="chc lk" data-chl="${c[0]}"><img src="img/${c[0]}.webp" alt=""><span class="lki">🔒</span>${c[1]}<small>${(e=>e?`동화 ${e.no}화를 읽으면<br>만날 수 있어요`:(LOCK_HINT[c[0]]||'초급 동화 시즌1에서<br>곧 만나요'))(unlockEp(c[0]))}</small></button>`).join('')})()}</div>
+  <div class="chgrid">${(()=>{const mine=myChars();return CHARS.map(c=>mine.has(c[0])?`<button class="chc${vil(c[0])} ${chOf(st.user)===c[0]?'on':''}" data-ch="${c[0]}"><img src="img/${c[0]}.webp" alt="">${c[1]}<small>${c[2]}<br>${c[3]}</small></button>`:`<button class="chc${vil(c[0])} lk" data-chl="${c[0]}"><img src="img/${c[0]}.webp" alt=""><span class="lki">🔒</span>${c[1]}<small>${(e=>e?`Season ${e.season}. Episode ${e.no}<br>읽으면 만나요`:(LOCK_HINT[c[0]]||'초급 동화 시즌1에서<br>곧 만나요'))(unlockEp(c[0]))}</small></button>`).join('')})()}</div>
   <div class="muted" style="font-size:13px;margin-top:6px">📖 동화를 읽으면 새 친구를 만나 고를 수 있어요</div>
   <div class="h2" style="margin-top:20px">내 배지</div>
   <div class="badges">${BADGES.map((b,i)=>`<div class="badge ${p.badges.includes(b[0])?'':'off'}"><div class="b" style="${cv(i)}">${b[1]}</div>${esc(b[2])}</div>`).join('')}</div>
@@ -992,7 +998,7 @@ function adminView(){
   on('[data-cu]','click',el=>{const u=us.find(x=>x.id===el.dataset.cu);let cu=Object.assign({},u.cu||{});
     const draw=()=>{const base=new Set(['wordy',...storyChs(u)]),eff=charsOf(Object.assign({},u,{cu}));
       $('#cug').innerHTML=CHARS.map(c=>{const on=eff.has(c[0]),fx=c[0]==='wordy',src=fx?'기본':cu[c[0]]===1?'관리자 해금':cu[c[0]]===0?'관리자 잠금':base.has(c[0])?'동화로 해금':'잠김';
-        return `<button class="chc ${on?'on':'lk'}" data-cut="${c[0]}" ${fx?'disabled':''}><img src="img/${c[0]}.webp" alt="">${on?'':'<span class="lki">🔒</span>'}${c[1]}<small>${src}</small></button>`}).join('');
+        return  `<button class="chc${vil(c[0])} ${on?'on':'lk'}" data-cut="${c[0]}" ${fx?'disabled':''}><img src="img/${c[0]}.webp" alt="">${on?'':'<span class="lki">🔒</span>'}${c[1]}<small>${src}</small></button>`}).join('');
       document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{const k=b.dataset.cut,isOn=eff.has(k),natural=base.has(k);if(isOn){if(natural)cu[k]=0;else delete cu[k]}else{if(natural)delete cu[k];else cu[k]=1}draw()})};
     modal(`<div class="t" style="font-size:21px;margin-bottom:4px">${esc(u.name)} 캐릭터 해금</div><p class="muted" style="margin:0 0 10px">눌러서 열거나 잠가요. 워디는 항상 열려 있어요.</p><div class="chgrid cug" id="cug"></div>
       <div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost" id="cuall" style="font-size:15px;padding:10px">모두 열기</button><button class="btn ghost" id="curst" style="font-size:15px;padding:10px">동화 진도대로</button></div>
