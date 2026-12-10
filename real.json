@@ -1,0 +1,2122 @@
+{
+ "course": "진짜 영어 빈칸",
+ "note": "choices[0]이 정답(앱에서 섞기). trap=한국식 오답. accept=타자 모드 정답들",
+ "items": [
+  {
+   "id": "r001",
+   "no": 1,
+   "level": "기초",
+   "type": "시간 표현",
+   "ko": "나는 오늘 아침에 늦게 일어났어.",
+   "en": "I woke up late ___ morning.",
+   "answer": "this",
+   "choices": [
+    "this",
+    "today",
+    "at",
+    "in"
+   ],
+   "trap": "today",
+   "why": "\"today morning\"이라고는 안 해요. 오늘 아침은 this morning, 오늘 저녁은 this evening이에요.",
+   "accept": [
+    "this"
+   ],
+   "full": "I woke up late this morning."
+  },
+  {
+   "id": "r002",
+   "no": 2,
+   "level": "기초",
+   "type": "시간 표현",
+   "ko": "어젯밤에 무서운 꿈을 꿨어.",
+   "en": "I had a scary dream ___ night.",
+   "answer": "last",
+   "choices": [
+    "last",
+    "yesterday",
+    "this",
+    "past"
+   ],
+   "trap": "yesterday",
+   "why": "\"yesterday night\"은 어색해요. 어젯밤은 last night이라고 해요.",
+   "accept": [
+    "last"
+   ],
+   "full": "I had a scary dream last night."
+  },
+  {
+   "id": "r003",
+   "no": 3,
+   "level": "기초",
+   "type": "시간 표현",
+   "ko": "오늘 밤에 비가 올 거래.",
+   "en": "It's going to rain ___.",
+   "answer": "tonight",
+   "choices": [
+    "tonight",
+    "today night",
+    "this night",
+    "to night"
+   ],
+   "trap": "today night",
+   "why": "오늘 밤은 한 단어 tonight이에요. today night은 안 써요.",
+   "accept": [
+    "tonight"
+   ],
+   "full": "It's going to rain tonight."
+  },
+  {
+   "id": "r004",
+   "no": 4,
+   "level": "기초",
+   "type": "기분·상태",
+   "ko": "나 배불러.",
+   "en": "I'm ___.",
+   "answer": "full",
+   "choices": [
+    "full",
+    "stomach",
+    "many",
+    "fat"
+   ],
+   "trap": "stomach",
+   "why": "배부르다는 I'm full. 배가 꽉 찼다는 뜻이에요. (I'm fat은 \"나 뚱뚱해\"라는 뜻!)",
+   "accept": [
+    "full"
+   ],
+   "full": "I'm full."
+  },
+  {
+   "id": "r005",
+   "no": 5,
+   "level": "기초",
+   "type": "기분·상태",
+   "ko": "나 심심해.",
+   "en": "I'm ___.",
+   "answer": "bored",
+   "choices": [
+    "bored",
+    "boring",
+    "tired",
+    "lonely"
+   ],
+   "trap": "boring",
+   "why": "I'm boring은 \"나는 재미없는 사람이야\"라는 뜻이 돼요. 내가 심심할 땐 bored!",
+   "accept": [
+    "bored"
+   ],
+   "full": "I'm bored."
+  },
+  {
+   "id": "r006",
+   "no": 6,
+   "level": "기초",
+   "type": "기분·상태",
+   "ko": "나 너무 신나!",
+   "en": "I'm so ___!",
+   "answer": "excited",
+   "choices": [
+    "excited",
+    "exciting",
+    "exited",
+    "excite"
+   ],
+   "trap": "exciting",
+   "why": "내가 신날 땐 excited. exciting은 \"신나게 만드는 것\"(게임, 놀이공원)에 써요.",
+   "accept": [
+    "excited"
+   ],
+   "full": "I'm so excited!"
+  },
+  {
+   "id": "r007",
+   "no": 7,
+   "level": "기초",
+   "type": "기분·상태",
+   "ko": "나 배고파 죽겠어!",
+   "en": "I'm ___!",
+   "answer": "starving",
+   "choices": [
+    "starving",
+    "hungry dead",
+    "dying hungry",
+    "stomach empty"
+   ],
+   "trap": "hungry dead",
+   "why": "원어민은 아주 배고플 때 I'm starving! 이라고 해요.",
+   "accept": [
+    "starving"
+   ],
+   "full": "I'm starving!"
+  },
+  {
+   "id": "r008",
+   "no": 8,
+   "level": "기초",
+   "type": "동사 짝꿍",
+   "ko": "나 샤워할게.",
+   "en": "I'm going to ___ a shower.",
+   "answer": "take",
+   "choices": [
+    "take",
+    "do",
+    "wash",
+    "make"
+   ],
+   "trap": "do",
+   "why": "샤워는 take a shower예요. 목욕도 take a bath!",
+   "accept": [
+    "take",
+    "have"
+   ],
+   "full": "I'm going to take a shower."
+  },
+  {
+   "id": "r009",
+   "no": 9,
+   "level": "기초",
+   "type": "동사 짝꿍",
+   "ko": "이 닦았니?",
+   "en": "Did you ___ your teeth?",
+   "answer": "brush",
+   "choices": [
+    "brush",
+    "wash",
+    "clean",
+    "scrub"
+   ],
+   "trap": "wash",
+   "why": "이는 칫솔로 문지르니까 brush your teeth예요.",
+   "accept": [
+    "brush"
+   ],
+   "full": "Did you brush your teeth?"
+  },
+  {
+   "id": "r010",
+   "no": 10,
+   "level": "기초",
+   "type": "동사 짝꿍",
+   "ko": "숙제 했어?",
+   "en": "Did you ___ your homework?",
+   "answer": "do",
+   "choices": [
+    "do",
+    "make",
+    "play",
+    "study"
+   ],
+   "trap": "make",
+   "why": "숙제는 do your homework예요. \"숙제를 만들다\"가 아니에요.",
+   "accept": [
+    "do"
+   ],
+   "full": "Did you do your homework?"
+  },
+  {
+   "id": "r011",
+   "no": 11,
+   "level": "기초",
+   "type": "동사 짝꿍",
+   "ko": "우리 사진 찍자!",
+   "en": "Let's ___ a picture!",
+   "answer": "take",
+   "choices": [
+    "take",
+    "shoot",
+    "make",
+    "catch"
+   ],
+   "trap": "shoot",
+   "why": "사진을 찍을 땐 take a picture예요.",
+   "accept": [
+    "take"
+   ],
+   "full": "Let's take a picture!"
+  },
+  {
+   "id": "r012",
+   "no": 12,
+   "level": "기초",
+   "type": "동사 짝꿍",
+   "ko": "나 열 나.",
+   "en": "I have a ___.",
+   "answer": "fever",
+   "choices": [
+    "fever",
+    "hot",
+    "heat",
+    "fire"
+   ],
+   "trap": "hot",
+   "why": "열이 날 땐 I have a fever. I'm hot은 \"나 더워\"예요.",
+   "accept": [
+    "fever"
+   ],
+   "full": "I have a fever."
+  },
+  {
+   "id": "r013",
+   "no": 13,
+   "level": "기초",
+   "type": "구동사",
+   "ko": "불 좀 켜 줄래?",
+   "en": "Can you turn ___ the light?",
+   "answer": "on",
+   "choices": [
+    "on",
+    "open",
+    "off",
+    "in"
+   ],
+   "trap": "open",
+   "why": "불은 \"여는\" 게 아니라 turn on(켜기), turn off(끄기)예요.",
+   "accept": [
+    "on"
+   ],
+   "full": "Can you turn on the light?"
+  },
+  {
+   "id": "r014",
+   "no": 14,
+   "level": "기초",
+   "type": "구동사",
+   "ko": "컴퓨터 꺼 줘.",
+   "en": "Turn ___ the computer, please.",
+   "answer": "off",
+   "choices": [
+    "off",
+    "on",
+    "close",
+    "out"
+   ],
+   "trap": "close",
+   "why": "전기로 움직이는 건 turn off로 꺼요. close는 문이나 책을 닫을 때!",
+   "accept": [
+    "off"
+   ],
+   "full": "Turn off the computer, please."
+  },
+  {
+   "id": "r015",
+   "no": 15,
+   "level": "기초",
+   "type": "구동사",
+   "ko": "일어나! 벌써 7시야.",
+   "en": "Get ___! It's already seven.",
+   "answer": "up",
+   "choices": [
+    "up",
+    "out",
+    "wake",
+    "stand"
+   ],
+   "trap": "wake",
+   "why": "침대에서 일어나라고 할 땐 Get up! (Wake up!은 \"잠 깨!\")",
+   "accept": [
+    "up"
+   ],
+   "full": "Get up! It's already seven."
+  },
+  {
+   "id": "r016",
+   "no": 16,
+   "level": "기초",
+   "type": "구동사",
+   "ko": "서둘러! 늦겠어.",
+   "en": "Hurry ___! We're going to be late.",
+   "answer": "up",
+   "choices": [
+    "up",
+    "fast",
+    "quick",
+    "speed"
+   ],
+   "trap": "fast",
+   "why": "서두르라고 할 땐 Hurry up!",
+   "accept": [
+    "up"
+   ],
+   "full": "Hurry up! We're going to be late."
+  },
+  {
+   "id": "r017",
+   "no": 17,
+   "level": "기초",
+   "type": "작은 단어",
+   "ko": "집에 가자.",
+   "en": "Let's go ___.",
+   "answer": "home",
+   "choices": [
+    "home",
+    "to home",
+    "at home",
+    "the home"
+   ],
+   "trap": "to home",
+   "why": "home 앞에는 to를 안 붙여요. go home, come home!",
+   "accept": [
+    "home"
+   ],
+   "full": "Let's go home."
+  },
+  {
+   "id": "r018",
+   "no": 18,
+   "level": "기초",
+   "type": "작은 단어",
+   "ko": "저 새 좀 봐!",
+   "en": "Look ___ that bird!",
+   "answer": "at",
+   "choices": [
+    "at",
+    "to",
+    "on",
+    "the"
+   ],
+   "trap": "to",
+   "why": "무언가를 쳐다볼 땐 look at이에요.",
+   "accept": [
+    "at"
+   ],
+   "full": "Look at that bird!"
+  },
+  {
+   "id": "r019",
+   "no": 19,
+   "level": "기초",
+   "type": "작은 단어",
+   "ko": "나는 음악 듣는 걸 좋아해.",
+   "en": "I like listening ___ music.",
+   "answer": "to",
+   "choices": [
+    "to",
+    "at",
+    "on",
+    "the"
+   ],
+   "trap": "the",
+   "why": "\"~을 듣다\"는 listen to예요. to를 꼭 붙여요.",
+   "accept": [
+    "to"
+   ],
+   "full": "I like listening to music."
+  },
+  {
+   "id": "r020",
+   "no": 20,
+   "level": "기초",
+   "type": "작은 단어",
+   "ko": "월요일에 봐!",
+   "en": "See you ___ Monday!",
+   "answer": "on",
+   "choices": [
+    "on",
+    "at",
+    "in",
+    "to"
+   ],
+   "trap": "in",
+   "why": "요일 앞에는 on을 써요. on Monday, on Sunday!",
+   "accept": [
+    "on"
+   ],
+   "full": "See you on Monday!"
+  },
+  {
+   "id": "r021",
+   "no": 21,
+   "level": "기초",
+   "type": "작은 단어",
+   "ko": "나 학교에 버스 타고 가.",
+   "en": "I go to school ___ bus.",
+   "answer": "by",
+   "choices": [
+    "by",
+    "on",
+    "with",
+    "in"
+   ],
+   "trap": "with",
+   "why": "교통수단은 by를 써요. by bus, by car! (the가 있으면 on the bus)",
+   "accept": [
+    "by"
+   ],
+   "full": "I go to school by bus."
+  },
+  {
+   "id": "r022",
+   "no": 22,
+   "level": "기초",
+   "type": "원어민 한마디",
+   "ko": "오랜만이야!",
+   "en": "Long time no ___!",
+   "answer": "see",
+   "choices": [
+    "see",
+    "look",
+    "meet",
+    "watch"
+   ],
+   "trap": "meet",
+   "why": "오랜만에 만나면 Long time no see! 라고 해요.",
+   "accept": [
+    "see"
+   ],
+   "full": "Long time no see!"
+  },
+  {
+   "id": "r023",
+   "no": 23,
+   "level": "기초",
+   "type": "콩글리시 바로잡기",
+   "ko": "내 핸드폰 어디 있지?",
+   "en": "Where's my ___?",
+   "answer": "phone",
+   "choices": [
+    "phone",
+    "handphone",
+    "hand",
+    "handy"
+   ],
+   "trap": "handphone",
+   "why": "핸드폰은 콩글리시예요. 그냥 phone이라고 해요.",
+   "accept": [
+    "phone",
+    "cell phone",
+    "cellphone"
+   ],
+   "full": "Where's my phone?"
+  },
+  {
+   "id": "r024",
+   "no": 24,
+   "level": "기초",
+   "type": "콩글리시 바로잡기",
+   "ko": "화장실이 어디예요?",
+   "en": "Where's the ___?",
+   "answer": "bathroom",
+   "choices": [
+    "bathroom",
+    "toilet",
+    "WC",
+    "washing room"
+   ],
+   "trap": "toilet",
+   "why": "미국에서 toilet은 \"변기\"예요. 화장실은 bathroom!",
+   "accept": [
+    "bathroom",
+    "restroom"
+   ],
+   "full": "Where's the bathroom?"
+  },
+  {
+   "id": "r025",
+   "no": 25,
+   "level": "기초",
+   "type": "콩글리시 바로잡기",
+   "ko": "나 노트북으로 숙제해.",
+   "en": "I do my homework on my ___.",
+   "answer": "laptop",
+   "choices": [
+    "laptop",
+    "notebook",
+    "note",
+    "notepad"
+   ],
+   "trap": "notebook",
+   "why": "notebook은 \"공책\"이에요. 노트북 컴퓨터는 laptop!",
+   "accept": [
+    "laptop"
+   ],
+   "full": "I do my homework on my laptop."
+  },
+  {
+   "id": "r026",
+   "no": 26,
+   "level": "기초",
+   "type": "콩글리시 바로잡기",
+   "ko": "우리 셀카 찍자!",
+   "en": "Let's take a ___!",
+   "answer": "selfie",
+   "choices": [
+    "selfie",
+    "self camera",
+    "selca",
+    "self-photo"
+   ],
+   "trap": "self camera",
+   "why": "셀카는 selfie예요. 셀프 카메라는 콩글리시!",
+   "accept": [
+    "selfie"
+   ],
+   "full": "Let's take a selfie!"
+  },
+  {
+   "id": "r027",
+   "no": 27,
+   "level": "초급",
+   "type": "시간 표현",
+   "ko": "나 3일 전에 그거 샀어.",
+   "en": "I bought it three days ___.",
+   "answer": "ago",
+   "choices": [
+    "ago",
+    "before",
+    "past",
+    "later"
+   ],
+   "trap": "before",
+   "why": "지금부터 \"~전에\"는 ago예요. three days ago!",
+   "accept": [
+    "ago"
+   ],
+   "full": "I bought it three days ago."
+  },
+  {
+   "id": "r028",
+   "no": 28,
+   "level": "초급",
+   "type": "시간 표현",
+   "ko": "30분 후에 출발할 거야.",
+   "en": "We'll leave ___ 30 minutes.",
+   "answer": "in",
+   "choices": [
+    "in",
+    "after",
+    "later",
+    "at"
+   ],
+   "trap": "after",
+   "why": "지금부터 \"~후에\"는 in을 써요. in 30 minutes!",
+   "accept": [
+    "in"
+   ],
+   "full": "We'll leave in 30 minutes."
+  },
+  {
+   "id": "r029",
+   "no": 29,
+   "level": "초급",
+   "type": "시간 표현",
+   "ko": "모레 만나자.",
+   "en": "Let's meet the day ___ tomorrow.",
+   "answer": "after",
+   "choices": [
+    "after",
+    "next",
+    "later",
+    "over"
+   ],
+   "trap": "next",
+   "why": "모레는 the day after tomorrow예요.",
+   "accept": [
+    "after"
+   ],
+   "full": "Let's meet the day after tomorrow."
+  },
+  {
+   "id": "r030",
+   "no": 30,
+   "level": "초급",
+   "type": "시간 표현",
+   "ko": "나 그저께 그 친구 만났어.",
+   "en": "I met her the day ___ yesterday.",
+   "answer": "before",
+   "choices": [
+    "before",
+    "ago",
+    "last",
+    "past"
+   ],
+   "trap": "ago",
+   "why": "그저께는 the day before yesterday예요.",
+   "accept": [
+    "before"
+   ],
+   "full": "I met her the day before yesterday."
+  },
+  {
+   "id": "r031",
+   "no": 31,
+   "level": "초급",
+   "type": "시간 표현",
+   "ko": "이번 주말에 뭐 해?",
+   "en": "What are you doing this ___?",
+   "answer": "weekend",
+   "choices": [
+    "weekend",
+    "week end",
+    "weekends",
+    "weekday"
+   ],
+   "trap": "week end",
+   "why": "주말은 한 단어 weekend예요.",
+   "accept": [
+    "weekend"
+   ],
+   "full": "What are you doing this weekend?"
+  },
+  {
+   "id": "r032",
+   "no": 32,
+   "level": "초급",
+   "type": "시간 표현",
+   "ko": "나 아직 다 못 했어.",
+   "en": "I haven't finished ___.",
+   "answer": "yet",
+   "choices": [
+    "yet",
+    "still",
+    "already",
+    "now"
+   ],
+   "trap": "still",
+   "why": "\"아직 안 했어\"처럼 부정문 끝에는 yet을 써요.",
+   "accept": [
+    "yet"
+   ],
+   "full": "I haven't finished yet."
+  },
+  {
+   "id": "r033",
+   "no": 33,
+   "level": "초급",
+   "type": "시간 표현",
+   "ko": "요즘 너무 바빠.",
+   "en": "I'm so busy these ___.",
+   "answer": "days",
+   "choices": [
+    "days",
+    "times",
+    "year",
+    "today"
+   ],
+   "trap": "times",
+   "why": "\"요즘\"은 these days예요.",
+   "accept": [
+    "days"
+   ],
+   "full": "I'm so busy these days."
+  },
+  {
+   "id": "r034",
+   "no": 34,
+   "level": "초급",
+   "type": "동사 짝꿍",
+   "ko": "나 실수했어.",
+   "en": "I ___ a mistake.",
+   "answer": "made",
+   "choices": [
+    "made",
+    "did",
+    "took",
+    "got"
+   ],
+   "trap": "did",
+   "why": "실수는 make a mistake예요. made는 make의 과거!",
+   "accept": [
+    "made"
+   ],
+   "full": "I made a mistake."
+  },
+  {
+   "id": "r035",
+   "no": 35,
+   "level": "초급",
+   "type": "동사 짝꿍",
+   "ko": "새 친구를 사귀고 싶어.",
+   "en": "I want to ___ new friends.",
+   "answer": "make",
+   "choices": [
+    "make",
+    "do",
+    "build",
+    "take"
+   ],
+   "trap": "do",
+   "why": "친구를 사귀는 건 make friends예요.",
+   "accept": [
+    "make"
+   ],
+   "full": "I want to make new friends."
+  },
+  {
+   "id": "r036",
+   "no": 36,
+   "level": "초급",
+   "type": "동사 짝꿍",
+   "ko": "점심 먹고 낮잠 잤어.",
+   "en": "I ___ a nap after lunch.",
+   "answer": "took",
+   "choices": [
+    "took",
+    "slept",
+    "did",
+    "made"
+   ],
+   "trap": "slept",
+   "why": "낮잠은 take a nap이에요. took은 take의 과거!",
+   "accept": [
+    "took",
+    "had"
+   ],
+   "full": "I took a nap after lunch."
+  },
+  {
+   "id": "r037",
+   "no": 37,
+   "level": "초급",
+   "type": "동사 짝꿍",
+   "ko": "학교까지 10분 걸려.",
+   "en": "It ___ ten minutes to get to school.",
+   "answer": "takes",
+   "choices": [
+    "takes",
+    "needs",
+    "spends",
+    "goes"
+   ],
+   "trap": "needs",
+   "why": "시간이 걸린다고 할 땐 It takes ~예요.",
+   "accept": [
+    "takes"
+   ],
+   "full": "It takes ten minutes to get to school."
+  },
+  {
+   "id": "r038",
+   "no": 38,
+   "level": "초급",
+   "type": "동사 짝꿍",
+   "ko": "주말엔 가족이랑 시간을 보내.",
+   "en": "I ___ time with my family on weekends.",
+   "answer": "spend",
+   "choices": [
+    "spend",
+    "take",
+    "use",
+    "pass"
+   ],
+   "trap": "use",
+   "why": "시간을 보내는 건 spend time이에요.",
+   "accept": [
+    "spend"
+   ],
+   "full": "I spend time with my family on weekends."
+  },
+  {
+   "id": "r039",
+   "no": 39,
+   "level": "초급",
+   "type": "동사 짝꿍",
+   "ko": "어제 감기에 걸렸어.",
+   "en": "I ___ a cold yesterday.",
+   "answer": "caught",
+   "choices": [
+    "caught",
+    "fell",
+    "hung",
+    "took"
+   ],
+   "trap": "fell",
+   "why": "감기에 \"걸리다\"는 catch a cold예요. caught는 catch의 과거!",
+   "accept": [
+    "caught",
+    "got"
+   ],
+   "full": "I caught a cold yesterday."
+  },
+  {
+   "id": "r040",
+   "no": 40,
+   "level": "초급",
+   "type": "동사 짝꿍",
+   "ko": "버스를 놓쳤어!",
+   "en": "I ___ the bus!",
+   "answer": "missed",
+   "choices": [
+    "missed",
+    "lost",
+    "passed",
+    "dropped"
+   ],
+   "trap": "lost",
+   "why": "버스를 놓칠 땐 miss예요. lost는 \"잃어버렸다\"!",
+   "accept": [
+    "missed"
+   ],
+   "full": "I missed the bus!"
+  },
+  {
+   "id": "r041",
+   "no": 41,
+   "level": "초급",
+   "type": "동사 짝꿍",
+   "ko": "나 머리 잘랐어. (미용실에서)",
+   "en": "I got a ___.",
+   "answer": "haircut",
+   "choices": [
+    "haircut",
+    "hair",
+    "cutting",
+    "hair cutting"
+   ],
+   "trap": "hair",
+   "why": "미용실에서 자르면 I got a haircut. I cut my hair는 \"내가 직접 잘랐어\"예요!",
+   "accept": [
+    "haircut"
+   ],
+   "full": "I got a haircut."
+  },
+  {
+   "id": "r042",
+   "no": 42,
+   "level": "초급",
+   "type": "기분·상태",
+   "ko": "나 배 아파.",
+   "en": "I have a ___.",
+   "answer": "stomachache",
+   "choices": [
+    "stomachache",
+    "stomach hurt",
+    "belly pain",
+    "sick stomach"
+   ],
+   "trap": "stomach hurt",
+   "why": "배가 아플 땐 I have a stomachache. 머리가 아프면 headache!",
+   "accept": [
+    "stomachache"
+   ],
+   "full": "I have a stomachache."
+  },
+  {
+   "id": "r043",
+   "no": 43,
+   "level": "초급",
+   "type": "기분·상태",
+   "ko": "오늘 바람이 정말 많이 불어.",
+   "en": "It's really ___ today.",
+   "answer": "windy",
+   "choices": [
+    "windy",
+    "wind",
+    "winding",
+    "blowing"
+   ],
+   "trap": "wind",
+   "why": "날씨는 -y를 붙여요. windy, sunny, rainy, cloudy!",
+   "accept": [
+    "windy"
+   ],
+   "full": "It's really windy today."
+  },
+  {
+   "id": "r044",
+   "no": 44,
+   "level": "초급",
+   "type": "기분·상태",
+   "ko": "비가 엄청 많이 와.",
+   "en": "It's raining ___.",
+   "answer": "hard",
+   "choices": [
+    "hard",
+    "much",
+    "many",
+    "strong"
+   ],
+   "trap": "much",
+   "why": "비가 세게 올 땐 It's raining hard. (rain a lot도 돼요)",
+   "accept": [
+    "hard",
+    "heavily",
+    "a lot"
+   ],
+   "full": "It's raining hard."
+  },
+  {
+   "id": "r045",
+   "no": 45,
+   "level": "초급",
+   "type": "기분·상태",
+   "ko": "정말 웃기다! (친구의 농담)",
+   "en": "That's so ___!",
+   "answer": "funny",
+   "choices": [
+    "funny",
+    "fun",
+    "funning",
+    "laughing"
+   ],
+   "trap": "fun",
+   "why": "웃길 땐 funny! fun은 \"재미있게 놀았다\"는 뜻이에요.",
+   "accept": [
+    "funny"
+   ],
+   "full": "That's so funny!"
+  },
+  {
+   "id": "r046",
+   "no": 46,
+   "level": "초급",
+   "type": "기분·상태",
+   "ko": "놀이공원 정말 재밌었어!",
+   "en": "The amusement park was so ___!",
+   "answer": "fun",
+   "choices": [
+    "fun",
+    "funny",
+    "funs",
+    "funnily"
+   ],
+   "trap": "funny",
+   "why": "놀이가 즐거웠을 땐 fun! funny는 \"웃긴\"이에요.",
+   "accept": [
+    "fun"
+   ],
+   "full": "The amusement park was so fun!"
+  },
+  {
+   "id": "r047",
+   "no": 47,
+   "level": "초급",
+   "type": "작은 단어",
+   "ko": "나 수영 잘해.",
+   "en": "I'm good ___ swimming.",
+   "answer": "at",
+   "choices": [
+    "at",
+    "in",
+    "with",
+    "for"
+   ],
+   "trap": "in",
+   "why": "\"~을 잘한다\"는 be good at이에요.",
+   "accept": [
+    "at"
+   ],
+   "full": "I'm good at swimming."
+  },
+  {
+   "id": "r048",
+   "no": 48,
+   "level": "초급",
+   "type": "작은 단어",
+   "ko": "나 버스 기다리는 중이야.",
+   "en": "I'm waiting ___ the bus.",
+   "answer": "for",
+   "choices": [
+    "for",
+    "to",
+    "at",
+    "the"
+   ],
+   "trap": "the",
+   "why": "\"~을 기다리다\"는 wait for예요.",
+   "accept": [
+    "for"
+   ],
+   "full": "I'm waiting for the bus."
+  },
+  {
+   "id": "r049",
+   "no": 49,
+   "level": "초급",
+   "type": "작은 단어",
+   "ko": "내 열쇠 찾는 중이야.",
+   "en": "I'm looking ___ my keys.",
+   "answer": "for",
+   "choices": [
+    "for",
+    "at",
+    "to",
+    "on"
+   ],
+   "trap": "at",
+   "why": "찾을 땐 look for, 쳐다볼 땐 look at!",
+   "accept": [
+    "for"
+   ],
+   "full": "I'm looking for my keys."
+  },
+  {
+   "id": "r050",
+   "no": 50,
+   "level": "초급",
+   "type": "작은 단어",
+   "ko": "나는 강아지를 돌봐.",
+   "en": "I take care ___ my puppy.",
+   "answer": "of",
+   "choices": [
+    "of",
+    "to",
+    "for",
+    "with"
+   ],
+   "trap": "for",
+   "why": "\"~을 돌보다\"는 take care of예요.",
+   "accept": [
+    "of"
+   ],
+   "full": "I take care of my puppy."
+  },
+  {
+   "id": "r051",
+   "no": 51,
+   "level": "초급",
+   "type": "작은 단어",
+   "ko": "너 엄마 닮았다.",
+   "en": "You look ___ your mom.",
+   "answer": "like",
+   "choices": [
+    "like",
+    "same",
+    "as",
+    "similar"
+   ],
+   "trap": "same",
+   "why": "\"~를 닮았다\"는 look like예요.",
+   "accept": [
+    "like"
+   ],
+   "full": "You look like your mom."
+  },
+  {
+   "id": "r052",
+   "no": 52,
+   "level": "초급",
+   "type": "작은 단어",
+   "ko": "나도 네 말에 동의해.",
+   "en": "I agree ___ you.",
+   "answer": "with",
+   "choices": [
+    "with",
+    "to",
+    "on",
+    "for"
+   ],
+   "trap": "to",
+   "why": "사람에게 동의할 땐 agree with예요.",
+   "accept": [
+    "with"
+   ],
+   "full": "I agree with you."
+  },
+  {
+   "id": "r053",
+   "no": 53,
+   "level": "초급",
+   "type": "작은 단어",
+   "ko": "나 놀리지 마!",
+   "en": "Stop making fun ___ me!",
+   "answer": "of",
+   "choices": [
+    "of",
+    "to",
+    "at",
+    "with"
+   ],
+   "trap": "at",
+   "why": "\"~를 놀리다\"는 make fun of예요.",
+   "accept": [
+    "of"
+   ],
+   "full": "Stop making fun of me!"
+  },
+  {
+   "id": "r054",
+   "no": 54,
+   "level": "초급",
+   "type": "원어민 한마디",
+   "ko": "\"같이 밖에서 놀자!\" \"좋아!\"",
+   "en": "\"Let's play outside!\" \"Sounds ___!\"",
+   "answer": "good",
+   "choices": [
+    "good",
+    "well",
+    "goods",
+    "greatly"
+   ],
+   "trap": "well",
+   "why": "\"좋아, 그러자!\"는 Sounds good! 이에요.",
+   "accept": [
+    "good",
+    "great"
+   ],
+   "full": "\"Let's play outside!\" \"Sounds good!\""
+  },
+  {
+   "id": "r055",
+   "no": 55,
+   "level": "초급",
+   "type": "원어민 한마디",
+   "ko": "\"미안해.\" \"괜찮아, 신경 쓰지 마.\"",
+   "en": "\"Sorry.\" \"Don't ___ about it.\"",
+   "answer": "worry",
+   "choices": [
+    "worry",
+    "mind",
+    "sorry",
+    "worried"
+   ],
+   "trap": "mind",
+   "why": "괜찮다고 할 땐 Don't worry about it. 이에요.",
+   "accept": [
+    "worry"
+   ],
+   "full": "\"Sorry.\" \"Don't worry about it.\""
+  },
+  {
+   "id": "r056",
+   "no": 56,
+   "level": "초급",
+   "type": "원어민 한마디",
+   "ko": "천천히 해, 서두르지 마.",
+   "en": "Take your ___.",
+   "answer": "time",
+   "choices": [
+    "time",
+    "slow",
+    "easy",
+    "hour"
+   ],
+   "trap": "slow",
+   "why": "서두르지 말라고 할 땐 Take your time.",
+   "accept": [
+    "time"
+   ],
+   "full": "Take your time."
+  },
+  {
+   "id": "r057",
+   "no": 57,
+   "level": "초급",
+   "type": "원어민 한마디",
+   "ko": "먼저 가세요. (문 앞에서)",
+   "en": "After ___.",
+   "answer": "you",
+   "choices": [
+    "you",
+    "your",
+    "me",
+    "go"
+   ],
+   "trap": "go",
+   "why": "\"먼저 하세요\"는 After you. 예요.",
+   "accept": [
+    "you"
+   ],
+   "full": "After you."
+  },
+  {
+   "id": "r058",
+   "no": 58,
+   "level": "초급",
+   "type": "원어민 한마디",
+   "ko": "말도 안 돼!",
+   "en": "No ___!",
+   "answer": "way",
+   "choices": [
+    "way",
+    "word",
+    "talk",
+    "say"
+   ],
+   "trap": "talk",
+   "why": "깜짝 놀라거나 믿기지 않을 때 No way!",
+   "accept": [
+    "way"
+   ],
+   "full": "No way!"
+  },
+  {
+   "id": "r059",
+   "no": 59,
+   "level": "초급",
+   "type": "원어민 한마디",
+   "ko": "\"나 당근 싫어.\" \"나도!\"",
+   "en": "\"I don't like carrots.\" \"Me ___.\"",
+   "answer": "neither",
+   "choices": [
+    "neither",
+    "too",
+    "also",
+    "no"
+   ],
+   "trap": "too",
+   "why": "싫다는 말에 \"나도\"는 Me neither. 좋다는 말에는 Me too!",
+   "accept": [
+    "neither"
+   ],
+   "full": "\"I don't like carrots.\" \"Me neither.\""
+  },
+  {
+   "id": "r060",
+   "no": 60,
+   "level": "초급",
+   "type": "원어민 한마디",
+   "ko": "보고 싶어.",
+   "en": "I ___ you.",
+   "answer": "miss",
+   "choices": [
+    "miss",
+    "see",
+    "long",
+    "look"
+   ],
+   "trap": "see",
+   "why": "보고 싶다는 마음은 I miss you. I see you는 \"너 보여\"예요.",
+   "accept": [
+    "miss"
+   ],
+   "full": "I miss you."
+  },
+  {
+   "id": "r061",
+   "no": 61,
+   "level": "초급",
+   "type": "콩글리시 바로잡기",
+   "ko": "에어컨 좀 켜자.",
+   "en": "Let's turn on the ___.",
+   "answer": "AC",
+   "choices": [
+    "AC",
+    "aircon",
+    "cooler",
+    "wind"
+   ],
+   "trap": "aircon",
+   "why": "에어컨은 AC 또는 air conditioner라고 해요.",
+   "accept": [
+    "AC",
+    "A/C",
+    "air conditioner"
+   ],
+   "full": "Let's turn on the AC."
+  },
+  {
+   "id": "r062",
+   "no": 62,
+   "level": "초급",
+   "type": "콩글리시 바로잡기",
+   "ko": "그냥 아이쇼핑만 했어.",
+   "en": "We just went ___ shopping.",
+   "answer": "window",
+   "choices": [
+    "window",
+    "eye",
+    "look",
+    "see"
+   ],
+   "trap": "eye",
+   "why": "구경만 하는 쇼핑은 window shopping이에요. 가게 창문을 보니까!",
+   "accept": [
+    "window"
+   ],
+   "full": "We just went window shopping."
+  },
+  {
+   "id": "r063",
+   "no": 63,
+   "level": "초급",
+   "type": "콩글리시 바로잡기",
+   "ko": "시험 잘 봐! 파이팅!",
+   "en": "You ___ this!",
+   "answer": "got",
+   "choices": [
+    "got",
+    "fight",
+    "can",
+    "fighting"
+   ],
+   "trap": "fight",
+   "why": "파이팅은 콩글리시예요. 응원할 땐 You got this! (넌 할 수 있어!)",
+   "accept": [
+    "got"
+   ],
+   "full": "You got this!"
+  },
+  {
+   "id": "r064",
+   "no": 64,
+   "level": "초급",
+   "type": "콩글리시 바로잡기",
+   "ko": "리모컨 어디 있어?",
+   "en": "Where's the ___?",
+   "answer": "remote",
+   "choices": [
+    "remote",
+    "remocon",
+    "control",
+    "remotecon"
+   ],
+   "trap": "remocon",
+   "why": "리모컨은 remote라고 해요.",
+   "accept": [
+    "remote",
+    "remote control"
+   ],
+   "full": "Where's the remote?"
+  },
+  {
+   "id": "r065",
+   "no": 65,
+   "level": "초급",
+   "type": "콩글리시 바로잡기",
+   "ko": "그 사람은 유명한 개그맨이야.",
+   "en": "He's a famous ___.",
+   "answer": "comedian",
+   "choices": [
+    "comedian",
+    "gagman",
+    "gag man",
+    "funny man"
+   ],
+   "trap": "gagman",
+   "why": "개그맨은 콩글리시예요. comedian이라고 해요.",
+   "accept": [
+    "comedian"
+   ],
+   "full": "He's a famous comedian."
+  },
+  {
+   "id": "r066",
+   "no": 66,
+   "level": "초급",
+   "type": "콩글리시 바로잡기",
+   "ko": "샤프 좀 빌려줄래?",
+   "en": "Can I borrow your ___ pencil?",
+   "answer": "mechanical",
+   "choices": [
+    "mechanical",
+    "sharp",
+    "auto",
+    "shape"
+   ],
+   "trap": "sharp",
+   "why": "샤프는 mechanical pencil이에요. sharp는 \"뾰족한\"!",
+   "accept": [
+    "mechanical"
+   ],
+   "full": "Can I borrow your mechanical pencil?"
+  },
+  {
+   "id": "r067",
+   "no": 67,
+   "level": "초급",
+   "type": "콩글리시 바로잡기",
+   "ko": "그 사람은 오토바이를 타.",
+   "en": "He rides a ___.",
+   "answer": "motorcycle",
+   "choices": [
+    "motorcycle",
+    "autobike",
+    "auto",
+    "oto-bike"
+   ],
+   "trap": "autobike",
+   "why": "오토바이는 motorcycle이에요.",
+   "accept": [
+    "motorcycle",
+    "motorbike"
+   ],
+   "full": "He rides a motorcycle."
+  },
+  {
+   "id": "r068",
+   "no": 68,
+   "level": "중급",
+   "type": "원어민 한마디",
+   "ko": "나 가는 중이야!",
+   "en": "I'm on my ___!",
+   "answer": "way",
+   "choices": [
+    "way",
+    "road",
+    "going",
+    "coming"
+   ],
+   "trap": "road",
+   "why": "\"가는 중이야\"는 I'm on my way!",
+   "accept": [
+    "way"
+   ],
+   "full": "I'm on my way!"
+  },
+  {
+   "id": "r069",
+   "no": 69,
+   "level": "중급",
+   "type": "원어민 한마디",
+   "ko": "나 거의 다 왔어.",
+   "en": "I'm almost ___.",
+   "answer": "there",
+   "choices": [
+    "there",
+    "here",
+    "arrive",
+    "come"
+   ],
+   "trap": "here",
+   "why": "목적지에 거의 도착했을 땐 I'm almost there.",
+   "accept": [
+    "there"
+   ],
+   "full": "I'm almost there."
+  },
+  {
+   "id": "r070",
+   "no": 70,
+   "level": "중급",
+   "type": "원어민 한마디",
+   "ko": "너한테 달렸어. 네가 정해.",
+   "en": "It's up ___ you.",
+   "answer": "to",
+   "choices": [
+    "to",
+    "for",
+    "on",
+    "at"
+   ],
+   "trap": "for",
+   "why": "\"너에게 달렸어\"는 It's up to you.",
+   "accept": [
+    "to"
+   ],
+   "full": "It's up to you."
+  },
+  {
+   "id": "r071",
+   "no": 71,
+   "level": "중급",
+   "type": "원어민 한마디",
+   "ko": "너무 기대돼! 빨리 하고 싶다!",
+   "en": "I can't ___!",
+   "answer": "wait",
+   "choices": [
+    "wait",
+    "expect",
+    "hope",
+    "stand"
+   ],
+   "trap": "expect",
+   "why": "너무 기다려질 땐 I can't wait!",
+   "accept": [
+    "wait"
+   ],
+   "full": "I can't wait!"
+  },
+  {
+   "id": "r072",
+   "no": 72,
+   "level": "중급",
+   "type": "원어민 한마디",
+   "ko": "너 농담하는 거지?",
+   "en": "Are you ___ me?",
+   "answer": "kidding",
+   "choices": [
+    "kidding",
+    "joking",
+    "lying",
+    "joke"
+   ],
+   "trap": "joking",
+   "why": "\"농담하지 마\"는 Are you kidding me? 예요. joking 뒤엔 me를 안 붙여요.",
+   "accept": [
+    "kidding"
+   ],
+   "full": "Are you kidding me?"
+  },
+  {
+   "id": "r073",
+   "no": 73,
+   "level": "중급",
+   "type": "원어민 한마디",
+   "ko": "별일 아니야. 괜찮아.",
+   "en": "It's no big ___.",
+   "answer": "deal",
+   "choices": [
+    "deal",
+    "thing",
+    "matter",
+    "problem"
+   ],
+   "trap": "thing",
+   "why": "별거 아니라고 할 땐 It's no big deal.",
+   "accept": [
+    "deal"
+   ],
+   "full": "It's no big deal."
+  },
+  {
+   "id": "r074",
+   "no": 74,
+   "level": "중급",
+   "type": "원어민 한마디",
+   "ko": "모르겠어. 전혀 감이 안 와.",
+   "en": "I have no ___.",
+   "answer": "idea",
+   "choices": [
+    "idea",
+    "know",
+    "think",
+    "sense"
+   ],
+   "trap": "know",
+   "why": "\"전혀 모르겠어\"는 I have no idea.",
+   "accept": [
+    "idea"
+   ],
+   "full": "I have no idea."
+  },
+  {
+   "id": "r075",
+   "no": 75,
+   "level": "중급",
+   "type": "원어민 한마디",
+   "ko": "너 어떻게 생각해?",
+   "en": "___ do you think?",
+   "answer": "What",
+   "choices": [
+    "What",
+    "How",
+    "Which",
+    "Who"
+   ],
+   "trap": "How",
+   "why": "\"어떻게 생각해?\"는 How가 아니라 What do you think?",
+   "accept": [
+    "What"
+   ],
+   "full": "What do you think?"
+  },
+  {
+   "id": "r076",
+   "no": 76,
+   "level": "중급",
+   "type": "원어민 한마디",
+   "ko": "이거 영어로 뭐라고 해?",
+   "en": "How do you ___ this in English?",
+   "answer": "say",
+   "choices": [
+    "say",
+    "call",
+    "speak",
+    "tell"
+   ],
+   "trap": "call",
+   "why": "\"영어로 뭐라고 해?\"는 How do you say this in English? (What do you call this?도 돼요)",
+   "accept": [
+    "say"
+   ],
+   "full": "How do you say this in English?"
+  },
+  {
+   "id": "r077",
+   "no": 77,
+   "level": "중급",
+   "type": "가게·식당",
+   "ko": "그냥 구경하는 거예요. (가게 점원에게)",
+   "en": "I'm just ___.",
+   "answer": "looking",
+   "choices": [
+    "looking",
+    "seeing",
+    "watching",
+    "eye shopping"
+   ],
+   "trap": "seeing",
+   "why": "가게에서 \"구경만 할게요\"는 I'm just looking.",
+   "accept": [
+    "looking",
+    "browsing"
+   ],
+   "full": "I'm just looking."
+  },
+  {
+   "id": "r078",
+   "no": 78,
+   "level": "중급",
+   "type": "가게·식당",
+   "ko": "이거 입어 봐도 돼요?",
+   "en": "Can I try it ___?",
+   "answer": "on",
+   "choices": [
+    "on",
+    "in",
+    "wear",
+    "up"
+   ],
+   "trap": "wear",
+   "why": "옷을 입어 볼 땐 try it on이에요.",
+   "accept": [
+    "on"
+   ],
+   "full": "Can I try it on?"
+  },
+  {
+   "id": "r079",
+   "no": 79,
+   "level": "중급",
+   "type": "가게·식당",
+   "ko": "비닐봉지 필요하세요?",
+   "en": "Do you need a ___ bag?",
+   "answer": "plastic",
+   "choices": [
+    "plastic",
+    "vinyl",
+    "poly",
+    "nylon"
+   ],
+   "trap": "vinyl",
+   "why": "비닐봉지는 plastic bag이에요.",
+   "accept": [
+    "plastic"
+   ],
+   "full": "Do you need a plastic bag?"
+  },
+  {
+   "id": "r080",
+   "no": 80,
+   "level": "중급",
+   "type": "가게·식당",
+   "ko": "포장해 주세요.",
+   "en": "Can I get it ___ go?",
+   "answer": "to",
+   "choices": [
+    "to",
+    "for",
+    "take",
+    "out"
+   ],
+   "trap": "take",
+   "why": "포장은 to go예요. (매장에서 먹을 땐 for here)",
+   "accept": [
+    "to"
+   ],
+   "full": "Can I get it to go?"
+  },
+  {
+   "id": "r081",
+   "no": 81,
+   "level": "중급",
+   "type": "가게·식당",
+   "ko": "계산서 주세요.",
+   "en": "Can I get the ___, please?",
+   "answer": "check",
+   "choices": [
+    "check",
+    "calculate",
+    "count",
+    "pay"
+   ],
+   "trap": "calculate",
+   "why": "식당 계산서는 check이에요. (영국에선 bill)",
+   "accept": [
+    "check",
+    "bill"
+   ],
+   "full": "Can I get the check, please?"
+  },
+  {
+   "id": "r082",
+   "no": 82,
+   "level": "중급",
+   "type": "가게·식당",
+   "ko": "이 자리 주인 있어요?",
+   "en": "Is this seat ___?",
+   "answer": "taken",
+   "choices": [
+    "taken",
+    "sitting",
+    "using",
+    "owner"
+   ],
+   "trap": "owner",
+   "why": "\"자리 있어요?\"는 Is this seat taken?",
+   "accept": [
+    "taken"
+   ],
+   "full": "Is this seat taken?"
+  },
+  {
+   "id": "r083",
+   "no": 83,
+   "level": "중급",
+   "type": "가게·식당",
+   "ko": "많이 먹어! 마음껏 먹어.",
+   "en": "Help ___!",
+   "answer": "yourself",
+   "choices": [
+    "yourself",
+    "you",
+    "eat",
+    "much"
+   ],
+   "trap": "eat",
+   "why": "음식을 마음껏 먹으라고 할 땐 Help yourself!",
+   "accept": [
+    "yourself"
+   ],
+   "full": "Help yourself!"
+  },
+  {
+   "id": "r084",
+   "no": 84,
+   "level": "중급",
+   "type": "가게·식당",
+   "ko": "한 입만!",
+   "en": "Just one ___!",
+   "answer": "bite",
+   "choices": [
+    "bite",
+    "mouth",
+    "eat",
+    "eating"
+   ],
+   "trap": "mouth",
+   "why": "한 입은 one bite예요.",
+   "accept": [
+    "bite"
+   ],
+   "full": "Just one bite!"
+  },
+  {
+   "id": "r085",
+   "no": 85,
+   "level": "중급",
+   "type": "놀이·학교",
+   "ko": "우리 집에 놀러 와!",
+   "en": "Come ___ to my house!",
+   "answer": "over",
+   "choices": [
+    "over",
+    "play",
+    "go",
+    "out"
+   ],
+   "trap": "play",
+   "why": "친구 집에 놀러 갈 땐 come over예요.",
+   "accept": [
+    "over"
+   ],
+   "full": "Come over to my house!"
+  },
+  {
+   "id": "r086",
+   "no": 86,
+   "level": "중급",
+   "type": "놀이·학교",
+   "ko": "술래는 너야! (잡기 놀이)",
+   "en": "Tag, you're ___!",
+   "answer": "it",
+   "choices": [
+    "it",
+    "tagger",
+    "the one",
+    "catcher"
+   ],
+   "trap": "tagger",
+   "why": "술래는 it이에요. Tag, you're it!",
+   "accept": [
+    "it"
+   ],
+   "full": "Tag, you're it!"
+  },
+  {
+   "id": "r087",
+   "no": 87,
+   "level": "상급",
+   "type": "원어민 한마디",
+   "ko": "그 말 들으니 마음이 아프다.",
+   "en": "I'm sorry to ___ that.",
+   "answer": "hear",
+   "choices": [
+    "hear",
+    "listen",
+    "know",
+    "say"
+   ],
+   "trap": "listen",
+   "why": "안 좋은 소식에는 I'm sorry to hear that.",
+   "accept": [
+    "hear"
+   ],
+   "full": "I'm sorry to hear that."
+  },
+  {
+   "id": "r088",
+   "no": 88,
+   "level": "상급",
+   "type": "원어민 한마디",
+   "ko": "오늘은 그럴 기분이 아니야.",
+   "en": "I'm not in the ___.",
+   "answer": "mood",
+   "choices": [
+    "mood",
+    "feeling",
+    "mind",
+    "heart"
+   ],
+   "trap": "feeling",
+   "why": "\"그럴 기분이 아니야\"는 I'm not in the mood.",
+   "accept": [
+    "mood"
+   ],
+   "full": "I'm not in the mood."
+  },
+  {
+   "id": "r089",
+   "no": 89,
+   "level": "상급",
+   "type": "원어민 한마디",
+   "ko": "무리하지 마. 쉬엄쉬엄 해.",
+   "en": "Take it ___.",
+   "answer": "easy",
+   "choices": [
+    "easy",
+    "relax",
+    "soft",
+    "rest"
+   ],
+   "trap": "rest",
+   "why": "쉬엄쉬엄 하라고 할 땐 Take it easy.",
+   "accept": [
+    "easy"
+   ],
+   "full": "Take it easy."
+  },
+  {
+   "id": "r090",
+   "no": 90,
+   "level": "상급",
+   "type": "원어민 한마디",
+   "ko": "오늘 몸이 좀 안 좋아.",
+   "en": "I'm feeling under the ___ today.",
+   "answer": "weather",
+   "choices": [
+    "weather",
+    "body",
+    "condition",
+    "health"
+   ],
+   "trap": "condition",
+   "why": "몸이 살짝 안 좋을 땐 under the weather라고 해요. 컨디션은 콩글리시예요.",
+   "accept": [
+    "weather"
+   ],
+   "full": "I'm feeling under the weather today."
+  },
+  {
+   "id": "r091",
+   "no": 91,
+   "level": "상급",
+   "type": "가게·식당",
+   "ko": "이건 서비스예요. (공짜로 드려요)",
+   "en": "It's on the ___.",
+   "answer": "house",
+   "choices": [
+    "house",
+    "service",
+    "free",
+    "shop"
+   ],
+   "trap": "service",
+   "why": "가게에서 주는 공짜는 on the house예요. service는 \"응대\"라는 뜻!",
+   "accept": [
+    "house"
+   ],
+   "full": "It's on the house."
+  },
+  {
+   "id": "r092",
+   "no": 92,
+   "level": "상급",
+   "type": "가게·식당",
+   "ko": "오늘은 내가 살게.",
+   "en": "It's ___ me today.",
+   "answer": "on",
+   "choices": [
+    "on",
+    "by",
+    "for",
+    "to"
+   ],
+   "trap": "for",
+   "why": "\"내가 낼게\"는 It's on me.",
+   "accept": [
+    "on"
+   ],
+   "full": "It's on me today."
+  },
+  {
+   "id": "r093",
+   "no": 93,
+   "level": "상급",
+   "type": "가게·식당",
+   "ko": "그 옷 너한테 잘 어울린다.",
+   "en": "That shirt really ___ you.",
+   "answer": "suits",
+   "choices": [
+    "suits",
+    "fits",
+    "matches",
+    "goes"
+   ],
+   "trap": "fits",
+   "why": "잘 어울릴 땐 suits! fits는 \"크기가 딱 맞다\"예요.",
+   "accept": [
+    "suits"
+   ],
+   "full": "That shirt really suits you."
+  },
+  {
+   "id": "r094",
+   "no": 94,
+   "level": "상급",
+   "type": "동사 짝꿍",
+   "ko": "나 다이어트 중이야.",
+   "en": "I'm ___ a diet.",
+   "answer": "on",
+   "choices": [
+    "on",
+    "doing",
+    "in",
+    "at"
+   ],
+   "trap": "doing",
+   "why": "다이어트 중이라는 건 I'm on a diet.",
+   "accept": [
+    "on"
+   ],
+   "full": "I'm on a diet."
+  },
+  {
+   "id": "r095",
+   "no": 95,
+   "level": "상급",
+   "type": "동사 짝꿍",
+   "ko": "나 아르바이트 해.",
+   "en": "I have a ___-time job.",
+   "answer": "part",
+   "choices": [
+    "part",
+    "arbeit",
+    "half",
+    "work"
+   ],
+   "trap": "arbeit",
+   "why": "아르바이트는 독일어예요. 영어는 part-time job!",
+   "accept": [
+    "part"
+   ],
+   "full": "I have a part-time job."
+  },
+  {
+   "id": "r096",
+   "no": 96,
+   "level": "상급",
+   "type": "동사 짝꿍",
+   "ko": "나 매일 헬스장에서 운동해.",
+   "en": "I ___ out at the gym every day.",
+   "answer": "work",
+   "choices": [
+    "work",
+    "do",
+    "health",
+    "play"
+   ],
+   "trap": "health",
+   "why": "운동하다는 work out, 헬스장은 gym이에요. 헬스는 콩글리시!",
+   "accept": [
+    "work"
+   ],
+   "full": "I work out at the gym every day."
+  },
+  {
+   "id": "r097",
+   "no": 97,
+   "level": "상급",
+   "type": "작은 단어",
+   "ko": "그녀는 그 남자와 결혼했어.",
+   "en": "She got married ___ him.",
+   "answer": "to",
+   "choices": [
+    "to",
+    "with",
+    "and",
+    "for"
+   ],
+   "trap": "with",
+   "why": "\"~와 결혼하다\"는 married to예요. with가 아니에요!",
+   "accept": [
+    "to"
+   ],
+   "full": "She got married to him."
+  },
+  {
+   "id": "r098",
+   "no": 98,
+   "level": "상급",
+   "type": "작은 단어",
+   "ko": "차 안에 열쇠를 두고 왔어.",
+   "en": "I left my keys ___ the car.",
+   "answer": "in",
+   "choices": [
+    "in",
+    "at",
+    "on",
+    "to"
+   ],
+   "trap": "on",
+   "why": "차 안은 in the car예요. (버스·기차는 on the bus)",
+   "accept": [
+    "in"
+   ],
+   "full": "I left my keys in the car."
+  },
+  {
+   "id": "r099",
+   "no": 99,
+   "level": "상급",
+   "type": "시간 표현",
+   "ko": "실례지만, 지금 몇 시예요?",
+   "en": "Excuse me, do you have ___ time?",
+   "answer": "the",
+   "choices": [
+    "the",
+    "a",
+    "any",
+    "your"
+   ],
+   "trap": "any",
+   "why": "Do you have the time?은 \"몇 시예요?\", Do you have time?은 \"시간 있어?\"예요.",
+   "accept": [
+    "the"
+   ],
+   "full": "Excuse me, do you have the time?"
+  },
+  {
+   "id": "r100",
+   "no": 100,
+   "level": "상급",
+   "type": "시간 표현",
+   "ko": "생각보다 쉬웠어.",
+   "en": "It was easier than I ___.",
+   "answer": "thought",
+   "choices": [
+    "thought",
+    "think",
+    "expected it",
+    "guess"
+   ],
+   "trap": "think",
+   "why": "\"생각했던 것보다\"는 than I thought.",
+   "accept": [
+    "thought",
+    "expected"
+   ],
+   "full": "It was easier than I thought."
+  }
+ ]
+}
