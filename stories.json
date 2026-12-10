@@ -896,7 +896,7 @@
    "season": 1,
    "no": 3,
    "level": "초급",
-   "title_en": "Share with Tory!",
+   "title_en": "Share with Tori!",
    "title_ko": "토리와 함께 나누어요!",
    "characters": [
     "wordy",
@@ -952,27 +952,27 @@
     },
     {
      "img": "stories/s1e3/p04.webp",
-     "en": "\"Don't be sad, Wordy!\"\nA pink bunny hops over with a smile.",
-     "ko": "\"슬퍼하지 마, 워디!\"\n분홍빛 아기 토끼가 미소 지으며 깡충 다가와요."
+     "en": "\"Don't be sad, Wordy!\"\nA white bunny in a pink cardigan hops over.",
+     "ko": "\"슬퍼하지 마, 워디!\"\n분홍 카디건을 입은 하얀 토끼가 깡충 다가와요."
     },
     {
      "img": "stories/s1e3/p05.webp",
-     "en": "\"Hello! I am Tory.\nI have lots of colorful crayons!\"",
+     "en": "\"Hello! I am Tori.\nI have lots of colorful crayons!\"",
      "ko": "\"안녕! 나는 토리야.\n난 알록달록한 크레파스가 아주 많아!\""
     },
     {
      "img": "stories/s1e3/p06.webp",
-     "en": "\"Let's share my crayons!\"\nTory puts the box between them.",
+     "en": "\"Let's share my crayons!\"\nTori puts the box between them.",
      "ko": "\"내 크레파스를 같이 쓰자!\"\n토리가 둘 사이에 크레파스 상자를 놓아요."
     },
     {
-     "img": "stories/s1e3/p06.webp",
-     "en": "Wordy's eyes sparkle with joy.\n\"Really? Thank you so much, Tory!\"",
+     "img": "stories/s1e3/p07.webp",
+     "en": "Wordy's eyes sparkle with joy.\n\"Really? Thank you so much, Tori!\"",
      "ko": "워디의 눈이 기쁨으로 반짝여요.\n\"정말? 정말 고마워, 토리!\""
     },
     {
      "img": "stories/s1e3/p08.webp",
-     "en": "Wordy picks up a blue crayon.\nTory picks up a pink crayon.",
+     "en": "Wordy picks up a blue crayon.\nTori picks up a pink crayon.",
      "ko": "워디는 파란색 크레파스를 집어요.\n토리는 분홍색 크레파스를 집어요."
     },
     {
@@ -982,7 +982,7 @@
     },
     {
      "img": "stories/s1e3/p10.webp",
-     "en": "\"Look at our rainbow!\" says Tory.\nMongi and Dino clap their hands.\n\"It is so pretty!\"",
+     "en": "\"Look at our rainbow!\" says Tori.\nMongi and Dino clap their hands.\n\"It is so pretty!\"",
      "ko": "\"우리 무지개 좀 봐!\" 토리가 말해요.\n몽이와 디노가 손뼉을 쳐요.\n\"정말 예쁘다!\""
     },
     {
@@ -992,7 +992,7 @@
     },
     {
      "img": "stories/s1e3/p12.webp",
-     "en": "Wordy, Tory, Mongi, and Dino smile.\nGood friends always share!",
+     "en": "Wordy, Tori, Mongi, and Dino smile.\nGood friends always share!",
      "ko": "워디, 토리, 몽이, 디노가 활짝 웃어요.\n좋은 친구들은 언제나 함께 나누어요!"
     }
    ],
@@ -1056,6 +1056,10 @@
     "bunny": {
      "base": "bunny",
      "ko": "아기 토끼"
+    },
+    "cardigan": {
+     "base": "cardigan",
+     "ko": "카디건"
     },
     "clap": {
      "base": "clap",
@@ -1325,8 +1329,8 @@
      "base": "together",
      "ko": "함께"
     },
-    "tory": {
-     "base": "Tory",
+    "tori": {
+     "base": "Tori",
      "ko": "토리 (토끼 친구)"
     },
     "under": {
@@ -1345,9 +1349,13 @@
      "base": "where",
      "ko": "어디"
     },
+    "white": {
+     "base": "white",
+     "ko": "하얀"
+    },
     "with": {
      "base": "with",
-     "ko": "~와 함께, ~으로"
+     "ko": "~으로, ~을 가지고"
     },
     "word": {
      "base": "word",
