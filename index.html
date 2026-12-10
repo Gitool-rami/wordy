@@ -440,8 +440,8 @@ const Back={
     return this.profile(user.uid);
   },
   async profile(uid){const d=await F.getDoc(F.doc(fdb,'users',uid));if(!d.exists())throw new Error('계정 정보를 찾을 수 없어요');return Object.assign({id:uid},d.data())},
-  async login(name,pin,localId){
-    if(!USE_FB){const u=DB.users().find(x=>x.id===localId);if(u&&u.pw===hash(pin)){DB.set('me',u.id);return u}throw new Error('wrong')}
+  async login(name,pin){
+    if(!USE_FB){const u=DB.users().find(x=>x.name===name);if(u&&u.pw===hash(pin)){DB.set('me',u.id);return u}throw new Error('wrong')}
     const cred=await F.signInWithEmailAndPassword(fauth,mail(name),fbpw(pin));
     const u=await this.profile(cred.user.uid);
     const k=DB.get('known',[]).filter(x=>x.name!==u.name);k.unshift({name:u.name,ch:u.ch});DB.set('known',k.slice(0,12));
@@ -584,33 +584,26 @@ function fixSay(t){t=String(t||'').trim();if(/^a[.!?]?$/i.test(t))return 'uh';re
 function speak(t,slow){t=fixSay(t);try{if(!voice||st.p&&st.p.voice&&voice.name!==st.p.voice)pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(st.p?st.p.rate:.9)*(slow?.7:1);speechSynthesis.speak(u)}catch(e){}}
 
 /* ========== 화면: 로그인 ========== */
-let loginSel=null,needSetup=false;
+let needSetup=false;
 function renderLogin(){
-  const us=Back.knownNames();$('#app').classList.add('login');
-  if(USE_FB&&!us.length&&loginSel==null&&!needSetup)loginSel='__new';
-  const sel=USE_FB?(loginSel==='__new'?null:us.find(x=>x.name===loginSel)):us.find(x=>x.id===loginSel);
-  const showForm=loginSel!=null;
+  $('#app').classList.add('login');
   $('#app').innerHTML=`<div class="main" style="padding-bottom:30px">
   <div style="text-align:center;margin-top:18px">${bear('hero',170,'wordy')}
   <div class="en" style="font-size:44px;line-height:1;color:var(--pink);margin-top:4px">Wordy</div>
   <div class="t" style="font-size:19px;margin-top:6px">Wordy와 하루 10분 영어놀이</div>
   <div style="margin:8px 0 4px"><span class="chromebadge">🌐 ${'크롬(Chrome)에 최적화되어 있어요'}</span></div>
-  <div class="muted">${needSetup?'처음 시작하는 날이에요!':'누가 공부할 차례인가요?'}</div></div>
+  <div class="muted">${needSetup?'처음 시작하는 날이에요!':'이름과 비밀번호를 넣어 주세요'}</div></div>
   ${needSetup?`<form id="sf" class="card pop" style="margin-top:18px"><div class="t" style="font-size:20px;margin-bottom:4px">처음 설정 (관리자 ${esc(ADMIN_NAME)})</div><p class="muted" style="margin:0 0 6px">관리자 ${esc(ADMIN_NAME)}님이 쓸 비밀번호를 정해 주세요. 이 비밀번호로 가족과 친구 계정을 만들어요.</p><label class="lb" for="sp">관리자 비밀번호</label><input class="field" id="sp" type="password" autocomplete="new-password"><label class="lb" for="sp2">한 번 더</label><input class="field" id="sp2" type="password" autocomplete="new-password"><div id="serr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn">관리자 계정 만들기</button></form>`:`
-  <div class="login-tiles" style="margin:20px 0 16px">${us.map(u=>{const key=USE_FB?u.name:u.id;return `<button class="ltile ${loginSel===key?'on':''}" data-u="${esc(key)}">${avatar(u,60)}${esc(u.name)}</button>`}).join('')}${USE_FB?`<button class="ltile ${loginSel==='__new'?'on':''}" data-u="__new"><div class="av" style="width:60px;height:60px;display:grid;place-items:center;font-size:30px">＋</div>${us.length?'다른 사람':'이름 넣기'}</button>`:''}</div>
-  ${showForm?`<form id="lf" class="card pop">${USE_FB&&!sel?`<label class="lb" for="ln">이름</label><input class="field" id="ln" autocomplete="username" maxlength="12">`:''}<label class="lb" for="pw">비밀번호</label><input class="field" id="pw" type="password" autocomplete="current-password"><div id="lerr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn" id="lbtn">들어가기</button></form>`:''}
+  <form id="lf" class="card pop" style="margin-top:18px"><label class="lb" for="ln">이름</label><input class="field" id="ln" autocomplete="username" maxlength="12"><label class="lb" for="pw">비밀번호</label><input class="field" id="pw" type="password" autocomplete="current-password"><div id="lerr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn" id="lbtn">들어가기</button></form>
   ${isStandalone()?'':`<p style="text-align:center;margin-top:14px"><button class="minibtn" id="lshort">📲 바로가기 만들기</button><br><span class="muted" style="font-size:13px">크롬에서 만들면 가장 잘 돼요</span></p>`}
-  ${USE_FB&&!us.length?`<p style="text-align:center;margin-top:18px"><button class="minibtn" id="gosetup">처음 설정하기 (관리자)</button></p>`:''}
   ${USE_FB?'':`<div class="note">미리보기용 계정: <b>성은</b> (관리자, 비밀번호 1234). 예시 친구 두 명은 순위판을 보여 주려고 넣은 가짜 계정이에요. 관리자 화면에서 지울 수 있어요.</div>`}`}
   </div>`;
-  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{loginSel=b.dataset.u;renderLogin();setTimeout(()=>{const f=$('#ln')||$('#pw');f&&f.focus()},50)});
   if($('#lshort'))$('#lshort').onclick=makeShortcut;
-  if($('#gosetup'))$('#gosetup').onclick=()=>{needSetup=true;renderLogin()};
   const err=(id,f,m)=>{$(id).textContent=m;f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')};
-  const f=$('#lf');if(f)f.onsubmit=async e=>{e.preventDefault();const name=sel?sel.name:($('#ln')?$('#ln').value.trim():'');const pin=$('#pw').value;
-    if(USE_FB&&!name)return err('#lerr',f,'이름을 적어 주세요');
+  const f=$('#lf');if(f)f.onsubmit=async e=>{e.preventDefault();const name=$('#ln').value.trim();const pin=$('#pw').value;
+    if(!name)return err('#lerr',f,'이름을 적어 주세요');
     $('#lbtn').disabled=true;$('#lbtn').textContent='들어가는 중...';
-    try{const u=await Back.login(name,pin,loginSel);await enter(u)}
+    try{const u=await Back.login(name,pin);await enter(u)}
     catch(x){$('#lbtn').disabled=false;$('#lbtn').textContent='들어가기';err('#lerr',f,/network/i.test(x.code||'')?'인터넷 연결을 확인해 주세요.':'이름이나 비밀번호가 달라요. 다시 해 볼까요?')}};
   const sf=$('#sf');if(sf)sf.onsubmit=async e=>{e.preventDefault();const a=$('#sp').value,b=$('#sp2').value;
     if(a.length<1)return err('#serr',sf,'비밀번호를 적어 주세요');if(a!==b)return err('#serr',sf,'두 칸의 비밀번호가 달라요');
@@ -1398,7 +1391,7 @@ function meView(){
       if(!o||!a)return e('빈 칸을 채워 주세요');if(a!==b)return e('새 비밀번호 두 칸이 달라요');
       $('#pok').disabled=true;try{await Back.changeMyPin(o,a);closeModal();toast('비밀번호를 바꿨어요 🔑')}
       catch(x){$('#pok').disabled=false;e(x.code==='wrong'?'지금 비밀번호가 맞지 않아요':'바꾸지 못했어요: '+(x.code||x.message))}}}));
-  on('#out','click',async()=>{await Back.logout();st.user=null;loginSel=null;curCh='wordy';render()});
+  on('#out','click',async()=>{await Back.logout();st.user=null;curCh='wordy';render()});
   on('#adm','click',()=>{st.admin=true;render()});
   const seg=(attr,vals,cur,fmt)=>`<div class="seg">${vals.map(v=>`<button class="${cur===v?'on':''}" data-${attr}="${v}">${fmt(v)}</button>`).join('')}</div>`;
   return `<div class="card row">${avatar(st.user,64)}<div class="grow"><div class="t" style="font-size:24px">${esc(st.user.name)}</div><div class="lvchip">${lvText(p.level||1)} · ⭐ ${p.stars||0}</div><div class="muted">배운 ${s.learned.toLocaleString()}개 · 외운 ${s.mastered.toLocaleString()}개 · 최고 ${p.best}일 연속</div></div></div>
