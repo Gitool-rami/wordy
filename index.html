@@ -152,6 +152,8 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 .rbq .en{font-size:23px;line-height:1.5}
 .rbgap{display:inline-block;min-width:76px;border-bottom:3px solid var(--sky);text-align:center;color:var(--skyD);padding:0 6px;margin:0 2px}
 .rbgap.ok{color:var(--mintD);border-color:var(--mint)}.rbgap.no{color:var(--redD);border-color:var(--red)}
+.rbtimer{display:flex;align-items:center;gap:10px;margin-bottom:6px}.rbtimer .t{width:34px;text-align:center;font-size:20px;color:var(--skyD)}
+.rbtimer .tb{flex:1;height:10px;background:#E3EEF0;border-radius:6px;overflow:hidden}.rbtimer i{display:block;height:100%;width:100%;background:var(--sky);border-radius:6px;transition:width .1s linear}.rbtimer i.low{background:var(--red)}
 .rbset{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .rbset button{background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:18px;padding:10px;text-align:left;min-height:64px}
 .rbset button.cur{border-color:#F3A383;box-shadow:0 4px 0 #F3C2AC;background:#FFF5EF}
@@ -947,52 +949,57 @@ const rbNorm=v=>String(v||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^
 const rbStars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function rbView(){
   if(!RB){if(!rbErr)loadRb();return `<div class="card" style="text-align:center;margin-top:20px">${bear(rbErr?'sad':'normal',100)}<div class="t" style="font-size:19px">${rbErr?'아직 준비하고 있어요':'불러오는 중이에요'}</div></div>`}
-  const p=st.p;p.rb=p.rb||{};const sets=rbSets(),nx=sets.findIndex((_,i)=>!p.rb[i]),doneN=sets.filter((_,i)=>p.rb[i]).length,ty=!!p.rbType;
+  const p=st.p;p.rb=p.rb||{};const sets=rbSets(),nx=sets.findIndex((_,i)=>!p.rb[i]),doneN=sets.filter((_,i)=>p.rb[i]).length,ty=!!p.rbType,sec=p.rbSec||30;
   const lv=set=>{const a=set[0].level,b=set[set.length-1].level;return a===b?a:a+'~'+b};
   const cur=nx<0?null:sets[nx];
   on('#rbgo','click',()=>openRb(nx<0?0:nx));
   on('[data-rbs]','click',el=>openRb(+el.dataset.rbs));
   on('[data-rbt]','click',el=>{p.rbType=el.dataset.rbt==='1';save();render()});
+  on('[data-rbsec]','click',el=>{p.rbSec=+el.dataset.rbsec;save();render()});
   return `<div class="card dhero"><div class="row" style="gap:10px"><div class="grow"><div class="muted">한국 사람이 자주 틀리는 표현, 원어민은 이렇게 말해요!</div>
     ${cur?`<div class="t" style="font-size:22px;margin-top:6px">세트 ${nx+1} · ${lv(cur)}</div><div style="margin-top:6px;font-size:16px">${esc(cur[0].ko)}</div><div class="en" style="font-size:19px;color:var(--soft)">${esc(cur[0].en)}</div>`:`<div class="t" style="font-size:20px;margin-top:6px">모든 세트를 끝냈어요! 🎉</div>`}</div>${bear(cur?'happy':'wow',90)}</div>
     <button class="btn" id="rbgo" style="margin-top:12px">${cur?(doneN?'다음 세트 시작':'시작하기'):'처음부터 다시 연습'}</button>
     <div class="bar" style="margin-top:12px"><i style="width:${doneN/sets.length*100}%"></i></div><div class="muted" style="margin-top:4px">${sets.length}세트 중 ${doneN}세트 완료</div></div>
   <div class="seg" style="margin:14px 0 4px"><button class="${ty?'':'on'}" data-rbt="0">👆 보기에서 고르기</button><button class="${ty?'on':''}" data-rbt="1">⌨️ 직접 쓰기</button></div>
-  <p class="muted" style="font-size:13px;margin:0 0 14px;text-align:center">${ty?'빈칸에 들어갈 말을 직접 써요. 어른·고수용!':'보기 4개 중에서 골라요. 함정을 조심!'}</p>
+  <p class="muted" style="font-size:13px;margin:0 0 10px;text-align:center">${ty?'빈칸에 들어갈 말을 직접 써요. 막히면 💡 힌트! (힌트를 쓰면 별이 하나 줄어요)':'보기 4개 중에서 골라요. 함정을 조심!'}</p>
+  <div class="row" style="gap:8px;margin-bottom:14px;align-items:center"><span class="t" style="font-size:15px;white-space:nowrap">⏱️ 제한시간</span><div class="seg grow">${[30,45,60].map(v=>`<button class="${sec===v?'on':''}" data-rbsec="${v}">${v}초</button>`).join('')}</div></div>
   <div class="h2">세트 목록</div><div class="rbset">${sets.map((x,i)=>`<button class="${i===nx?'cur':''}" data-rbs="${i}"><b>세트 ${i+1}${p.rb[i]?`<i>${rbStars(p.rb[i])}</i>`:''}</b><small>${lv(x)} · ${x.length}문제</small></button>`).join('')}</div>`;
 }
 function openRb(si){
-  const p=st.p,set=rbSets()[si],ty=!!p.rbType,total=set.length;p.rb=p.rb||{};
-  const q=set.slice(),miss=new Set();let i=0,ok=0,sel=null;
+  const p=st.p,set=rbSets()[si],ty=!!p.rbType,total=set.length,SEC=p.rbSec||30;p.rb=p.rb||{};
+  const q=set.slice(),miss=new Set(),hinted=new Set();let i=0,ok=0,sel=null,hint=0,tick=null,left=SEC,busy=false;
+  const stopT=()=>{clearInterval(tick);tick=null};
   L={rb:true,timer:null,ids:[]};
   $('#layer').innerHTML=`<div class="lesson"><div class="in"><div class="lhead"><button class="x" id="lx" aria-label="그만하기">✕</button><div class="bar"><i id="lbar" style="width:0"></i></div></div><div class="lbody" id="lb"></div></div></div>`;
-  $('#lx').onclick=()=>quitAsk('이 세트는 처음부터 다시 해야 해요',()=>{try{speechSynthesis.cancel()}catch(e){}$('#layer').innerHTML='';L=null;render()});
-  const draw=()=>{const x=q[i];sel=null;$('#lbar').style.width=(ok/total*100)+'%';
+  $('#lx').onclick=()=>{const was=!!tick;stopT();quitAsk('이 세트는 처음부터 다시 해야 해요',()=>{try{speechSynthesis.cancel()}catch(e){}$('#layer').innerHTML='';L=null;render()});const k=$('#mk');if(k&&was)k.addEventListener('click',startT)};
+  const startT=()=>{stopT();if(busy)return;const bar=$('#rbt'),num=$('#rbtn');tick=setInterval(()=>{left=Math.max(0,left-.1);if(bar){bar.style.width=(left/SEC*100)+'%';bar.classList.toggle('low',left<=5)}if(num)num.textContent=Math.ceil(left);if(left<=0){stopT();check(true)}},100)};
+  const draw=()=>{const x=q[i];sel=null;hint=0;left=SEC;busy=false;$('#lbar').style.width=(ok/total*100)+'%';
     const en=esc(x.en).replace('___','<span class="rbgap" id="gap">'+(ty?'?':'&nbsp;')+'</span>');
-    const opts=ty?`<input class="field en" id="rbin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="빈칸에 들어갈 말" style="font-size:20px">`
+    const opts=ty?`<input class="field en" id="rbin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="빈칸에 들어갈 말" style="font-size:20px"><button class="btn ghost" id="rbh" style="min-height:46px">💡 힌트 (글자 하나 보기)</button>`
       :`<div class="opts g2">${shuffle(x.choices).map(c=>`<button class="opt en" data-rbo="${esc(c)}" style="font-size:21px;text-align:center">${esc(c)}</button>`).join('')}</div>`;
-    $('#lb').innerHTML=`<div style="flex:1"><div class="q-title">${q.length>total&&i>=total?'다시 한 번! ':''}빈칸에 들어갈 진짜 표현은?</div><div class="rbq"><div class="ko">${esc(x.ko)}</div><div class="en">${en}</div></div>${opts}</div><div class="lfoot" id="lf"><button class="btn" id="chk" disabled>확인하기</button></div>`;
+    $('#lb').innerHTML=`<div style="flex:1"><div class="rbtimer"><span class="t" id="rbtn">${SEC}</span><div class="tb"><i id="rbt"></i></div></div><div class="q-title">${q.length>total&&i>=total?'다시 한 번! ':''}빈칸에 들어갈 진짜 표현은?</div><div class="rbq"><div class="ko">${esc(x.ko)}</div><div class="en">${en}</div></div>${opts}</div><div class="lfoot" id="lf"><button class="btn" id="chk" disabled>확인하기</button></div>`;
     $('#lb').scrollTop=0;
     document.querySelectorAll('[data-rbo]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-rbo]').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.rbo;$('#gap').textContent=sel;$('#chk').disabled=false});
-    const inp=$('#rbin');if(inp){inp.oninput=()=>{sel=inp.value;$('#chk').disabled=!rbNorm(sel)};inp.onkeydown=e=>{if(e.key==='Enter'&&rbNorm(sel))check()};setTimeout(()=>inp.focus(),50)}
-    $('#chk').onclick=check;
+    if($('#rbh'))$('#rbh').onclick=()=>{const a=x.answer;if(hint>=a.length-1){toast('힌트를 다 썼어요!');return}hint++;hinted.add(x.id);const shown=a.slice(0,hint)+a.slice(hint).replace(/[A-Za-z]/g,'_');$('#gap').textContent=shown;$('#rbh').textContent=`💡 힌트 (${hint}글자 보는 중)`;const inp=$('#rbin');inp.value=a.slice(0,hint);sel=inp.value;$('#chk').disabled=false;inp.focus()};
+    const inp=$('#rbin');if(inp){inp.oninput=()=>{sel=inp.value;$('#chk').disabled=!rbNorm(sel)};inp.onkeydown=e=>{if(e.key==='Enter'&&rbNorm(sel))check(false)};setTimeout(()=>inp.focus(),50)}
+    $('#chk').onclick=()=>check(false);startT();
   };
-  const check=()=>{const x=q[i],good=ty?(x.accept||[x.answer]).some(a=>rbNorm(a)===rbNorm(sel)):sel===x.answer;
+  const check=(late)=>{if(busy)return;busy=true;stopT();const x=q[i];if(late)sel=null;const good=!late&&(ty?(x.accept||[x.answer]).some(a=>rbNorm(a)===rbNorm(sel)):sel===x.answer);
     const g=$('#gap');g.textContent=x.answer;g.classList.add('ok');if($('#rbin'))$('#rbin').disabled=true;
     document.querySelectorAll('[data-rbo]').forEach(o=>{o.onclick=null;if(o.dataset.rbo===x.answer)o.classList.add('ok');else if(o.dataset.rbo===sel)o.classList.add('no')});
     if(good)ok++;else{miss.add(x.id);q.push(x)}
     speak(x.full);
     const trapHit=!good&&rbNorm(sel)===rbNorm(x.trap);
-    $('#lf').innerHTML=`<div class="fb ${good?'good':'bad'}"><h3>${good?'⭐ '+pick(PRAISE):trapHit?'🪤 함정에 걸렸어요!':'💗 '+pick(CHEER)}</h3>${good?'':`<p>정답: <b class="en">${esc(x.answer)}</b></p>`}<div class="why">💡 ${esc(x.why)}<div class="en" style="margin-top:6px;font-size:17px">🔊 ${esc(x.full)}</div></div><button class="btn ${good?'mint':'red'}" id="cont">계속하기</button></div>`;
+    $('#lf').innerHTML=`<div class="fb ${good?'good':'bad'}"><h3>${late?'⏰ 시간이 다 됐어요!':good?'⭐ '+pick(PRAISE):trapHit?'🪤 함정에 걸렸어요!':'💗 '+pick(CHEER)}</h3>${good?'':`<p>정답: <b class="en">${esc(x.answer)}</b></p>`}<div class="why">💡 ${esc(x.why)}<div class="en" style="margin-top:6px;font-size:17px">🔊 ${esc(x.full)}</div></div><button class="btn ${good?'mint':'red'}" id="cont">계속하기</button></div>`;
     $('#lbar').style.width=(ok/total*100)+'%';
     $('#lf .why').onclick=()=>speak(x.full);
     $('#cont').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}i++;if(i<q.length)draw();else finish()};
   };
-  const finish=()=>{const t=today(),m=miss.size,sn=m===0?3:m<=total*.2?2:1,prev=p.rb[si]||0;
+  const finish=()=>{const t=today(),m=miss.size,sn=Math.max(1,(m===0?3:m<=total*.2?2:1)-(hinted.size?1:0)),prev=p.rb[si]||0;
     if(sn>prev){p.stars=(p.stars||0)+sn-prev;p.rb[si]=sn}
     p.xp[t]=(p.xp[t]||0)+total;markStudy(p,t);save();Back.flush();
     $('#lbar').style.width='100%';
-    $('#lb').innerHTML=`<div class="done">${bear('wow',140)}<h2>세트 ${si+1} 완료!</h2><div class="t" style="font-size:34px;color:#E6A700">${rbStars(sn)}</div><div class="muted" style="font-size:16px;margin:6px 0 14px">${m?`틀린 문제 ${m}개도 다시 풀어서 맞혔어요!`:'한 번도 안 틀렸어요! 함정을 다 피했네요 🎉'}${sn>prev?`<br>⭐ 별 ${sn-prev}개를 받았어요! (모은 별 ${p.stars}개)`:''}<br>🔥 ${p.streak}일 연속 공부 중이에요</div><button class="btn" id="fin" style="margin-top:auto">계속하기</button></div>`;
+    $('#lb').innerHTML=`<div class="done">${bear('wow',140)}<h2>세트 ${si+1} 완료!</h2><div class="t" style="font-size:34px;color:#E6A700">${rbStars(sn)}</div><div class="muted" style="font-size:16px;margin:6px 0 14px">${m?`틀린 문제 ${m}개도 다시 풀어서 맞혔어요!`:'한 번도 안 틀렸어요! 함정을 다 피했네요 🎉'}${hinted.size?`<br>💡 힌트를 ${hinted.size}문제에서 썼어요 (별 -1)`:''}${sn>prev?`<br>⭐ 별 ${sn-prev}개를 받았어요! (모은 별 ${p.stars}개)`:''}<br>🔥 ${p.streak}일 연속 공부 중이에요</div><button class="btn" id="fin" style="margin-top:auto">계속하기</button></div>`;
     confetti();$('#fin').onclick=()=>{$('#layer').innerHTML='';L=null;render()}};
   draw();
 }
