@@ -74,8 +74,8 @@
     },
     {
      "img": "stories/s1e1/p05.webp",
-     "en": "\"Hello! I am Mongi.\nNice to meet you!\"",
-     "ko": "\"안녕! 나는 몽이야.\n만나서 반가워!\""
+     "en": "\"Hello! I am Mongi. Nice to meet you!\"",
+     "ko": "\"안녕! 나는 몽이야. 만나서 반가워!\""
     },
     {
      "img": "stories/s1e1/p06.webp",
@@ -94,13 +94,13 @@
     },
     {
      "img": "stories/s1e1/p09.webp",
-     "en": "\"Look, Mongi! F-R-I-E-N-D.\nIt spells 'friend'!\"",
-     "ko": "\"봐, 몽이! F-R-I-E-N-D.\n이으면 'friend', 친구라는 뜻이야!\""
+     "en": "\"Look, Mongi! F-R-I-E-N-D. It spells 'friend'!\"",
+     "ko": "\"봐, 몽이! F-R-I-E-N-D. 이으면 'friend', 친구라는 뜻이야!\""
     },
     {
      "img": "stories/s1e1/p10.webp",
-     "en": "\"Wow! You know so many words, Wordy!\nWe are best friends now!\"",
-     "ko": "\"와! 넌 단어를 정말 많이 아는구나, 워디!\n우린 이제 단짝 친구야!\""
+     "en": "\"Wow! You know so many words, Wordy! We are best friends now!\"",
+     "ko": "\"와! 넌 단어를 정말 많이 아는구나, 워디! 우린 이제 단짝 친구야!\""
     },
     {
      "img": "stories/s1e1/p11.webp",
@@ -513,8 +513,8 @@
     },
     {
      "img": "stories/s1e2/p05.webp",
-     "en": "\"Hello! I am Dino.\nI love this big slide!\"",
-     "ko": "\"안녕! 나는 디노야.\n나는 이 큰 미끄럼틀이 정말 좋아!\""
+     "en": "\"Hello! I am Dino. I love this big slide!\"",
+     "ko": "\"안녕! 나는 디노야. 나는 이 큰 미끄럼틀이 정말 좋아!\""
     },
     {
      "img": "stories/s1e2/p06.webp",
@@ -957,8 +957,8 @@
     },
     {
      "img": "stories/s1e3/p05.webp",
-     "en": "\"Hello! I am Tori.\nI have lots of colorful crayons!\"",
-     "ko": "\"안녕! 나는 토리야.\n난 알록달록한 크레파스가 아주 많아!\""
+     "en": "\"Hello! I am Tori. I have lots of colorful crayons!\"",
+     "ko": "\"안녕! 나는 토리야. 난 알록달록한 크레파스가 아주 많아!\""
     },
     {
      "img": "stories/s1e3/p06.webp",

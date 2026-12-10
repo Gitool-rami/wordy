@@ -196,7 +196,9 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 .sbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;width:100%;max-width:1400px;margin:0 auto}
 .spic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .stxt{padding:14px 20px 20px}.spn{font-family:'Jua';color:var(--soft);font-size:14px;margin-bottom:4px}
-.sen{font-family:'Fredoka';font-weight:500;font-size:25px;line-height:1.65;color:var(--ink)}
+.sen{font-family:'Fredoka';font-weight:500;font-size:25px;line-height:1.45;color:var(--ink)}
+.nw{white-space:nowrap}.ss{display:inline-block;text-wrap:balance}
+.sl{margin:0 0 .45em;text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}.sl:last-child{margin-bottom:0}
 .sw{font:inherit;color:inherit;padding:0 1px;border-radius:8px;background:none;line-height:inherit;cursor:pointer}
 .sw:hover{background:#EEF4FD}.sw.on{background:#FFE98A}
 .sko{margin-top:12px;padding-top:10px;border-top:2px dashed var(--line);font-family:'Gowun Dodum';font-size:17px;line-height:1.6;color:var(--soft)}
@@ -906,13 +908,17 @@ function storyView(){
   <div class="eplist">${eps.map(x=>{const done=rd[x.id],uk=(x.unlock||[])[0],u=uk&&CH[uk];return `<button class="ep ${done?'dn':''}" data-story="${x.id}"><img class="epimg ${x.cover?'cv':''}" src="${x.cover||x.pages[0].img}" alt="" loading="lazy"><div class="epin"><small>Season ${x.season}. Episode ${x.no}${done?' · ✓ 읽었어요':' · NEW'}</small><div class="en">${esc(x.title_en)}</div><div class="muted">${esc(x.title_ko)}</div>${u?`<div class="epch"><img src="img/${uk}.webp" alt="">${done?`${u[1]}를 만났어요`:`읽으면 ${u[1]}를 만나요`}</div>`:''}</div></button>`}).join('')}
   <div class="ep soon"><div class="epin"><small>다음 이야기</small><div class="en">Coming soon!</div><div class="muted">새 친구를 만나러 곧 찾아올게요</div></div></div></div>`}).join('')}`;
 }
-function storyWords(en){const re=/[A-Za-z]+(?:[-'][A-Za-z]+)*/g;let o='',last=0,m;while((m=re.exec(en))){o+=esc(en.slice(last,m.index))+`<button class="sw" data-w="${esc(m[0].toLowerCase())}">${esc(m[0])}</button>`;last=re.lastIndex}return (o+esc(en.slice(last))).replace(/\n/g,'<br>')}
+function storyWords(en){const wb=s=>{const re=/[A-Za-z]+(?:[-'][A-Za-z]+)*/g;let o='',last=0,m;while((m=re.exec(s))){o+=esc(s.slice(last,m.index))+`<button class="sw" data-w="${esc(m[0].toLowerCase())}">${esc(m[0])}</button>`;last=re.lastIndex}return o+esc(s.slice(last))};
+  const ln=l=>l.split(/(\s+)/).map(c=>/^\s+$/.test(c)?' ':c?`<span class="nw">${wb(c)}</span>`:'').join('');
+  return storyLines(en,ln)}
+/* 한 줄 = 한 문장(대사는 따옴표째). 줄 안에 문장이 여럿이면 문장 단위로 묶어서, 화면이 좁으면 문장 사이에서 먼저 줄이 넘어가게 */
+function storyLines(t,f){return t.split('\n').map(l=>`<p class="sl">${l.split(/(?<=[.!?…]["']?)\s+(?=["'A-Z가-힣])/).map(s=>`<span class="ss">${f(s)}</span>`).join(' ')}</p>`).join('')}
 function openStory(s){if(!s)return;SR={s,i:0};speechSynthesis&&speechSynthesis.cancel();drawStory()}
 function closeStory(){SR=null;$('#layer').innerHTML='';document.onkeydown=null;render()}
 function drawStory(){
   const {s,i}=SR,pg=s.pages[i],n=s.pages.length,ko=!!st.p.storyKo;
   $('#layer').innerHTML=`<div class="story"><div class="shead"><button class="x" id="sx" aria-label="닫기">✕</button><div class="grow t stt">${esc(s.title_en)}</div><button class="kob ${ko?'on':''}" id="sko">한글${ko?' 숨기기':' 보기'}</button></div>
-  <div class="sbody" id="sbody"><div class="spic"><img src="${pg.img}" alt=""></div><div class="stxt"><div class="spn">${i+1} / ${n}</div><div class="sen">${storyWords(pg.en)}</div>${ko?`<div class="sko">${esc(pg.ko).replace(/\n/g,'<br>')}</div>`:''}</div></div>
+  <div class="sbody" id="sbody"><div class="spic"><img src="${pg.img}" alt=""></div><div class="stxt"><div class="spn">${i+1} / ${n}</div><div class="sen">${storyWords(pg.en)}</div>${ko?`<div class="sko">${storyLines(pg.ko,esc)}</div>`:''}</div></div>
   <div class="sfoot"><button class="btn ghost snav" id="sprev" ${i?'':'disabled'}>◀ 앞</button><div class="sdots">${s.pages.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn snav" id="snext">${i===n-1?'다 읽었어요!':'다음 ▶'}</button></div><div class="gloss" id="gl" hidden></div></div>`;
   if(s.pages[i+1])new Image().src=s.pages[i+1].img;
   const go=d=>{const k=SR.i+d;if(k<0)return;if(k>=n)return finishStory();SR.i=k;drawStory()};
