@@ -447,6 +447,449 @@
      "ko": "너의"
     }
    }
+  },
+  {
+   "id": "s1e2",
+   "season": 1,
+   "no": 2,
+   "level": "초급",
+   "title_en": "Dino is Brave!",
+   "title_ko": "디노는 용감해!",
+   "characters": [
+    "wordy",
+    "mongi",
+    "dino"
+   ],
+   "cover": "stories/s1e2/cover.webp",
+   "unlock": [
+    "dino"
+   ],
+   "keywords": [
+    [
+     "playground",
+     "놀이터"
+    ],
+    [
+     "slide",
+     "미끄럼틀"
+    ],
+    [
+     "scared",
+     "무서운"
+    ],
+    [
+     "together",
+     "함께"
+    ],
+    [
+     "brave",
+     "용감한"
+    ],
+    [
+     "climb",
+     "오르다"
+    ]
+   ],
+   "pages": [
+    {
+     "img": "stories/s1e2/p01.webp",
+     "en": "Today is playground day at school.\nWordy and Mongi go outside to play.",
+     "ko": "오늘은 학교 놀이터에서 노는 날이에요.\n워디와 몽이가 놀러 밖으로 나가요."
+    },
+    {
+     "img": "stories/s1e2/p02.webp",
+     "en": "Look! There is a big, tall slide.\n\"Wow, it is so high!\"",
+     "ko": "봐요! 크고 높은 미끄럼틀이 있어요.\n\"우와, 정말 높다!\""
+    },
+    {
+     "img": "stories/s1e2/p03.webp",
+     "en": "Wordy looks up at the slide.\nHis little paws are shaking.",
+     "ko": "워디가 미끄럼틀을 올려다봐요.\n작은 발이 덜덜 떨려요."
+    },
+    {
+     "img": "stories/s1e2/p04.webp",
+     "en": "\"Don't worry! It's fun!\"\nA green dinosaur waves happily.",
+     "ko": "\"걱정 마! 재미있어!\"\n초록색 공룡이 반갑게 손을 흔들어요."
+    },
+    {
+     "img": "stories/s1e2/p05.webp",
+     "en": "\"Hello! I am Dino.\nI love this big slide!\"",
+     "ko": "\"안녕! 나는 디노야.\n나는 이 큰 미끄럼틀이 정말 좋아!\""
+    },
+    {
+     "img": "stories/s1e2/p06.webp",
+     "en": "Wordy steps back slowly.\n\"I am a little scared.\"",
+     "ko": "워디가 천천히 뒤로 물러나요.\n\"나는 조금 무서워.\""
+    },
+    {
+     "img": "stories/s1e2/p07.webp",
+     "en": "Dino comes down to Wordy.\n\"You can do it, Wordy!\"",
+     "ko": "디노가 워디에게 내려와요.\n\"넌 할 수 있어, 워디!\""
+    },
+    {
+     "img": "stories/s1e2/p08.webp",
+     "en": "Dino holds Wordy's small paw.\n\"Let's climb together. Step by step!\"",
+     "ko": "디노가 워디의 작은 손을 잡아요.\n\"같이 올라가자. 한 칸씩!\""
+    },
+    {
+     "img": "stories/s1e2/p09.webp",
+     "en": "Wordy takes a deep breath.\n\"One, two, three... I can do it!\"",
+     "ko": "워디가 숨을 크게 쉬어요.\n\"하나, 둘, 셋... 나는 할 수 있어!\""
+    },
+    {
+     "img": "stories/s1e2/p10.webp",
+     "en": "They reach the very top.\nThe wind feels so cool!",
+     "ko": "둘은 맨 꼭대기에 올라가요.\n바람이 정말 시원해요!"
+    },
+    {
+     "img": "stories/s1e2/p11.webp",
+     "en": "\"One, two, three... Wheee!\"\nThey slide down fast together!",
+     "ko": "\"하나, 둘, 셋... 야호!\"\n둘이 함께 쌩 미끄러져 내려와요!"
+    },
+    {
+     "img": "stories/s1e2/p12.webp",
+     "en": "Wordy laughs happily.\n\"You were so brave, Wordy!\" says Dino.\n\"Thanks, Dino! You are brave, too!\"",
+     "ko": "워디가 행복하게 웃어요.\n\"너 정말 용감했어, 워디!\" 디노가 말해요.\n\"고마워, 디노! 너도 용감해!\""
+    }
+   ],
+   "words": {
+    "a": {
+     "base": "a",
+     "ko": "하나의 (뜻 없이 붙는 말)"
+    },
+    "am": {
+     "base": "be",
+     "ko": "~이다 (I am = 나는 ~이야)"
+    },
+    "and": {
+     "base": "and",
+     "ko": "그리고, ~와"
+    },
+    "are": {
+     "base": "be",
+     "ko": "~하고 있다"
+    },
+    "at": {
+     "base": "at",
+     "ko": "~에서"
+    },
+    "back": {
+     "base": "back",
+     "ko": "뒤로"
+    },
+    "big": {
+     "base": "big",
+     "ko": "큰"
+    },
+    "brave": {
+     "base": "brave",
+     "ko": "용감한"
+    },
+    "breath": {
+     "base": "breath",
+     "ko": "숨"
+    },
+    "by": {
+     "base": "by",
+     "ko": "~씩"
+    },
+    "can": {
+     "base": "can",
+     "ko": "~할 수 있다"
+    },
+    "climb": {
+     "base": "climb",
+     "ko": "오르다, 올라가다"
+    },
+    "comes": {
+     "base": "come",
+     "ko": "오다"
+    },
+    "cool": {
+     "base": "cool",
+     "ko": "시원한"
+    },
+    "day": {
+     "base": "day",
+     "ko": "날"
+    },
+    "deep": {
+     "base": "deep",
+     "ko": "깊은"
+    },
+    "dino": {
+     "base": "Dino",
+     "ko": "디노 (공룡 친구)"
+    },
+    "dinosaur": {
+     "base": "dinosaur",
+     "ko": "공룡"
+    },
+    "do": {
+     "base": "do",
+     "ko": "하다"
+    },
+    "don't": {
+     "base": "do not",
+     "ko": "~하지 마"
+    },
+    "down": {
+     "base": "down",
+     "ko": "아래로"
+    },
+    "fast": {
+     "base": "fast",
+     "ko": "빠르게"
+    },
+    "feels": {
+     "base": "feel",
+     "ko": "~하게 느껴지다"
+    },
+    "fun": {
+     "base": "fun",
+     "ko": "재미있는"
+    },
+    "go": {
+     "base": "go",
+     "ko": "가다"
+    },
+    "green": {
+     "base": "green",
+     "ko": "초록색의"
+    },
+    "happily": {
+     "base": "happily",
+     "ko": "즐겁게, 행복하게"
+    },
+    "hello": {
+     "base": "hello",
+     "ko": "안녕"
+    },
+    "high": {
+     "base": "high",
+     "ko": "높은"
+    },
+    "his": {
+     "base": "his",
+     "ko": "그의"
+    },
+    "holds": {
+     "base": "hold",
+     "ko": "잡다"
+    },
+    "i": {
+     "base": "I",
+     "ko": "나는"
+    },
+    "is": {
+     "base": "be",
+     "ko": "~이다, 있다"
+    },
+    "it": {
+     "base": "it",
+     "ko": "그것"
+    },
+    "it's": {
+     "base": "it is",
+     "ko": "그건 ~이다"
+    },
+    "laughs": {
+     "base": "laugh",
+     "ko": "웃다"
+    },
+    "let's": {
+     "base": "let us",
+     "ko": "~하자"
+    },
+    "little": {
+     "base": "little",
+     "ko": "작은; 조금 (a little)"
+    },
+    "look": {
+     "base": "look",
+     "ko": "봐! (look up = 올려다보다)"
+    },
+    "looks": {
+     "base": "look",
+     "ko": "보다 (look up = 올려다보다)"
+    },
+    "love": {
+     "base": "love",
+     "ko": "정말 좋아하다"
+    },
+    "mongi": {
+     "base": "Mongi",
+     "ko": "몽이 (강아지 친구)"
+    },
+    "one": {
+     "base": "one",
+     "ko": "하나"
+    },
+    "outside": {
+     "base": "outside",
+     "ko": "밖으로"
+    },
+    "paw": {
+     "base": "paw",
+     "ko": "(동물의) 발, 손"
+    },
+    "paws": {
+     "base": "paw",
+     "ko": "(동물의) 발, 손"
+    },
+    "play": {
+     "base": "play",
+     "ko": "놀다"
+    },
+    "playground": {
+     "base": "playground",
+     "ko": "놀이터"
+    },
+    "reach": {
+     "base": "reach",
+     "ko": "~에 닿다, 도착하다"
+    },
+    "says": {
+     "base": "say",
+     "ko": "말하다"
+    },
+    "scared": {
+     "base": "scared",
+     "ko": "무서운, 겁이 난"
+    },
+    "school": {
+     "base": "school",
+     "ko": "학교"
+    },
+    "shaking": {
+     "base": "shake",
+     "ko": "떨다, 흔들리다"
+    },
+    "slide": {
+     "base": "slide",
+     "ko": "미끄럼틀; 미끄러지다"
+    },
+    "slowly": {
+     "base": "slowly",
+     "ko": "천천히"
+    },
+    "small": {
+     "base": "small",
+     "ko": "작은"
+    },
+    "so": {
+     "base": "so",
+     "ko": "정말, 아주"
+    },
+    "step": {
+     "base": "step",
+     "ko": "한 걸음, 계단 한 칸 (step by step = 한 칸씩)"
+    },
+    "steps": {
+     "base": "step",
+     "ko": "걸음을 옮기다 (step back = 뒤로 물러나다)"
+    },
+    "takes": {
+     "base": "take",
+     "ko": "(숨을) 쉬다"
+    },
+    "tall": {
+     "base": "tall",
+     "ko": "높은, 키가 큰"
+    },
+    "thanks": {
+     "base": "thanks",
+     "ko": "고마워"
+    },
+    "the": {
+     "base": "the",
+     "ko": "그 (뜻 없이 붙는 말)"
+    },
+    "there": {
+     "base": "there",
+     "ko": "(There is = ~이 있다)"
+    },
+    "they": {
+     "base": "they",
+     "ko": "그들은, 둘은"
+    },
+    "this": {
+     "base": "this",
+     "ko": "이"
+    },
+    "three": {
+     "base": "three",
+     "ko": "셋"
+    },
+    "to": {
+     "base": "to",
+     "ko": "~하러"
+    },
+    "today": {
+     "base": "today",
+     "ko": "오늘"
+    },
+    "together": {
+     "base": "together",
+     "ko": "함께, 같이"
+    },
+    "too": {
+     "base": "too",
+     "ko": "~도, 역시"
+    },
+    "top": {
+     "base": "top",
+     "ko": "꼭대기"
+    },
+    "two": {
+     "base": "two",
+     "ko": "둘"
+    },
+    "up": {
+     "base": "up",
+     "ko": "위로"
+    },
+    "very": {
+     "base": "very",
+     "ko": "맨 (very top = 맨 꼭대기)"
+    },
+    "waves": {
+     "base": "wave",
+     "ko": "손을 흔들다"
+    },
+    "were": {
+     "base": "be",
+     "ko": "~였다 (You were = 너는 ~했어)"
+    },
+    "wheee": {
+     "base": "wheee",
+     "ko": "야호! (신날 때 소리)"
+    },
+    "wind": {
+     "base": "wind",
+     "ko": "바람"
+    },
+    "wordy": {
+     "base": "Wordy",
+     "ko": "워디 (파란 후드 고양이)"
+    },
+    "wordy's": {
+     "base": "Wordy",
+     "ko": "워디의"
+    },
+    "worry": {
+     "base": "worry",
+     "ko": "걱정하다"
+    },
+    "wow": {
+     "base": "wow",
+     "ko": "우와!"
+    },
+    "you": {
+     "base": "you",
+     "ko": "너"
+    }
+   }
   }
  ]
 }
