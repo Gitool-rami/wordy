@@ -1,5 +1,5 @@
 // Wordy 서비스 워커: 홈 화면 앱으로 설치되게 하고, 그림·단어장을 저장해 두어 빨리 열리게 해요.
-const CACHE='wordy-v2';
+const CACHE='wordy-v3';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','index.html','manifest.json','img/icon-192.png','img/wordy.webp'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

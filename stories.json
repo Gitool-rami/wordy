@@ -1,0 +1,450 @@
+{
+ "seasons": [
+  {
+   "no": 1,
+   "title": "시즌 1 · 워드 빌리지",
+   "sub": "워디가 새 학교에서 친구들을 하나씩 만나요",
+   "id": "b1",
+   "level": "초급"
+  }
+ ],
+ "stories": [
+  {
+   "id": "s1e1",
+   "season": 1,
+   "no": 1,
+   "level": "초급",
+   "title_en": "Hello, New Friend!",
+   "title_ko": "안녕, 새 친구!",
+   "characters": [
+    "wordy",
+    "mongi"
+   ],
+   "unlock": [
+    "mongi"
+   ],
+   "keywords": [
+    [
+     "special",
+     "특별한"
+    ],
+    [
+     "school",
+     "학교"
+    ],
+    [
+     "hello",
+     "안녕"
+    ],
+    [
+     "friend",
+     "친구"
+    ],
+    [
+     "desk",
+     "책상"
+    ],
+    [
+     "happy",
+     "행복한"
+    ]
+   ],
+   "pages": [
+    {
+     "img": "stories/s1e1/p01.webp",
+     "en": "Today is a special day.\nWordy goes to a new school in Word Village.",
+     "ko": "오늘은 특별한 날이에요.\n워디가 워드 빌리지의 새 학교에 가요."
+    },
+    {
+     "img": "stories/s1e1/p02.webp",
+     "en": "Wordy holds his special blue Word Book tightly.\nHe feels a little nervous.\n\"It's okay. I have my favorite book.\"",
+     "ko": "워디가 특별한 파란색 워드북을 꼭 쥐어요.\n워디는 조금 긴장돼요.\n\"괜찮아. 나에겐 가장 좋아하는 책이 있잖아.\""
+    },
+    {
+     "img": "stories/s1e1/p03.webp",
+     "en": "Wordy opens the classroom door.\nHe looks around quietly.",
+     "ko": "워디가 교실 문을 열어요.\n조용히 주변을 둘러보아요."
+    },
+    {
+     "img": "stories/s1e1/p04.webp",
+     "en": "\"Hello! Welcome!\"\nA puppy in a yellow hoodie runs to Wordy.",
+     "ko": "\"안녕! 환영해!\"\n노란 후드티를 입은 강아지가 워디에게 달려와요."
+    },
+    {
+     "img": "stories/s1e1/p05.webp",
+     "en": "\"Hello! I am Mongi.\nNice to meet you!\"",
+     "ko": "\"안녕! 나는 몽이야.\n만나서 반가워!\""
+    },
+    {
+     "img": "stories/s1e1/p06.webp",
+     "en": "Wordy smiles brightly.\n\"Hello! I am Wordy. Nice to meet you, too!\"",
+     "ko": "워디가 환하게 미소 지어요.\n\"안녕! 나는 워디야. 나도 만나서 반가워!\""
+    },
+    {
+     "img": "stories/s1e1/p07.webp",
+     "en": "Mongi shows Wordy around.\n\"Look! Here is your desk.\"",
+     "ko": "몽이가 워디에게 교실을 안내해 줘요.\n\"봐! 여기가 네 책상이야.\""
+    },
+    {
+     "img": "stories/s1e1/p08.webp",
+     "en": "Wordy opens his blue Word Book.\nHe writes a new word with his yellow pencil.",
+     "ko": "워디가 파란색 워드북을 펼쳐요.\n노란색 연필로 새 단어를 적어요."
+    },
+    {
+     "img": "stories/s1e1/p09.webp",
+     "en": "\"Look, Mongi! F-R-I-E-N-D.\nIt spells 'friend'!\"",
+     "ko": "\"봐, 몽이! F-R-I-E-N-D.\n이으면 'friend', 친구라는 뜻이야!\""
+    },
+    {
+     "img": "stories/s1e1/p10.webp",
+     "en": "\"Wow! You know so many words, Wordy!\nWe are best friends now!\"",
+     "ko": "\"와! 넌 단어를 정말 많이 아는구나, 워디!\n우린 이제 단짝 친구야!\""
+    },
+    {
+     "img": "stories/s1e1/p11.webp",
+     "en": "Wordy and Mongi walk home together.\nThey laugh and talk all the way.",
+     "ko": "워디와 몽이가 함께 집으로 걸어가요.\n가는 내내 웃고 이야기를 나누어요."
+    },
+    {
+     "img": "stories/s1e1/p12.webp",
+     "en": "Wordy is not nervous anymore.\nHe is so happy to have a new friend!",
+     "ko": "워디는 더 이상 긴장되지 않아요.\n새 친구가 생겨서 정말 행복해요!"
+    }
+   ],
+   "words": {
+    "a": {
+     "base": "a",
+     "ko": "하나의 (뜻 없이 붙는 말)"
+    },
+    "all": {
+     "base": "all",
+     "ko": "내내 (all the way = 가는 내내)"
+    },
+    "am": {
+     "base": "be",
+     "ko": "~이다 (I am = 나는 ~이야)"
+    },
+    "and": {
+     "base": "and",
+     "ko": "그리고, ~와"
+    },
+    "anymore": {
+     "base": "anymore",
+     "ko": "더 이상"
+    },
+    "are": {
+     "base": "be",
+     "ko": "~이다"
+    },
+    "around": {
+     "base": "around",
+     "ko": "주변을, 여기저기"
+    },
+    "best": {
+     "base": "best",
+     "ko": "가장 좋은 (best friend = 단짝 친구)"
+    },
+    "blue": {
+     "base": "blue",
+     "ko": "파란색의"
+    },
+    "book": {
+     "base": "book",
+     "ko": "책"
+    },
+    "brightly": {
+     "base": "brightly",
+     "ko": "환하게"
+    },
+    "classroom": {
+     "base": "classroom",
+     "ko": "교실"
+    },
+    "day": {
+     "base": "day",
+     "ko": "날, 하루"
+    },
+    "desk": {
+     "base": "desk",
+     "ko": "책상"
+    },
+    "door": {
+     "base": "door",
+     "ko": "문"
+    },
+    "f-r-i-e-n-d": {
+     "base": "friend",
+     "ko": "f, r, i, e, n, d 철자"
+    },
+    "favorite": {
+     "base": "favorite",
+     "ko": "가장 좋아하는"
+    },
+    "feels": {
+     "base": "feel",
+     "ko": "느끼다"
+    },
+    "friend": {
+     "base": "friend",
+     "ko": "친구"
+    },
+    "friends": {
+     "base": "friend",
+     "ko": "친구들"
+    },
+    "goes": {
+     "base": "go",
+     "ko": "가다"
+    },
+    "happy": {
+     "base": "happy",
+     "ko": "행복한"
+    },
+    "have": {
+     "base": "have",
+     "ko": "가지고 있다"
+    },
+    "he": {
+     "base": "he",
+     "ko": "그는 (워디)"
+    },
+    "hello": {
+     "base": "hello",
+     "ko": "안녕"
+    },
+    "here": {
+     "base": "here",
+     "ko": "여기"
+    },
+    "his": {
+     "base": "his",
+     "ko": "그의"
+    },
+    "holds": {
+     "base": "hold",
+     "ko": "쥐다, 들고 있다"
+    },
+    "home": {
+     "base": "home",
+     "ko": "집으로"
+    },
+    "hoodie": {
+     "base": "hoodie",
+     "ko": "후드티"
+    },
+    "i": {
+     "base": "I",
+     "ko": "나는"
+    },
+    "in": {
+     "base": "in",
+     "ko": "~에 있는"
+    },
+    "is": {
+     "base": "be",
+     "ko": "~이다"
+    },
+    "it": {
+     "base": "it",
+     "ko": "그것"
+    },
+    "it's": {
+     "base": "it is",
+     "ko": "그건 ~이다 (It's okay = 괜찮아)"
+    },
+    "know": {
+     "base": "know",
+     "ko": "알다"
+    },
+    "laugh": {
+     "base": "laugh",
+     "ko": "웃다"
+    },
+    "little": {
+     "base": "little",
+     "ko": "조금 (a little = 조금)"
+    },
+    "look": {
+     "base": "look",
+     "ko": "봐!"
+    },
+    "looks": {
+     "base": "look",
+     "ko": "보다 (look around = 둘러보다)"
+    },
+    "many": {
+     "base": "many",
+     "ko": "많은"
+    },
+    "meet": {
+     "base": "meet",
+     "ko": "만나다"
+    },
+    "mongi": {
+     "base": "Mongi",
+     "ko": "몽이 (강아지 친구)"
+    },
+    "my": {
+     "base": "my",
+     "ko": "나의"
+    },
+    "nervous": {
+     "base": "nervous",
+     "ko": "긴장한, 떨리는"
+    },
+    "new": {
+     "base": "new",
+     "ko": "새로운"
+    },
+    "nice": {
+     "base": "nice",
+     "ko": "좋은, 반가운"
+    },
+    "not": {
+     "base": "not",
+     "ko": "~ 아니다"
+    },
+    "now": {
+     "base": "now",
+     "ko": "이제, 지금"
+    },
+    "okay": {
+     "base": "okay",
+     "ko": "괜찮은"
+    },
+    "opens": {
+     "base": "open",
+     "ko": "열다, 펼치다"
+    },
+    "pencil": {
+     "base": "pencil",
+     "ko": "연필"
+    },
+    "puppy": {
+     "base": "puppy",
+     "ko": "강아지"
+    },
+    "quietly": {
+     "base": "quietly",
+     "ko": "조용히"
+    },
+    "runs": {
+     "base": "run",
+     "ko": "달리다, 달려가다"
+    },
+    "school": {
+     "base": "school",
+     "ko": "학교"
+    },
+    "shows": {
+     "base": "show",
+     "ko": "보여 주다 (show around = 안내해 주다)"
+    },
+    "smiles": {
+     "base": "smile",
+     "ko": "미소 짓다"
+    },
+    "so": {
+     "base": "so",
+     "ko": "정말, 아주"
+    },
+    "special": {
+     "base": "special",
+     "ko": "특별한"
+    },
+    "spells": {
+     "base": "spell",
+     "ko": "(글자를 이으면) ~가 되다"
+    },
+    "talk": {
+     "base": "talk",
+     "ko": "이야기하다"
+    },
+    "the": {
+     "base": "the",
+     "ko": "그 (뜻 없이 붙는 말)"
+    },
+    "they": {
+     "base": "they",
+     "ko": "그들은"
+    },
+    "tightly": {
+     "base": "tightly",
+     "ko": "꼭, 단단히"
+    },
+    "to": {
+     "base": "to",
+     "ko": "~에, ~로"
+    },
+    "today": {
+     "base": "today",
+     "ko": "오늘"
+    },
+    "together": {
+     "base": "together",
+     "ko": "함께"
+    },
+    "too": {
+     "base": "too",
+     "ko": "~도, 역시"
+    },
+    "village": {
+     "base": "village",
+     "ko": "마을"
+    },
+    "walk": {
+     "base": "walk",
+     "ko": "걷다"
+    },
+    "way": {
+     "base": "way",
+     "ko": "길"
+    },
+    "we": {
+     "base": "we",
+     "ko": "우리는"
+    },
+    "welcome": {
+     "base": "welcome",
+     "ko": "환영해"
+    },
+    "with": {
+     "base": "with",
+     "ko": "~로, ~을 가지고"
+    },
+    "word": {
+     "base": "word",
+     "ko": "단어 (Word Village 워드 빌리지, Word Book 워드북)"
+    },
+    "words": {
+     "base": "word",
+     "ko": "단어들"
+    },
+    "wordy": {
+     "base": "Wordy",
+     "ko": "워디 (파란 후드 고양이)"
+    },
+    "wow": {
+     "base": "wow",
+     "ko": "와!"
+    },
+    "writes": {
+     "base": "write",
+     "ko": "쓰다, 적다"
+    },
+    "yellow": {
+     "base": "yellow",
+     "ko": "노란색의"
+    },
+    "you": {
+     "base": "you",
+     "ko": "너"
+    },
+    "your": {
+     "base": "your",
+     "ko": "너의"
+    }
+   }
+  }
+ ]
+}

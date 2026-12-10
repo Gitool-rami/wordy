@@ -32,7 +32,7 @@ input{font:inherit;font-size:17px}
 .stat svg{width:24px;height:24px}
 .grow{flex:1}
 .main{flex:1;padding:14px 14px 100px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(7,1fr);background:#fff;border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:14px;font-family:'Jua';font-size:12px;white-space:nowrap;letter-spacing:-.3px;color:var(--soft);min-height:52px}
 .nav button .ic{font-size:24px;line-height:1.1;filter:grayscale(.5);opacity:.75}
 .nav button.on{background:#E8F0FC;color:var(--pinkD);box-shadow:inset 0 0 0 2px #AFC8EF}
@@ -175,6 +175,39 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 .vopt.on{border-color:var(--sky);background:#EAF6FF}
 .vopt .grow{font-size:15px}
 .warn{background:#FFE5E8;border:2px dashed #FFB3BC;border-radius:16px;padding:10px 12px;font-size:14px;margin:8px 0}
+.eplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ep{display:block;text-align:left;background:#fff;border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 4px 0 var(--line);padding:0}
+.ep.dn{border-color:#BFE3B4}.ep.soon{border-style:dashed;box-shadow:none;background:#FBF8F3}
+.epimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.epin{padding:10px 14px 14px}.epin small{font-family:'Jua';color:var(--pinkD);font-size:14px}.ep.dn .epin small{color:var(--mintD)}
+.epin .en{font-family:'Fredoka';font-weight:600;font-size:21px;line-height:1.2;margin:2px 0}
+.epch{display:flex;align-items:center;gap:6px;margin-top:8px;font-family:'Jua';font-size:15px;color:var(--soft)}.epch img{width:34px;height:34px;object-fit:contain}
+.chc.lk{position:relative;background:#F6F3EE;color:var(--soft)}.chc.lk img{filter:grayscale(1) brightness(1.15);opacity:.45}.modal .cug{max-height:52vh;overflow:auto;grid-template-columns:repeat(3,1fr)}.modal .cug .chc img{width:56px;height:56px}.modal .cug .chc .lki{top:20px}
+.chc .lki{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:26px}
+.story{position:fixed;inset:0;z-index:15;background:#FFFDF8;display:flex;flex-direction:column}
+.shead{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:2px solid var(--line)}
+.stt{font-family:'Fredoka';font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kob{font-family:'Jua';font-size:14px;padding:8px 12px;border-radius:14px;background:#F2EEE8;color:var(--soft)}.kob.on{background:#E8F0FC;color:var(--pinkD)}
+.sbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;width:100%;max-width:1400px;margin:0 auto}
+.spic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.stxt{padding:14px 20px 20px}.spn{font-family:'Jua';color:var(--soft);font-size:14px;margin-bottom:4px}
+.sen{font-family:'Fredoka';font-weight:500;font-size:25px;line-height:1.65;color:var(--ink)}
+.sw{font:inherit;color:inherit;padding:0 1px;border-radius:8px;background:none;line-height:inherit;cursor:pointer}
+.sw:hover{background:#EEF4FD}.sw.on{background:#FFE98A}
+.sko{margin-top:12px;padding-top:10px;border-top:2px dashed var(--line);font-family:'Gowun Dodum';font-size:17px;line-height:1.6;color:var(--soft)}
+.sfoot{display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:#fff}
+.snav{width:auto;min-width:96px;padding:12px 14px;font-size:17px}.snav:disabled{opacity:.35}
+.sdots{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;gap:4px}.sdots i{flex:none;width:7px;height:7px;border-radius:50%;background:#E3DDD4}.sdots i.on{background:var(--pink);width:16px;border-radius:4px}
+.gloss{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:420px;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #AFC8EF;border-radius:20px;padding:12px 14px;box-shadow:0 6px 20px #3B2A2533;animation:pop .2s;z-index:16}
+.gloss[hidden]{display:none}.gloss .spk{font-size:26px;width:48px;height:48px;border-radius:14px;background:#E8F0FC;flex:none}
+.gw{font-family:'Fredoka';font-weight:600;font-size:22px}.gw small{font-size:15px;color:var(--soft);font-weight:500}.gk{font-family:'Jua';font-size:18px;color:var(--pinkD)}
+.sfin{max-width:460px;margin:0 auto;padding:30px 20px;overflow:auto;text-align:center;width:100%}
+.kws{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kw{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;box-shadow:0 3px 0 var(--line)}.kw b{font-family:'Fredoka';font-size:19px}.kw span{font-family:'Jua';color:var(--soft);font-size:14px}
+@media (orientation:landscape) and (min-width:640px){
+ .sbody{flex-direction:row;align-items:center;gap:8px;padding:12px 18px}
+ .spic{flex:none;width:min(58%,calc((100vh - 150px)*4/3))}.spic img{border-radius:20px}
+ .stxt{flex:1;padding:10px 24px}.sen{font-size:clamp(24px,2.4vw,34px)}
+}
 @media (min-width:700px){
  body{background:var(--bg)}
  .app{max-width:none;margin:0;padding-left:210px;box-shadow:none}
@@ -227,10 +260,14 @@ const PRAISE=['최고야!','대단해!','완벽해!','멋져요!','천재 아니
 const CHEER=['괜찮아, 다시 해 보자!','아깝다! 다음엔 맞힐 거야','틀려도 괜찮아, 그래야 기억에 남아!'];
 
 /* 캐릭터 (사용자가 준 워디·친구 그림을 잘라 씀) */
-const CHARS=[['wordy','워디','고양이','새로운 단어 발견 & 공유'],['dino','디노','공룡','도전 정신 & 체력'],['foxy','폭시','여우','관찰력 & 추리력'],['berry','베리','곰','기억력 & 인내심'],['tyg','타이','호랑이','힘 & 민첩성'],['mongi','몽이','강아지','친화력 & 말하기'],['lumi','루미','드래곤','상상력 & 창의력'],['tori','토리','토끼','집중력 & 꼼꼼함'],['pugi','푸기','개구리','발음 & 표현력'],['pingu','핑구','펭귄','꾸준함 & 복습력'],['uni','유니','유니콘','응원 & 긍정 에너지'],['sungi','숭이','원숭이','호기심 & 아이디어'],['cindy','신디','너구리','정리력 & 계획력']];
+const CHARS=[['wordy','워디','고양이','새로운 단어 발견 & 공유'],['dino','디노','공룡','도전 정신 & 체력'],['foxy','폭시','여우','관찰력 & 추리력'],['berry','베리','곰','기억력 & 인내심'],['tyg','타이','호랑이','힘 & 민첩성'],['mongi','몽이','강아지','친화력 & 말하기'],['lumi','루미','드래곤','상상력 & 창의력'],['tori','토리','토끼','집중력 & 꼼꼼함'],['pugi','푸기','개구리','발음 & 표현력'],['pingu','핑구','펭귄','꾸준함 & 복습력'],['uni','유니','유니콘','응원 & 긍정 에너지'],['sungi','숭이','원숭이','호기심 & 아이디어'],['cindy','신디','너구리','정리력 & 계획력'],['nox','녹스','까마귀','글쓰기 & 이야기 짓기']];
 const CH={};CHARS.forEach(c=>CH[c[0]]=c);
 let curCh='wordy';
-const chOf=u=>u&&CH[u.ch]?u.ch:'wordy';
+/* 캐릭터 해금: 워디는 기본, 친구들은 초급 시즌1 동화를 읽으면, 녹스는 중급 시즌1을 다 읽으면. 관리자는 전부. 관리자가 사용자별로 cu{ch:1 해금|0 잠금} 지정 */
+const LOCK_HINT={nox:'중급 동화 시즌1을<br>다 읽으면 만나요'};
+function storyChs(u){if(!u)return [];if(st.user&&u.id===st.user.id&&st.p)return st.p.chars||[];if(USE_FB)return (u.sum&&u.sum.chs)||[];try{return DB.prog(u.id).chars||[]}catch(e){return []}}
+function charsOf(u){if(!u)return new Set(['wordy']);if(u.admin)return new Set(CHARS.map(c=>c[0]));const s=new Set(['wordy',...storyChs(u)]);for(const [k,v] of Object.entries(u.cu||{}))v?s.add(k):s.delete(k);s.add('wordy');return s}
+const chOf=u=>u&&CH[u.ch]&&charsOf(u).has(u.ch)?u.ch:'wordy';
 const chName=()=>CH[curCh][1];
 function bear(mood='happy',size=110,ch){
   ch=ch||curCh;const pre=ch==='wordy'?'w':ch;
@@ -278,7 +315,7 @@ const TITLES=[[1,'🌱','새싹'],[3,'🐣','꼬마 탐험가'],[6,'🧭','단�
 const titleOf=lv=>{let t=TITLES[0];for(const x of TITLES)if(lv>=x[0])t=x;return t};
 const lvText=lv=>{const t=titleOf(lv);return `Lv.${lv} ${t[1]} ${t[2]}`};
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
-function sumOf(p){const s=stats(p),t=today(),xp={};for(const [d,v] of Object.entries(p.xp))if(+d>t-14)xp[d]=v;return {learned:s.learned,mastered:s.mastered,sent:s.sent,streak:p.streak,best:p.best,last:p.last,xp,lessons:p.lessons,stars:p.stars||0,level:p.level||1,pos:p.pos||{}}}
+function sumOf(p){const s=stats(p),t=today(),xp={};for(const [d,v] of Object.entries(p.xp))if(+d>t-14)xp[d]=v;return {learned:s.learned,mastered:s.mastered,sent:s.sent,streak:p.streak,best:p.best,last:p.last,xp,lessons:p.lessons,stars:p.stars||0,level:p.level||1,pos:p.pos||{},chs:p.chars||[]}}
 function uStats(u){
   const s=USE_FB?(u.id===st.user.id?sumOf(st.p):(u.sum||{})):sumOf(u.id===(st.user&&st.user.id)?st.p:DB.prog(u.id)),t=today();
   return {pos:s.pos||{},stars:s.stars||0,level:s.level||1,learned:s.learned||0,mastered:s.mastered||0,best:s.best||0,last:s.last??-1,streak:(s.last??-1)>=t-1?(s.streak||0):0,week:Object.entries(s.xp||{}).filter(([d])=>+d>t-7).reduce((a,[,b])=>a+b,0)};
@@ -334,6 +371,10 @@ const Back={
     if(!USE_FB){ROSTER=DB.users();return ROSTER}
     const q=await F.getDocs(F.collection(fdb,'users'));ROSTER=q.docs.map(d=>Object.assign({id:d.id},d.data()));return ROSTER;
   },
+  async setUnlock(u,cu){
+    if(!USE_FB){const us=DB.users(),x=us.find(y=>y.id===u.id);x.cu=cu;DB.saveUsers(us);ROSTER=us;return}
+    await F.updateDoc(F.doc(fdb,'users',u.id),{cu});const r=ROSTER.find(y=>y.id===u.id);if(r)r.cu=cu;
+  },
   async setCh(ch){
     if(!USE_FB){const us=DB.users(),u=us.find(x=>x.id===st.user.id);u.ch=ch;DB.saveUsers(us);return}
     await F.updateDoc(F.doc(fdb,'users',st.user.id),{ch});
@@ -341,11 +382,11 @@ const Back={
   },
   async sec(){const a=F.initializeApp(FBCONF,'sec'+Date.now());return {a,auth:F.initializeAuth(a,{persistence:F.inMemoryPersistence})}},
   async createUser(name,pin){
-    if(!USE_FB){const us=DB.users();us.push({id:'u_'+Date.now().toString(36),name,pw:hash(pin),ch:pick(CHARS.slice(1))[0],at:Date.now()});DB.saveUsers(us);return}
+    if(!USE_FB){const us=DB.users();us.push({id:'u_'+Date.now().toString(36),name,pw:hash(pin),ch:'wordy',at:Date.now()});DB.saveUsers(us);return}
     if(String(pin).length<1)throw new Error('pin');
     const S2=await this.sec();
     try{const c=await F.createUserWithEmailAndPassword(S2.auth,mail(name),fbpw(pin));const uid=c.user.uid;
-      await F.setDoc(F.doc(fdb,'users',uid),{name,ch:pick(CHARS.slice(1))[0],admin:false,email:mail(name),sum:{},at:Date.now()});
+      await F.setDoc(F.doc(fdb,'users',uid),{name,ch:'wordy',admin:false,email:mail(name),sum:{},at:Date.now()});
       await F.setDoc(F.doc(fdb,'pins',uid),{pin:String(pin)});
       await F.setDoc(F.doc(fdb,'progress',uid),{data:'{}'});
     }finally{try{await F.signOut(S2.auth)}catch(e){}F.deleteApp(S2.a)}
@@ -472,7 +513,7 @@ function renderLogin(){
     try{const u=await Back.setupAdmin(a);needSetup=false;toast('관리자 계정을 만들었어요 🎉');await enter(u)}
     catch(x){if(x.code==='auth/email-already-in-use'){needSetup=false;renderLogin();toast('관리자 계정이 이미 있어요. 로그인해 주세요.')}else err('#serr',sf,'만들지 못했어요: '+(x.code||x.message))}};
 }
-async function enter(u){st.user=u;curCh=chOf(u);st.p=Object.assign(blankProg(),await Back.loadProg(u));if(st.p.dailyV!==2){st.p.daily={};st.p.dailyV=2;save()}/* 샘플 3문장 기록은 지우고 Day 1부터 */pickVoice();st.tab='word';try{await Back.roster()}catch(e){}st.user=ROSTER.find(x=>x.id===u.id)||u;render()}
+async function enter(u){st.user=u;curCh=chOf(u);st.p=Object.assign(blankProg(),await Back.loadProg(u));if(st.p.dailyV!==2){st.p.daily={};st.p.dailyV=2;save()}/* 샘플 3문장 기록은 지우고 Day 1부터 */pickVoice();st.tab='word';try{await Back.roster()}catch(e){}st.user=ROSTER.find(x=>x.id===u.id)||u;curCh=chOf(st.user);if(st.user.ch&&st.user.ch!==curCh){try{await Back.setCh('wordy');st.user=Object.assign({},st.user,{ch:'wordy'})}catch(e){}}render()}
 
 /* ========== 공통 틀 ========== */
 function ring(v,max){const r=12,c=2*Math.PI*r,f=Math.min(1,v/max);return `<svg class="ring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${r}" fill="none" stroke="#E3EEF0" stroke-width="5"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${f>=1?'#57B142':'#3D6FCB'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 15 15)"/></svg>`}
@@ -485,7 +526,7 @@ function topbar(){
   <div class="stat" style="background:#FFF8DB;color:#C79A12" title="모은 별">⭐ ${p.stars||0}</div></div>`;
 }
 function nav(){
-  const t=[['word','📘','단어'],['sent','💬','문장'],['daily','☀️','하루1문장'],['review','🔁','복습'],['rank','🏆','순위'],['me','⭐','나']];
+  const t=[['word','📘','단어'],['sent','💬','문장'],['daily','☀️','하루1문장'],['story','📖','동화'],['review','🔁','복습'],['rank','🏆','순위'],['me','⭐','나']];
   return `<nav class="nav">${t.map(x=>`<button class="${st.tab===x[0]?'on':''}" data-tab="${x[0]}"><span class="ic">${x[1]}</span>${x[2]}</button>`).join('')}</nav>`;
 }
 function render(){
@@ -493,6 +534,7 @@ function render(){
   let body='';
   if(st.tab==='word'||st.tab==='sent')body=homeView(st.tab);
   else if(st.tab==='daily')body=dailyView();
+  else if(st.tab==='story')body=storyView();
   else if(st.tab==='review')body=reviewView();
   else if(st.tab==='rank')body=rankView();
   else if(st.tab==='me')body=st.admin?adminView():meView();
@@ -844,6 +886,56 @@ function rankView(){
   <p class="muted">${{learned:'배운 것: 레슨에서 한 번이라도 배운 단어·문장 수예요. 레슨을 끝내면 바로 올라가요.',mastered:'외운 것: 다음 날 복습과 3일 뒤 복습을 모두 맞힌 단어·문장 수예요.',streak:'연속일: 하루도 빠지지 않고 공부한 날 수예요. 하루 쉬면 0부터 다시 세요.',stars:'별: 스테이지(10개)를 끝낼 때 받아요. 다 맞히면 ★★★, 2개 이하로 틀리면 ★★, 그 밖은 ★. 다시 연습해서 더 많이 받으면 늘어나요. 단원(5스테이지)을 끝내면 레벨이 올라요.'}[by]} 점수가 같으면 별이 많은 사람이 위예요.</p>`;
 }
 
+/* ========== 화면: 동화 ========== */
+let STORIES=null,storyErr=false,storyLoading=false,SR=null;
+async function loadStories(){if(storyLoading)return;storyLoading=true;try{const r=await fetch('stories.json',{cache:'no-cache'});if(!r.ok)throw 0;STORIES=await r.json()}catch(e){storyErr=true}storyLoading=false;if((st.tab==='story'||st.tab==='me')&&!L&&!SR)render()}
+const myChars=()=>charsOf(st.user);
+const unlockEp=ch=>STORIES&&STORIES.stories.find(x=>(x.unlock||[]).includes(ch));
+function storyView(){
+  if(!STORIES){if(!storyErr)loadStories();return `<div class="card" style="text-align:center;margin-top:20px">${bear(storyErr?'sad':'normal',100)}<div class="t" style="font-size:19px">${storyErr?'동화를 불러오지 못했어요':'불러오는 중이에요'}</div></div>`}
+  const p=st.p,rd=p.stories||{};
+  on('[data-story]','click',el=>openStory(STORIES.stories.find(x=>x.id===el.dataset.story)));
+  return `<div class="card row dhero" style="gap:12px">${bear('normal',84,'wordy')}<div class="grow"><div class="t" style="font-size:22px">워디와 친구들 동화</div><div class="muted">영어로 직접 읽어 봐요. 모르는 단어는 눌러 보세요!</div></div></div>
+  ${STORIES.seasons.map(se=>{const eps=STORIES.stories.filter(x=>x.season===se.no);return `<div class="h2" style="margin-top:20px">${esc(se.title)} <span class="muted" style="font-family:'Gowun Dodum';font-size:14px">${esc(se.sub||'')}</span></div>
+  <div class="eplist">${eps.map(x=>{const done=rd[x.id],uk=(x.unlock||[])[0],u=uk&&CH[uk];return `<button class="ep ${done?'dn':''}" data-story="${x.id}"><img class="epimg" src="${x.pages[0].img}" alt="" loading="lazy"><div class="epin"><small>${x.no}화${done?' · ✓ 읽었어요':' · NEW'}</small><div class="en">${esc(x.title_en)}</div><div class="muted">${esc(x.title_ko)}</div>${u?`<div class="epch"><img src="img/${uk}.webp" alt="">${done?`${u[1]}를 만났어요`:`읽으면 ${u[1]}를 만나요`}</div>`:''}</div></button>`}).join('')}
+  <div class="ep soon"><div class="epin"><small>다음 이야기</small><div class="en">Coming soon!</div><div class="muted">새 친구를 만나러 곧 찾아올게요</div></div></div></div>`}).join('')}`;
+}
+function storyWords(en){const re=/[A-Za-z]+(?:[-'][A-Za-z]+)*/g;let o='',last=0,m;while((m=re.exec(en))){o+=esc(en.slice(last,m.index))+`<button class="sw" data-w="${esc(m[0].toLowerCase())}">${esc(m[0])}</button>`;last=re.lastIndex}return (o+esc(en.slice(last))).replace(/\n/g,'<br>')}
+function openStory(s){if(!s)return;SR={s,i:0};speechSynthesis&&speechSynthesis.cancel();drawStory()}
+function closeStory(){SR=null;$('#layer').innerHTML='';document.onkeydown=null;render()}
+function drawStory(){
+  const {s,i}=SR,pg=s.pages[i],n=s.pages.length,ko=!!st.p.storyKo;
+  $('#layer').innerHTML=`<div class="story"><div class="shead"><button class="x" id="sx" aria-label="닫기">✕</button><div class="grow t stt">${esc(s.title_en)}</div><button class="kob ${ko?'on':''}" id="sko">한글${ko?' 숨기기':' 보기'}</button></div>
+  <div class="sbody" id="sbody"><div class="spic"><img src="${pg.img}" alt=""></div><div class="stxt"><div class="spn">${i+1} / ${n}</div><div class="sen">${storyWords(pg.en)}</div>${ko?`<div class="sko">${esc(pg.ko).replace(/\n/g,'<br>')}</div>`:''}</div></div>
+  <div class="sfoot"><button class="btn ghost snav" id="sprev" ${i?'':'disabled'}>◀ 앞</button><div class="sdots">${s.pages.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn snav" id="snext">${i===n-1?'다 읽었어요!':'다음 ▶'}</button></div><div class="gloss" id="gl" hidden></div></div>`;
+  if(s.pages[i+1])new Image().src=s.pages[i+1].img;
+  const go=d=>{const k=SR.i+d;if(k<0)return;if(k>=n)return finishStory();SR.i=k;drawStory()};
+  $('#sx').onclick=closeStory;$('#sprev').onclick=()=>go(-1);$('#snext').onclick=()=>go(1);
+  $('#sko').onclick=()=>{st.p.storyKo=!ko;save();drawStory()};
+  document.onkeydown=e=>{if(!SR)return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='Escape')closeStory()};
+  const b=$('#sbody');let sx=null,sy=0;b.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};b.ontouchend=e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)};
+  const gl=$('#gl');
+  document.querySelectorAll('.sw').forEach(el=>el.onclick=ev=>{ev.stopPropagation();const k=el.dataset.w,w=s.words[k]||{base:k,ko:''};
+    document.querySelectorAll('.sw.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+    const spell=/-/.test(k),sayT=spell?k.split('-').join(', '):el.textContent;speak(sayT,spell);
+    gl.innerHTML=`<button class="spk" id="gsay" aria-label="다시 듣기">🔊</button><div class="grow"><div class="gw">${esc(el.textContent)}${w.base&&w.base.toLowerCase()!==k&&!spell?` <small>← ${esc(w.base)}</small>`:''}</div><div class="gk">${esc(w.ko)}</div></div>`;gl.hidden=false;
+    $('#gsay').onclick=e2=>{e2.stopPropagation();speak(sayT,spell)}});
+  $('.story').onclick=e=>{if(!e.target.closest('.gloss')&&!e.target.closest('.sw')){gl.hidden=true;document.querySelectorAll('.sw.on').forEach(x=>x.classList.remove('on'))}};
+}
+function finishStory(){
+  const {s}=SR,p=st.p,first=!(p.stories||{})[s.id];p.stories=p.stories||{};p.stories[s.id]=today();if(first)p.stars=(p.stars||0)+1;
+  const u=(s.unlock||[])[0],newCh=u&&!myChars().has(u);p.chars=p.chars||[];(s.unlock||[]).forEach(c=>{if(!p.chars.includes(c))p.chars.push(c)});save();
+  const isMine=u&&chOf(st.user)===u;
+  $('#layer').innerHTML=`<div class="story"><div class="sfin">${u?bear('happy',150,u):bear('happy',150)}<div class="t" style="font-size:28px">${s.no}화를 다 읽었어요!</div>${first?'<div class="lvchip" style="margin:8px auto">⭐ 별 +1</div>':''}
+  ${u?`<div class="card" style="margin:14px 0;text-align:center"><div class="t" style="font-size:20px">${newCh?'🎉 새 친구 ':''}${CH[u][1]}를 만났어요!</div><div class="muted">${isMine?`지금 ${CH[u][1]}와 함께 공부하고 있어요`:`이제 '나' 탭에서 ${CH[u][1]}를 내 캐릭터로 고를 수 있어요`}</div></div>`:''}
+  <div class="h2" style="font-size:20px;margin-bottom:8px">오늘의 단어</div><div class="kws">${(s.keywords||[]).map(k=>`<button class="kw" data-say="${esc(k[0])}"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></button>`).join('')}</div>
+  ${u&&!isMine?`<button class="btn" id="fch" style="margin-top:18px">${CH[u][1]}와 함께하기</button>`:''}<button class="btn ${u&&!isMine?'ghost':''}" id="fend" style="margin-top:14px">동화 목록으로</button></div></div>`;
+  confetti();document.onkeydown=null;
+  document.querySelectorAll('.kw').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+  $('#fend').onclick=closeStory;
+  const fc=$('#fch');if(fc)fc.onclick=async()=>{try{await Back.setCh(u)}catch(e){toast('저장하지 못했어요');return}st.user=Object.assign({},st.user,{ch:u});const r=ROSTER.find(x=>x.id===st.user.id);if(r)r.ch=u;curCh=u;toast(`${CH[u][1]}와 함께 공부해요!`);closeStory()};
+}
+
 /* ========== 화면: 나 ========== */
 function meView(){
   const p=st.p,s=stats(p);
@@ -852,6 +944,8 @@ function meView(){
   on('[data-voice]','click',el=>{p.voice=el.dataset.voice;save();pickVoice();speak('Hello! Nice to meet you. This is my voice.');render()});
   on('[data-rate]','click',el=>{p.rate=+el.dataset.rate;save();speak('Hello! Nice to meet you.');render()});
   on('[data-ch]','click',async el=>{const ch=el.dataset.ch;try{await Back.setCh(ch)}catch(e){toast('저장하지 못했어요');return}st.user=Object.assign({},st.user,{ch});const r=ROSTER.find(x=>x.id===st.user.id);if(r)r.ch=ch;curCh=chOf(st.user);toast(`${CH[curCh][1]}와 함께 공부해요!`);render()});
+  on('[data-chl]','click',el=>{const e=unlockEp(el.dataset.chl);toast(e?`동화 ${e.no}화 "${e.title_en}"를 읽으면 만날 수 있어요 📖`:(LOCK_HINT[el.dataset.chl]||'초급 동화 시즌1에서 곧 만나요').replace('<br>',' ')+' 📖')});
+  if(!STORIES&&!storyErr)loadStories();
   on('#shortcut','click',makeShortcut);
   on('#mypw','click',()=>modal(`<div class="t" style="font-size:21px;margin-bottom:8px">내 비밀번호 바꾸기</div><label class="lb" for="op">지금 비밀번호</label><input class="field" id="op" type="password" autocomplete="current-password"><label class="lb" for="n1">새 비밀번호</label><input class="field" id="n1" type="password" autocomplete="new-password"><label class="lb" for="n2">새 비밀번호 한 번 더</label><input class="field" id="n2" type="password" autocomplete="new-password"><div id="perr" class="muted" style="color:var(--redD);min-height:20px"></div><button class="btn" id="pok">바꾸기</button><button class="btn ghost" style="margin-top:10px" id="pno">취소</button>`,()=>{
     $('#pno').onclick=closeModal;
@@ -865,7 +959,8 @@ function meView(){
   return `<div class="card row">${avatar(st.user,64)}<div class="grow"><div class="t" style="font-size:24px">${esc(st.user.name)}</div><div class="lvchip">${lvText(p.level||1)} · ⭐ ${p.stars||0}</div><div class="muted">배운 ${s.learned.toLocaleString()}개 · 외운 ${s.mastered.toLocaleString()}개 · 최고 ${p.best}일 연속</div></div></div>
   ${st.user.admin?`<button class="btn lav" id="adm" style="margin-top:14px;background:var(--lav);box-shadow:0 5px 0 var(--lavD)">👑 관리자 화면<span class="bsub">계정 만들기 · 진도 보기</span></button>`:''}
   <div class="h2" style="margin-top:20px">내 캐릭터 <span class="muted" style="font-family:'Gowun Dodum';font-size:14px">공부할 때 응원해 줘요</span></div>
-  <div class="chgrid">${CHARS.map(c=>`<button class="chc ${chOf(st.user)===c[0]?'on':''}" data-ch="${c[0]}"><img src="img/${c[0]}.webp" alt="">${c[1]}<small>${c[2]}<br>${c[3]}</small></button>`).join('')}</div>
+  <div class="chgrid">${(()=>{const mine=myChars();return CHARS.map(c=>mine.has(c[0])?`<button class="chc ${chOf(st.user)===c[0]?'on':''}" data-ch="${c[0]}"><img src="img/${c[0]}.webp" alt="">${c[1]}<small>${c[2]}<br>${c[3]}</small></button>`:`<button class="chc lk" data-chl="${c[0]}"><img src="img/${c[0]}.webp" alt=""><span class="lki">🔒</span>${c[1]}<small>${(e=>e?`동화 ${e.no}화를 읽으면<br>만날 수 있어요`:(LOCK_HINT[c[0]]||'초급 동화 시즌1에서<br>곧 만나요'))(unlockEp(c[0]))}</small></button>`).join('')})()}</div>
+  <div class="muted" style="font-size:13px;margin-top:6px">📖 동화를 읽으면 새 친구를 만나 고를 수 있어요</div>
   <div class="h2" style="margin-top:20px">내 배지</div>
   <div class="badges">${BADGES.map((b,i)=>`<div class="badge ${p.badges.includes(b[0])?'':'off'}"><div class="b" style="${cv(i)}">${b[1]}</div>${esc(b[2])}</div>`).join('')}</div>
   <div class="h2" style="margin-top:22px">설정</div>
@@ -894,6 +989,18 @@ function adminView(){
   on('[data-del]','click',el=>{const u=us.find(x=>x.id===el.dataset.del);modal(`<div class="t" style="font-size:21px;margin-bottom:6px;color:var(--redD)">${esc(u.name)} 계정 삭제</div><p class="muted" style="margin:0 0 8px">학습 기록도 모두 지워지고 되돌릴 수 없어요.</p><label class="lb" for="dc">계정을 삭제하려면 <b>계정삭제</b>를 입력하세요</label><input class="field" id="dc" autocomplete="off"><button class="btn red" id="dok" disabled>삭제하기</button><button class="btn ghost" style="margin-top:10px" id="dno">취소</button>`,()=>{
     $('#dc').oninput=()=>{$('#dok').disabled=$('#dc').value!=='계정삭제'};$('#dno').onclick=closeModal;
     $('#dok').onclick=async()=>{if($('#dc').value!=='계정삭제')return;$('#dok').disabled=true;try{await Back.removeUser(u);await Back.roster();closeModal();toast('계정을 삭제했어요');render()}catch(x){$('#dok').disabled=false;toast('삭제하지 못했어요: '+(x.code||x.message))}}})});
+  on('[data-cu]','click',el=>{const u=us.find(x=>x.id===el.dataset.cu);let cu=Object.assign({},u.cu||{});
+    const draw=()=>{const base=new Set(['wordy',...storyChs(u)]),eff=charsOf(Object.assign({},u,{cu}));
+      $('#cug').innerHTML=CHARS.map(c=>{const on=eff.has(c[0]),fx=c[0]==='wordy',src=fx?'기본':cu[c[0]]===1?'관리자 해금':cu[c[0]]===0?'관리자 잠금':base.has(c[0])?'동화로 해금':'잠김';
+        return `<button class="chc ${on?'on':'lk'}" data-cut="${c[0]}" ${fx?'disabled':''}><img src="img/${c[0]}.webp" alt="">${on?'':'<span class="lki">🔒</span>'}${c[1]}<small>${src}</small></button>`}).join('');
+      document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{const k=b.dataset.cut,isOn=eff.has(k),natural=base.has(k);if(isOn){if(natural)cu[k]=0;else delete cu[k]}else{if(natural)delete cu[k];else cu[k]=1}draw()})};
+    modal(`<div class="t" style="font-size:21px;margin-bottom:4px">${esc(u.name)} 캐릭터 해금</div><p class="muted" style="margin:0 0 10px">눌러서 열거나 잠가요. 워디는 항상 열려 있어요.</p><div class="chgrid cug" id="cug"></div>
+      <div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost" id="cuall" style="font-size:15px;padding:10px">모두 열기</button><button class="btn ghost" id="curst" style="font-size:15px;padding:10px">동화 진도대로</button></div>
+      <button class="btn" id="cuok" style="margin-top:12px">저장</button><button class="btn ghost" style="margin-top:10px" id="cuno">취소</button>`,()=>{
+      draw();$('#cuno').onclick=closeModal;
+      $('#cuall').onclick=()=>{CHARS.forEach(c=>{if(c[0]!=='wordy')cu[c[0]]=1});draw()};
+      $('#curst').onclick=()=>{cu={};draw()};
+      $('#cuok').onclick=async()=>{$('#cuok').disabled=true;try{await Back.setUnlock(u,cu);closeModal();toast(`${u.name}의 캐릭터를 바꿨어요`);render()}catch(x){$('#cuok').disabled=false;toast('저장하지 못했어요: '+(x.code||x.message))}}})});
   on('[data-see]','click',async el=>{const u=us.find(x=>x.id===el.dataset.see);let p;try{p=u.id===st.user.id?st.p:await Back.progOf(u)}catch(x){toast('진도를 불러오지 못했어요');return}const s=stats(p);
     const per=WORD_COURSES.concat(SENT_COURSES).map(c=>{const ids=c>=0&&DATA.courseType[c]==='word'?DATA.words.filter(w=>w[3]>>c&1).map(w=>w[0]):DATA.sentences.filter(x=>x[3]===c).map(x=>x[0]);const n=ids.filter(id=>p.it[id]).length;return [DATA.courses[c],n,ids.length]});
     sheet(`<div class="row" style="margin-bottom:10px">${avatar(u)}<div class="grow t" style="font-size:22px">${esc(u.name)}의 진도</div></div>
@@ -908,7 +1015,7 @@ function adminView(){
    <button class="btn mint">계정 만들기</button></form>
   <div class="h2" style="margin-top:20px">계정 ${us.length}개</div>
   <div class="ulist">${us.map(u=>{const s=uStats(u);return `<div class="card urow"><div class="row">${avatar(u)}<div class="grow"><div class="t" style="font-size:19px">${esc(u.name)} ${u.admin?'<span class="guess" style="background:#EEE8FF;color:#6A55C8">관리자</span>':''}</div><div class="muted">배운 ${s.learned} · 외운 ${s.mastered} · 🔥${s.streak}일</div></div></div>
-   <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="minibtn" data-see="${esc(u.id)}">📊 진도 보기</button><button class="minibtn" data-pw="${esc(u.id)}">🔑 비번 바꾸기</button>${u.admin?'':`<button class="minibtn danger" data-del="${esc(u.id)}">🗑 삭제</button>`}</div></div>`}).join('')}</div>`;
+   <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="minibtn" data-see="${esc(u.id)}">📊 진도 보기</button><button class="minibtn" data-pw="${esc(u.id)}">🔑 비번 바꾸기</button>${u.admin?'':`<button class="minibtn" data-cu="${esc(u.id)}">🐾 캐릭터 해금</button>`}${u.admin?'':`<button class="minibtn danger" data-del="${esc(u.id)}">🗑 삭제</button>`}</div></div>`}).join('')}</div>`;
 }
 
 /* ========== 바로가기(홈 화면 앱) ========== */
