@@ -32,9 +32,9 @@ input{font:inherit;font-size:17px}
 .stat svg{width:24px;height:24px}
 .grow{flex:1}
 .main{flex:1;padding:14px 14px 100px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(7,1fr);background:#fff;border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:14px;font-family:'Jua';font-size:12px;white-space:nowrap;letter-spacing:-.3px;color:var(--soft);min-height:52px}
-.nav button .ic{font-size:24px;line-height:1.1;filter:grayscale(.5);opacity:.75}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(8,1fr);background:#fff;border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:14px;font-family:'Jua';font-size:11px;white-space:nowrap;letter-spacing:-.5px;color:var(--soft);min-height:52px}
+.nav button .ic{font-size:22px;line-height:1.1;filter:grayscale(.5);opacity:.75}
 .nav button.on{background:#E8F0FC;color:var(--pinkD);box-shadow:inset 0 0 0 2px #AFC8EF}
 .nav button.on .ic{filter:none;opacity:1}
 .bsub{display:block;font-size:14px;opacity:.85;margin-top:2px;letter-spacing:0}
@@ -71,6 +71,22 @@ input{font:inherit;font-size:17px}
 .dpat{font-size:26px;color:var(--pinkD);line-height:1.2}.dhero{background:linear-gradient(135deg,#FFF8DB,#E8F0FC)}.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.dday{position:relative;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-height:58px}.dday small{color:var(--soft);font-size:12px}.dday .en{font-size:14px}.dday.dn{background:#EEF8EA;border-color:#BFE3B2}.dday.cur{border-color:var(--pink);box-shadow:0 3px 0 var(--pinkD)}.dday.lk{opacity:.55}.dday i{position:absolute;right:8px;top:6px;font-style:normal;color:var(--mintD)}
 .dstep{width:100%}.dtag{display:inline-block;background:#E8F0FC;color:var(--pinkD);border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:10px}.dex{margin-top:10px}.chat{display:flex;flex-direction:column;gap:10px}.cl{display:flex;gap:8px;align-items:flex-end}.cl.r{flex-direction:row-reverse}.cl .av{flex:none}.cb{background:#fff;border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px;max-width:78%;cursor:pointer;text-align:left}.cl.r .cb{border-radius:16px 16px 4px 16px;background:#F2F6FD}.cb small{display:block;color:var(--soft);font-size:12px}.cb.key{background:#FFF6CF;border-color:#F2D36B}.cb .en{font-size:17px}.dnu{margin:0;padding-left:20px;line-height:1.7;font-size:16px}.dnu li{margin:4px 0}.dnu b,.cb b,.dex b{color:var(--pinkD)}
 .stg{font-size:12px;color:var(--muted,#8a7d74);margin-top:10px;min-height:16px;margin-bottom:14px}.sstar{color:#F2B705;font-size:16px;letter-spacing:1px}.bigstar{font-size:44px;color:#F2B705;letter-spacing:4px;line-height:1.1}.lvup{width:100%;margin-bottom:14px;text-align:center;background:linear-gradient(135deg,#FFF6CF,#E8F0FC)}.lvchip{display:inline-block;background:#FFF6CF;color:#9A7400;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px 0 4px}
+.phhero{background:linear-gradient(135deg,#E8F0FC,#FFF8DB)}
+.phl{display:flex;justify-content:center;align-items:baseline;gap:18px;font-size:104px;line-height:1.05;color:var(--pinkD)}.phl span+span{color:var(--mintD)}.phl.sw{font-size:72px}
+.pbtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:104px;min-height:56px;padding:8px 14px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:'Jua';font-size:18px}.pbtn small{font-family:'Gowun Dodum';font-size:13px;color:var(--soft)}
+.pbtn.snd{background:var(--sky);border-color:transparent;color:#fff;box-shadow:0 4px 0 var(--skyD)}.pbtn.snd small{color:#fff;opacity:.9}.pbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.pwords{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;width:100%}
+.pw{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}.pw .e{font-size:40px;line-height:1.2}.pw .en{font-size:20px}.pwords.p4{grid-template-columns:repeat(4,1fr);gap:6px}.pwords.p4 .en{font-size:17px}.pw small{color:var(--soft);font-size:13px}
+.hl{color:var(--red);font-weight:700}
+.ptiles{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.ptile{min-width:62px;height:72px;padding:0 10px;border-radius:18px;background:#fff;border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-family:'Fredoka';font-weight:600;font-size:44px;color:var(--ink);transition:transform .12s,background .12s}
+.ptile.v{color:var(--red)}.ptile.me{color:#C9BFB5;border-style:dashed}.ptile.on{background:#FFF3C9;border-color:var(--lemon);transform:translateY(-6px) scale(1.06)}
+.mword{display:flex;flex-direction:column;align-items:center}.mword .en{font-size:56px;line-height:1.1}.mword small{color:var(--soft)}
+.phq{flex-direction:column;justify-content:center}
+.blank{display:inline-block;min-width:.8em;color:var(--sky);border-bottom:4px solid var(--sky);margin:0 2px}
+.opts.g1 .opt{text-align:center;font-size:24px}.opts.g2{grid-template-columns:1fr 1fr}.opts.g3{grid-template-columns:repeat(3,1fr)}.opts.g5{grid-template-columns:repeat(5,1fr)}
+.opts.g2 .opt,.opts.g3 .opt,.opts.g5 .opt{text-align:center;font-size:30px;padding:10px 4px;min-height:72px}
+.tile.big{font-size:30px;min-width:52px;min-height:58px}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
@@ -534,13 +550,14 @@ function topbar(){
   <div class="stat" style="background:#FFF8DB;color:#C79A12" title="모은 별">⭐ ${p.stars||0}</div></div>`;
 }
 function nav(){
-  const t=[['word','📘','단어'],['sent','💬','문장'],['daily','☀️','하루1문장'],['story','📖','동화'],['review','🔁','복습'],['rank','🏆','순위'],['me','⭐','나']];
+  const t=[['phonics','🔤','파닉스'],['word','📘','단어'],['sent','💬','문장'],['daily','☀️','하루1문장'],['story','📖','동화'],['review','🔁','복습'],['rank','🏆','순위'],['me','⭐','나']];
   return `<nav class="nav">${t.map(x=>`<button class="${st.tab===x[0]?'on':''}" data-tab="${x[0]}"><span class="ic">${x[1]}</span>${x[2]}</button>`).join('')}</nav>`;
 }
 function render(){
   if(!st.user)return renderLogin();
   let body='';
   if(st.tab==='word'||st.tab==='sent')body=homeView(st.tab);
+  else if(st.tab==='phonics')body=phonicsView();
   else if(st.tab==='daily')body=dailyView();
   else if(st.tab==='story')body=storyView();
   else if(st.tab==='review')body=reviewView();
@@ -880,6 +897,259 @@ function openDay(d){
     $('#lb').innerHTML=`<div class="done">${bear('wow',140)}<h2>오늘의 문장 완료!</h2><div class="dpat en" style="font-size:24px">${esc(d.example_en)}</div><div class="muted" style="font-size:16px;margin:6px 0 14px">${first?`⭐ 별 1개를 받았어요! (모은 별 ${p.stars}개)`:'다시 연습했어요! 잘했어요.'}<br>🔥 ${p.streak}일 연속 공부 중이에요</div><button class="btn" id="fin" style="margin-top:auto">계속하기</button></div>`;
     confetti();$('#fin').onclick=()=>{$('#layer').innerHTML='';L=null;render()}};
   draw();
+}
+
+/* ========== 화면: 파닉스 ========== */
+let PH=null,phErr=false,phLoading=false,PL=null;
+async function loadPh(){if(phLoading)return;phLoading=true;try{const r=await fetch('phonics.json',{cache:'no-cache'});if(!r.ok)throw 0;PH=await r.json()}catch(e){phErr=true}phLoading=false;if(st.tab==='phonics'&&!L&&!PL)render()}
+const phFn=w=>String(w).toLowerCase().replace(/[^a-z0-9]/g,'_');
+const LNAME_EN={a:'ay',b:'bee',c:'see',d:'dee',e:'ee',f:'eff',g:'jee',h:'aitch',i:'eye',j:'jay',k:'kay',l:'el',m:'em',n:'en',o:'oh',p:'pee',q:'cue',r:'are',s:'ess',t:'tee',u:'you',v:'vee',w:'double you',x:'ex',y:'why',z:'zee'};
+let phTok=0;
+function phClip(kind,key,text,done,slow){const a=PH&&PH.aud&&PH.aud[kind];playClip(a?`audio/ph/${kind}_${phFn(key)}.mp3`:null,text,null,slow,done)}
+const phSnd=(k,done)=>phClip('s',k,PH.snd[k]?PH.snd[k].tts:k,done);
+const phWord=(w,done,slow)=>phClip('w',w,w,done,slow);
+const phName=(l,done)=>phClip('n',l,LNAME_EN[l]||l,done);
+const phSent=(t,done)=>phClip('e',t,t,done);
+// 순서대로 재생: 각 칸은 (done)=>... 함수 또는 [함수, 앞 동작]
+function phSeq(list){const tok=++phTok;let k=0;const nx=()=>{if(tok!==phTok||k>=list.length)return;const f=list[k++];f(()=>{if(tok===phTok)setTimeout(nx,220)})};nx()}
+function phStop(){phTok++;stopAud()}
+const phDone=()=>st.p.ph||(st.p.ph={});
+function phUnitDone(u){return u.stages.every(s=>phDone()[s.id])}
+function phCur(u){const i=u.stages.findIndex(s=>!phDone()[s.id]);return i<0?u.stages.length:i}
+
+function phonicsView(){
+  if(!PH){if(!phErr)loadPh();return phErr?`<div class="card" style="text-align:center">${bear('sad',100)}<p class="t">파닉스를 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.</p></div>`:`<div class="card" style="text-align:center">${bear('normal',100)}<p class="t">파닉스를 준비하는 중이에요…</p></div>`}
+  const ui=st.phu||0,u=PH.units[ui],cur=phCur(u),done=phDone();
+  on('[data-phu]','click',el=>{st.phu=+el.dataset.phu;const y=scrollY;render();scrollTo(0,y)});
+  on('[data-phs]','click',el=>{const i=+el.dataset.phs;if(i>cur){toast('앞의 스테이지를 먼저 끝내면 열려요 🔒');return}phSheet(u,i)});
+  on('#phhow','click',()=>sheet(`<div class="t" style="font-size:22px;margin-bottom:8px">파닉스가 뭐예요?</div>
+    <p style="margin:0 0 10px">영어 글자마다 정해진 <b>소리</b>가 있어요. 글자 소리를 알면 처음 보는 단어도 소리 내어 읽을 수 있어요.</p>
+    <p style="margin:0 0 10px">예: <b class="en">c</b>(크) + <b class="en">a</b>(애) + <b class="en">t</b>(트) → <b class="en">cat</b> 🐱</p>
+    <p style="margin:0 0 14px" class="muted">1단원부터 차례로 하면 좋아요. 이미 알파벳을 아는 친구는 2단원부터 시작해도 돼요.</p><button class="btn" onclick="closeSheet()">알겠어요!</button>`));
+  let h=`<div class="card phhero"><div class="row" style="gap:10px">${bear('happy',72)}<div class="grow"><div class="t" style="font-size:20px">영어 읽기 첫걸음, 파닉스!</div><div class="muted">글자 소리를 알면 처음 보는 단어도 읽을 수 있어요</div></div></div><button class="chromebadge" id="phhow" style="margin-top:8px">❓ 파닉스가 뭐예요?</button></div>
+  <div class="chips" style="margin-top:12px">${PH.units.map((x,i)=>`<button class="chip ${ui===i?'on':''}" style="${cv(i)}" data-phu="${i}">${x.icon} ${i+1}. ${esc(x.name)}${phUnitDone(x)?' ✓':''}</button>`).join('')}</div>`;
+  const nd=u.stages.filter(s=>done[s.id]).length;
+  h+=`<div class="unit" style="background:var(${COLORS[ui%6][0]})"><div class="grow"><b>${ui+1}단원 · ${esc(u.name)}</b><small>${esc(u.sub)}</small></div><div style="text-align:center"><div style="font-size:30px">${u.icon}</div><small>${nd}/${u.stages.length}</small></div></div><div class="path">`;
+  const ZIG=[0,48,72,48,0,-48,-72,-48];
+  u.stages.forEach((s,g)=>{const sv=done[s.id]||0,isCur=g===cur,lock=!sv&&!isCur,x=ZIG[g%8];
+    const icon=sv?'⭐':isCur?u.icon:(g===u.stages.length-1?'🎁':'🔒');
+    h+=`<div style="transform:translateX(${x}px);position:relative;text-align:center"><button class="node ${lock?'lock':''} ${isCur?'cur':''}" style="${cv(ui)}" data-phs="${g}" aria-label="${esc(s.title)}">${isCur?`<span class="tip">시작!</span>`:''}${icon}${sv?'<span class="ck">✓</span>':''}</button><div class="stg"><span class="en" style="font-size:13px;color:var(--ink)">${esc(s.title)}</span>${sv?`<br><span class="sstar">${starStr(sv)}</span>`:''}</div></div>`;
+    if(isCur)h+=`<div style="position:relative;height:0;width:100%"><div class="side-bear" style="${x>0?'left:8px':'right:8px'};top:-120px">${bear('happy',88)}</div></div>`;
+  });
+  h+='</div>';
+  if(cur>=u.stages.length)h+=`<div class="card" style="text-align:center;margin-top:16px">${bear('wow',100)}<div class="t" style="font-size:20px">${ui<PH.units.length-1?`${ui+1}단원 끝! 다음 단원으로 가 볼까요?`:'파닉스를 모두 끝냈어요! 이제 단어와 동화를 읽어 봐요 📖'}</div>${ui<PH.units.length-1?`<button class="btn" style="margin-top:12px" data-phu="${ui+1}">${PH.units[ui+1].icon} ${ui+2}단원 ${esc(PH.units[ui+1].name)}</button>`:''}</div>`;
+  h+=`<p class="muted" style="text-align:center;font-size:13px;margin-top:22px">🔊 소리를 켜고 공부해요 · 🌐 크롬(Chrome)에 최적화</p>`;
+  return h;
+}
+function phItemLabel(it){return it.t==='L'?it.L+it.l:it.t==='P'?it.p:it.w}
+function phSheet(u,i){
+  const s=u.stages[i],sv=phDone()[s.id]||0;
+  sheet(`<div class="row" style="margin-bottom:6px"><div class="grow"><div class="t" style="font-size:22px">${esc(s.title)}</div><div class="muted">${sv?'다시 연습':'새로 배우기'} · ${s.items.length}개 · 약 ${Math.max(3,Math.round(s.items.length*.6))}분</div></div>${bear(sv?'happy':'normal',64)}</div>
+  <div class="wrapchips" style="margin:10px 0 16px">${s.items.map(it=>`<span class="chip en" style="box-shadow:none">${it.t==='W'||it.t==='E'?esc(it.pic)+' ':''}${esc(phItemLabel(it))}</span>`).join('')}</div>
+  <button class="btn" id="go">${sv?'다시 연습하기':'시작하기'}</button>`);
+  $('#go').onclick=()=>{closeSheet();phStart(u,s)};
+}
+
+/* --- 레슨 --- */
+function phStart(u,s){
+  PL={u,s,i:0,q:[],qi:0,wrong:new Set(),correct:0,total:0,start:Date.now(),phase:'learn'};
+  $('#layer').innerHTML=`<div class="lesson"><div class="in"><div class="lhead"><button class="x" id="lx" aria-label="그만하기">✕</button><div class="bar"><i id="lbar" style="width:0"></i></div></div><div class="lbody" id="lb"></div></div></div>`;
+  $('#lx').onclick=()=>modal(`<div style="text-align:center">${bear('sad',90)}<div class="t" style="font-size:21px;margin:6px 0 14px">정말 그만할까요?<br><span class="muted">지금 레슨은 저장되지 않아요</span></div><button class="btn" id="mk">계속할래요!</button><button class="btn ghost" style="margin-top:12px" id="mq">그만하기</button></div>`,()=>{$('#mk').onclick=closeModal;$('#mq').onclick=()=>{closeModal();phClose()}});
+  phLearn();
+}
+function phClose(){phStop();$('#layer').innerHTML='';PL=null;render()}
+function phBar(){const n=PL.s.items.length,tot=n+Math.max(PL.q.length,n*2);$('#lbar').style.width=Math.min(100,(PL.phase==='learn'?PL.i:n+PL.qi)/tot*100)+'%'}
+const phHL=(parts,mark)=>parts.map(p=>p===mark||(mark&&mark.length>1&&p===mark)?`<b class="hl">${esc(p)}</b>`:esc(p)).join('');
+function phTiles(parts,v,me){return `<div class="ptiles">${parts.map((p,j)=>`<button class="ptile ${p===v?'v':''} ${me&&j===parts.length-1?'me':''}" data-pt="${j}">${esc(p)}</button>`).join('')}</div>`}
+// 조각별 소리 키: 자음은 글자, 모음은 해당 모음 소리, 매직 e의 e는 소리 없음
+function partKey(p,it,j){p=p.toLowerCase();if(it.t==='E'){if(p===it.v[0])return it.v;if(j===it.parts.length-1)return null}return PH.snd[p]?p:null}
+function phBlend(it,slowWord){
+  const tiles=[...document.querySelectorAll('[data-pt]')],seq=[];
+  it.parts.forEach((p,j)=>{const k=partKey(p,it,j);if(!k)return;seq.push(d=>{tiles.forEach(t=>t.classList.remove('on'));tiles[j]&&tiles[j].classList.add('on');phSnd(k,d)})});
+  seq.push(d=>{tiles.forEach(t=>t.classList.add('on'));phWord(it.w,d,slowWord)});
+  seq.push(d=>{tiles.forEach(t=>t.classList.remove('on'));phWord(it.w,d)});
+  phSeq(seq);
+}
+function phLearn(){
+  phBar();phStop();
+  const it=PL.s.items[PL.i],last=PL.i===PL.s.items.length-1;let h='',auto=null;
+  const head=`<div class="t muted" style="font-size:15px">배우기 ${PL.i+1}/${PL.s.items.length}</div>`;
+  if(it.t==='L'){const sd=PH.snd[it.s];
+    h=`${head}<div class="phl en"><span>${it.L}</span><span>${it.l}</span></div>
+    <div class="row" style="justify-content:center;gap:10px;margin:4px 0 10px"><button class="pbtn" id="pn">🔤 이름<small>${esc(it.name)}</small></button><button class="pbtn snd" id="ps">🔊 소리<small>/${esc(sd.ipa)}/ ${esc(sd.ko)}</small></button></div>
+    <div class="pwords">${it.words.map((w,j)=>`<button class="pw" data-pw="${j}"><span class="e">${esc(w[1])}</span><span class="en">${phHL([w[0].slice(0,w[0].indexOf(it.l)<0?0:w[0].indexOf(it.l)),it.l,w[0].slice(w[0].indexOf(it.l)+1)].filter(Boolean),it.l)}</span><small>${esc(w[2])}</small></button>`).join('')}</div>
+    ${it.l==='x'?'<div class="muted">x는 주로 단어 끝에서 /ks/ 소리가 나요</div>':''}`;
+    auto=()=>phSeq([d=>phName(it.l,d),d=>phSnd(it.s,d),d=>phSnd(it.s,d),d=>phWord(it.words[0][0],d)]);
+  }else if(it.t==='W'||it.t==='E'){
+    const base=it.base;
+    h=`${head}<div class="pic pop">${esc(it.pic)}</div>
+    ${base?`<div class="mword" id="mw"><span class="en">${esc(base)}</span><small>${esc(it.bko)}</small></div><button class="pbtn snd" id="me" style="margin:6px auto">✨ 마법의 e 붙이기</button><div id="after" class="hid">`:'<div>'}
+    ${phTiles(it.parts,it.t==='W'?it.v:it.v[0],it.t==='E')}
+    <div class="mean" style="font-size:24px">${esc(it.ko)}</div>
+    <div class="row" style="justify-content:center;gap:10px;margin-top:6px"><button class="pbtn snd" id="pb">🔊 이어 읽기</button><button class="pbtn" id="pwd">🗣️ 단어</button></div></div>
+    <div class="taphint">글자를 하나씩 눌러 소리를 들어 봐요</div>`;
+    auto=base?()=>phWord(base):()=>phBlend(it,true);
+  }else if(it.t==='P'){const sd=PH.snd[it.s];
+    h=`${head}<div class="phl en"><span>${esc(it.p)}</span></div>
+    <button class="pbtn snd" id="ps" style="margin:2px auto 10px">🔊 소리<small>/${esc(sd.ipa)}/ ${esc(sd.ko)}</small></button>
+    <div class="pwords p4">${it.words.map((w,j)=>`<button class="pw" data-pw="${j}"><span class="e">${esc(w[1])}</span><span class="en">${phHL(w[3],it.p)}</span><small>${esc(w[2])}</small></button>`).join('')}</div>`;
+    auto=()=>phSeq([d=>phSnd(it.s,d),d=>phSnd(it.s,d),d=>phWord(it.words[0][0],d)]);
+  }else{
+    const ex=esc(it.ex).replace(new RegExp(`\\b(${it.w.replace(/[^A-Za-z]/g,'')})\\b`,'i'),'<b class="hl">$1</b>');
+    h=`${head}<div class="phl en sw"><span>${esc(it.w)}</span></div><div class="mean">${esc(it.ko)}</div>
+    <button class="pbtn snd" id="pwd" style="margin:6px auto">🔊 듣기</button>
+    <div class="ex"><div class="e1">${ex} <button class="spk" id="pe" style="width:36px;height:36px;font-size:16px;border-radius:10px">🔊</button></div><div class="e2">${esc(it.exko)}</div></div>
+    <div class="taphint">사이트 워드는 소리로 풀지 않고 눈으로 통째로 외워요 👀</div>`;
+    auto=()=>phSeq([d=>phWord(it.w,d),d=>phSent(it.ex,d)]);
+  }
+  $('#lb').innerHTML=`<div class="learn" style="cursor:default">${h}</div><div class="lfoot"><button class="btn" id="nx">${last?'게임하러 가기! 🎮':'다음'}</button></div>`;
+  const b=(id,f)=>{const e=$(id);if(e)e.onclick=ev=>{ev.stopPropagation();f()}};
+  b('#pn',()=>{phStop();phName(it.l)});b('#ps',()=>{phStop();phSeq([d=>phSnd(it.s,d),d=>phSnd(it.s,d)])});
+  b('#pb',()=>phBlend(it,true));b('#pwd',()=>{phStop();phWord(it.w)});b('#pe',()=>{phStop();phSent(it.ex)});
+  b('#me',()=>{phStop();const mw=$('#mw');mw.innerHTML=`<span class="en">${esc(it.base)}<b class="hl pop">e</b></span><small>✨</small>`;setTimeout(()=>{$('#me').remove();mw.remove();$('#after').classList.remove('hid');$('#after').classList.add('pop');phBlend(it,true)},700)});
+  document.querySelectorAll('[data-pw]').forEach(el=>el.onclick=()=>{phStop();phWord(it.words[+el.dataset.pw][0])});
+  document.querySelectorAll('[data-pt]').forEach(el=>el.onclick=()=>{phStop();const j=+el.dataset.pt,k=partKey(it.parts[j],it,j);el.classList.add('on');setTimeout(()=>el.classList.remove('on'),500);if(k)phSnd(k);else toast('매직 e는 소리를 내지 않아요 🤫')});
+  setTimeout(()=>{if(PL&&PL.phase==='learn')auto()},350);
+  $('#nx').onclick=()=>{phStop();if(!last){PL.i++;phLearn()}else{PL.phase='quiz';phBuild();phQuiz()}};
+}
+
+/* --- 문제 만들기 --- */
+function phPatKey(o){const x=PL&&PL.q[PL.qi];if(x&&x.it.p===o)return x.it.s;const it=phAll('P').find(i=>i.p===o);return it?it.s:null}
+function phAll(t){const o=[];for(const u of PH.units)for(const s of u.stages)for(const it of s.items)if(it.t===t)o.push(it);return o}
+function phOpts(ans,pool,n,key=x=>x){const out=[ans],seen=new Set([key(ans)]);for(const x of shuffle(pool)){if(out.length>=n)break;if(!seen.has(key(x))){seen.add(key(x));out.push(x)}}return shuffle(out)}
+function similar(w,pool){const sc=x=>{let s=0;for(let i=0;i<Math.min(w.length,x.length);i++)if(w[i]===x[i])s++;if(w[w.length-1]===x[x.length-1])s++;return s-Math.abs(w.length-x.length)};return [...new Set(pool)].filter(x=>x!==w).sort((a,b)=>sc(b)-sc(a)+Math.random()*.9-.45)}
+function phBuild(){
+  const s=PL.s,its=s.items,q=[];
+  if(its[0].t==='L'){
+    const letters=phAll('L'),ipa=l=>PH.snd[l]&&PH.snd[l].ipa,words=letters.flatMap(l=>l.words.filter(w=>w[0][0]===l.l).map(w=>({w,l:l.l})));
+    for(const it of its){
+      const ok=l=>l===it.l||(ipa(l)!==ipa(it.l)&&!(ipa(l)||'').startsWith(ipa(it.l))&&!(ipa(it.l)||'').startsWith(ipa(l)||'#'));
+      const near=similar(it.l,letters.map(x=>x.l)).filter(ok).slice(0,6),lo=phOpts(it.l,[...its.map(x=>x.l).filter(ok),...near],4);
+      q.push({k:'sl',it,opts:lo});
+      const sw=it.words.filter(w=>w[0][0]===it.l),w=sw.length?pick(sw):null,ks=[{k:'cs',it,opts:phOpts(it.l,'bdpqgjnmhuvwy'.split('').concat(its.map(x=>x.l)),4)}];
+      if(w)ks.push({k:'pl',it,w,opts:phOpts(it.l,[...its.map(x=>x.l).filter(ok),...near],4)},{k:'lp',it,w,opts:phOpts(w,words.filter(x=>ok(x.l)&&ok(x.w[0][0])).map(x=>x.w),3,x=>x[0])});
+      q.push(pick(ks));
+    }
+  }else if(its[0].t==='W'||its[0].t==='E'){
+    const pool=[...phAll('W').map(x=>x.w),...phAll('E').flatMap(x=>x.base?[x.w,x.base]:[x.w])];
+    its.forEach((it,j)=>{
+      const k=['lw','pw','bd',it.t==='E'?(it.base?'ae':'lw'):'mv'][j%4];
+      if(k==='lw'||k==='pw')q.push({k,it,opts:phOpts(it.w,similar(it.w,pool).slice(0,4),it.t==='E'?3:4)});
+      else if(k==='ae')q.push({k,it,opts:shuffle([it.w,it.base])});
+      else if(k==='mv')q.push({k,it,opts:['a','e','i','o','u']});
+      else{const extra=shuffle('abcdefghilmnoprstu'.split('').filter(c=>!it.w.includes(c))).slice(0,it.w.length>4?2:3);q.push({k,it,tiles:shuffle([...it.w.split(''),...extra])})}
+    });
+  }else if(its[0].t==='P'){
+    const pats=phAll('P'),pp=[...new Set([...its.map(x=>x.p),...pats.map(x=>x.p)])];
+    for(const it of its){
+      const sameS=x=>x!==it.p&&PH.snd[x]&&PH.snd[it.s]&&PH.snd[x].ipa===PH.snd[it.s].ipa;
+      q.push({k:'sp',it,opts:phOpts(it.p,[...its.map(x=>x.p),...pp].filter(x=>!sameS(x)),3)});
+      const ws=shuffle(it.words).slice(0,3),allw=its.flatMap(x=>x.words.map(w=>w[0]));
+      const same=x=>x!==it.p&&PH.snd[x]&&PH.snd[it.s]&&PH.snd[x].ipa===PH.snd[it.s].ipa;
+      q.push({k:'pp',it,w:ws[0],opts:phOpts(it.p,[...its.map(x=>x.p),...pp].filter(x=>!same(x)),3)});
+      q.push({k:'pw',it,w:ws[1],opts:phOpts(ws[1][0],allw,3)});
+      if(its.length<3)q.push({k:'lw',it,w:ws[2],opts:phOpts(ws[2][0],similar(ws[2][0],allw.concat(pats.flatMap(x=>x.words.map(w=>w[0])))).slice(0,4),3)});
+    }
+  }else{
+    const sws=phAll('S').map(x=>x.w);
+    its.forEach((it,j)=>{const other=its.map(x=>x.w).concat(sws).filter(x=>x.toLowerCase()!==it.w.toLowerCase());
+      q.push(j%2?{k:'lw',it,opts:phOpts(it.w,similar(it.w,other).slice(0,3).concat(its.map(x=>x.w)),4,x=>x.toLowerCase())}:{k:'fb',it,opts:phOpts(it.w,its.map(x=>x.w).filter(x=>!new RegExp(`\\b${x}\\b`,'i').test(it.ex.replace(new RegExp(`\\b${it.w}\\b`,'i'),''))),4,x=>x.toLowerCase())});
+      if(j%2===0)q.push({k:'lw',it,opts:phOpts(it.w,similar(it.w,other).slice(0,3).concat(its.map(x=>x.w)),4,x=>x.toLowerCase())});
+    });
+  }
+  PL.q=shuffle(q);PL.qi=0;
+}
+function phAsk(x){ // 문제의 소리
+  const it=x.it;
+  if(x.k==='sl')return d=>phSnd(it.s,d);
+  if(x.k==='pl'||x.k==='lp')return x.k==='pl'?d=>phWord(x.w[0],d):d=>phSnd(it.s,d);
+  if(x.k==='sp')return d=>phSnd(it.s,d);
+  if(x.k==='pp'||x.k==='pw'||x.k==='lw')return d=>phWord(x.w?x.w[0]:it.w,d);
+  if(x.k==='fb')return d=>phSent(it.ex,d);
+  if(x.k==='cs')return d=>phName(it.l,d);
+  return d=>phWord(it.w,d);
+}
+function phQuiz(){
+  phBar();phStop();
+  if(PL.qi>=PL.q.length)return phEnd();
+  const x=PL.q[PL.qi],it=x.it;PL.sel=null;PL.built=[];
+  const spk=`<button class="spk" id="qs" style="width:84px;height:84px;font-size:40px;border-radius:24px">🔊</button>`;
+  let title='',prompt='',opts='';
+  const optBtns=(arr,f,cls='g1')=>`<div class="opts ${cls}">${arr.map((o,i)=>`<button class="opt en ${cls?'big':''}" data-o="${i}">${f(o)}</button>`).join('')}</div>`;
+  const LL=l=>`${l.toUpperCase()} ${l}`;
+  if(x.k==='sl'){title='소리를 듣고 맞는 글자를 골라요';prompt=spk;opts=optBtns(x.opts,LL,'g2')}
+  else if(x.k==='pl'){title='이 그림은 어떤 글자로 시작할까요?';prompt=`<div class="pic" style="height:auto">${esc(x.w[1])}</div><button class="spk" id="qs">🔊</button>`;opts=optBtns(x.opts,LL,'g2')}
+  else if(x.k==='lp'){title=`<span class="en" style="font-size:30px">${it.L} ${it.l}</span> 소리로 시작하는 그림은?`;prompt=`<button class="spk" id="qs">🔊</button>`;opts=optBtns(x.opts,w=>`<span style="font-size:52px">${esc(w[1])}</span>`,'g3')}
+  else if(x.k==='cs'){title='큰 글자와 짝인 작은 글자를 골라요';prompt=`<div class="phl en" style="font-size:96px">${it.L}</div><button class="spk" id="qs">🔊</button>`;opts=optBtns(x.opts,l=>l,'g2')}
+  else if(x.k==='lw'){title='듣고 맞는 단어를 골라요';prompt=spk;opts=optBtns(x.opts,w=>esc(w))}
+  else if(x.k==='pw'){const w=x.w||[it.w,it.pic];title='그림에 맞는 단어를 골라요';prompt=`<div class="pic" style="height:auto">${esc(w[1])}</div><button class="spk" id="qs">🔊</button>`;opts=optBtns(x.opts,w=>esc(w))}
+  else if(x.k==='ae'){title='듣고 골라요: 매직 e가 있을까, 없을까?';prompt=spk;opts=optBtns(x.opts,w=>esc(w),'g2')}
+  else if(x.k==='mv'){title='빈칸에 들어갈 모음은?';prompt=`<div class="pic" style="height:auto">${esc(it.pic)}</div><div class="phl en" style="font-size:56px">${it.w[0]}<span class="blank">?</span>${it.w.slice(2)}</div><button class="spk" id="qs">🔊</button>`;opts=optBtns(x.opts,l=>l,'g5')}
+  else if(x.k==='sp'){title='소리를 듣고 맞는 글자 짝꿍을 골라요';prompt=spk;opts=optBtns(x.opts,p=>esc(p),'g3')}
+  else if(x.k==='pp'){title='빈칸에 들어갈 글자 짝꿍은?';const w=x.w;prompt=`<div class="pic" style="height:auto">${esc(w[1])}</div><div class="phl en" style="font-size:48px">${w[3].map(p=>p===it.p?'<span class="blank">'+'_'.repeat(p.length)+'</span>':esc(p)).join('')}</div><button class="spk" id="qs">🔊</button>`;opts=optBtns(x.opts,p=>esc(p),'g3')}
+  else if(x.k==='fb'){title='문장을 듣고 빈칸에 알맞은 단어를 골라요';prompt=`<div class="bubble en" style="font-size:24px">${esc(it.ex).replace(new RegExp(`\\b${it.w}\\b`,'i'),'<span class="blank">___</span>')}</div><button class="spk" id="qs">🔊</button>`;opts=optBtns(x.opts,w=>esc(w),'g2')}
+  else if(x.k==='bd'){title='듣고 단어를 만들어요';prompt=`<div class="pic" style="height:auto">${esc(it.pic)}</div><button class="spk" id="qs">🔊</button>`;opts=`<div class="tiles" id="ans" style="justify-content:center"></div><div class="wrapchips" id="pool" style="justify-content:center"></div>`}
+  $('#lb').innerHTML=`<div style="flex:1"><div class="q-title">${title}</div><div class="qbig phq">${prompt}</div>${opts}</div><div class="lfoot" id="lf"><button class="btn" id="chk" disabled>확인하기</button></div>`;
+  const ask=phAsk(x);
+  if(x.k!=='cs')setTimeout(()=>{if(PL&&PL.q[PL.qi]===x)phSeq([ask])},300);
+  if($('#qs'))$('#qs').onclick=()=>{phStop();phSeq([ask])};
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-o]').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');PL.sel=+b.dataset.o;$('#chk').disabled=false;
+    const o=x.opts[PL.sel];phStop();if(x.k==='lp')phWord(o[0]);else if(['sl','pl','cs','mv'].includes(x.k))phSnd(o);else if(x.k==='sp'||x.k==='pp'){const sk=phPatKey(o);if(sk)phSnd(sk)}});
+  if(x.k==='bd')phTilesDraw(x);
+  $('#chk').onclick=()=>phCheck(x);
+}
+function phTilesDraw(x){
+  $('#ans').innerHTML=PL.built.map((k,j)=>`<button class="tile en big" data-b="${j}">${esc(x.tiles[k])}</button>`).join('');
+  $('#pool').innerHTML=x.tiles.map((t,k)=>`<button class="tile en big ${PL.built.includes(k)?'used':''}" data-p="${k}">${esc(t)}</button>`).join('');
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=+b.dataset.p;if(!PL.built.includes(k)){PL.built.push(k);if(PH.snd[x.tiles[k]]){phStop();phSnd(x.tiles[k])}phTilesDraw(x)}});
+  document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{PL.built.splice(+b.dataset.b,1);phTilesDraw(x)});
+  $('#chk').disabled=PL.built.length<x.it.w.length;
+}
+function phCheck(x){
+  const it=x.it;let ok,ans,show;
+  if(x.k==='bd'){ok=PL.built.map(k=>x.tiles[k]).join('')===it.w;ans=it.w}
+  else{const o=x.opts[PL.sel];
+    const right=['sl','pl','cs'].includes(x.k)?it.l:x.k==='lp'?null:x.k==='mv'?it.w[1]:x.k==='sp'||x.k==='pp'?it.p:(x.k==='lw'||x.k==='pw')&&x.w?x.w[0]:it.w;
+    ok=x.k==='lp'?o[0]===x.w[0]:String(o).toLowerCase()===String(right).toLowerCase();
+    ans=x.k==='lp'?null:right;
+    document.querySelectorAll('[data-o]').forEach((b,i)=>{b.disabled=true;const v=x.opts[i];const r=x.k==='lp'?v[0]===x.w[0]:String(v).toLowerCase()===String(right).toLowerCase();if(r)b.classList.add('ok');else if(i===PL.sel)b.classList.add('no')});
+  }
+  PL.total++;
+  const key=it.t==='L'?it.l:it.t==='P'?it.p:it.w;
+  if(ok)PL.correct++;else{PL.wrong.add(key);if(!x.retry)PL.q.push(Object.assign({},x,{retry:true,opts:x.opts&&shuffle(x.opts)}))}
+  const word=x.w?x.w[0]:it.t==='W'||it.t==='E'||it.t==='S'?it.w:it.words?it.words[0][0]:'';
+  const fbText=it.t==='L'?`<b class="en">${it.L} ${it.l}</b> 소리 /${esc(PH.snd[it.s].ipa)}/ · ${esc((x.w||it.words[0])[1])} <b class="en">${esc((x.w||it.words[0])[0])}</b>`
+    :it.t==='P'?`<b class="en">${esc(it.p)}</b> 소리 /${esc(PH.snd[it.s].ipa)}/${x.w?` · ${esc(x.w[1])} <b class="en">${esc(x.w[0])}</b>`:''}`
+    :it.t==='S'?`<b class="en">${esc(it.w)}</b> = ${esc(it.ko)}`:`${esc(it.pic)} <b class="en">${esc(it.w)}</b> = ${esc(it.ko)}`;
+  phStop();
+  if(it.t==='L'&&!ok)phSeq([d=>phSnd(it.s,d),d=>phWord((x.w||it.words[0])[0],d)]);
+  else if(word)phWord(word);
+  $('#lf').innerHTML=`<div class="fb ${ok?'good':'bad'}"><h3>${ok?'⭐ '+pick(PRAISE):'💗 '+pick(CHEER)}</h3><p>${ok?'':'정답: '}${fbText}</p><button class="btn ${ok?'mint':'red'}" id="cont">계속하기</button></div>`;
+  $('#cont').onclick=()=>{PL.qi++;phQuiz()};
+}
+function phEnd(){
+  phStop();
+  const p=st.p,t=today(),secs=Math.round((Date.now()-PL.start)/1000),{u,s}=PL,done=phDone();
+  const nKeys=s.items.length,wf=PL.wrong.size/nKeys,n=wf===0?3:wf<=.2?2:1,prev=done[s.id]||0;
+  let gain=0;if(n>prev){gain=n-prev;p.stars=(p.stars||0)+gain;done[s.id]=n}
+  let lvUp=false;p.phu=p.phu||{};
+  if(!p.phu[u.id]&&phUnitDone(u)){p.phu[u.id]=1;p.level=(p.level||1)+1;lvUp=true}
+  const xp=10+PL.correct+(PL.wrong.size?0:5);
+  p.xp[t]=(p.xp[t]||0)+xp;p.done[t]=(p.done[t]||0)+nKeys;p.lessons++;if(!PL.wrong.size)p.perfect++;
+  const before=p.last;markStudy(p,t);
+  if(p.done[t]>=p.goal&&p.done[t]-nKeys<p.goal)p.goalDays++;
+  const newB=checkBadges();save();Back.flush();
+  const acc=PL.total?Math.round(PL.correct/PL.total*100):100,nx=u.stages[u.stages.indexOf(s)+1];
+  $('#lb').innerHTML=`<div class="done">${bear('wow',140)}<h2>${!PL.wrong.size?'완벽해요!':'스테이지 완료!'}</h2>
+  <div class="bigstar pop">${starStr(Math.max(n,prev))}</div><div class="muted" style="margin-bottom:6px">${gain?`별 ${gain}개를 모았어요! (모은 별 ${p.stars}개)`:'이미 받은 별이 더 많아요. 다시 도전해 볼까요?'}</div>
+  ${lvUp?`<div class="card pop lvup"><div style="font-size:14px">파닉스 ${esc(u.name)} 단원을 모두 끝냈어요!</div><div class="t" style="font-size:28px">레벨 업! Lv.${p.level}</div><div class="t" style="font-size:18px">${titleOf(p.level)[1]} ${titleOf(p.level)[2]}</div><div class="muted">${chName()}가 정말 자랑스러워해요!</div></div>`:''}
+  <div class="muted" style="font-size:16px">${before!==t?`🔥 ${p.streak}일 연속 공부 중이에요!`:pick(PRAISE)+' '+chName()+'가 응원해요'}</div>
+  <div class="sgrid"><div class="sbox" style="--c:var(--lemon)"><b>모은 별</b><span>⭐ ${p.stars||0}</span></div><div class="sbox" style="--c:var(--mint)"><b>정확도</b><span>${acc}%</span></div><div class="sbox" style="--c:var(--sky)"><b>걸린 시간</b><span>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</span></div></div>
+  ${newB.length?`<div class="card pop" style="width:100%;margin-bottom:14px"><div class="t" style="font-size:18px">새 배지를 받았어요!</div><div style="font-size:40px">${newB.map(b=>esc(b[1])).join(' ')}</div><div class="muted">${newB.map(b=>esc(b[2])).join(', ')}</div></div>`:''}
+  ${nx&&!prev?`<button class="btn mint" id="fnx" style="margin-top:auto">다음 스테이지: ${esc(nx.title)}</button><button class="btn ghost" id="fin" style="margin-top:12px">그만하기</button>`:`<button class="btn" id="fin" style="margin-top:auto">계속하기</button>`}</div>`;
+  $('#lbar').style.width='100%';confetti();
+  $('#fin').onclick=phClose;
+  if($('#fnx'))$('#fnx').onclick=()=>{phStop();phStart(u,nx)};
 }
 
 /* ========== 화면: 순위 ========== */
