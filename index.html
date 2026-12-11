@@ -1509,7 +1509,7 @@ function gameView(){
   <div class="chips"><button class="chip ${src==='me'?'on':''}" style="${cv(2)}" data-gsrc="me">📚 내가 배운 단어 <small style="opacity:.75">${n}</small></button>${[0,1,2,3,4].map(i=>`<button class="chip ${src===i?'on':''}" style="${cv(i)}" data-gsrc="${i}">${'★'.repeat(i+1)} ${esc(DATA.levels[i])}</button>`).join('')}</div>
   ${n<8?`<p class="muted" style="font-size:13px;margin:0 0 6px">단어를 8개 넘게 배우면 '내가 배운 단어'로 복습 게임을 할 수 있어요.</p>`:''}
   <div class="ggrid">${Object.entries(GAMES).map(([k,g])=>`<button class="gcard" data-game="${k}" style="--hb:${g[3]};--hl:${g[4]}"><span class="gic">${g[0]}</span><b class="t">${g[1]}</b><span class="gsub">${g[2]}</span><span class="ginfo">${gm[k]?`<i>${gStars(gm[k])}</i>`:'오늘 ☆☆☆'}${p.gb&&p.gb[k]?` · 최고 ${p.gb[k]}${k==='match'?'점':k==='train'?'칸':'개'}`:''}</span></button>`).join('')}</div>
-  <div class="row" style="gap:8px;margin-top:16px;align-items:center"><span class="t" style="font-size:15px;white-space:nowrap">🚂 기차 방법</span><div class="seg grow"><button class="${tm?'':'on'}" data-gtm="pick">👆 보기에서 고르기</button><button class="${tm?'on':''}" data-gtm="type">⌨️ 직접 쓰기</button></div></div>
+  <div class="row" style="gap:8px;margin-top:16px;align-items:center"><span class="t" style="font-size:15px;white-space:nowrap">🚂 기차 방법</span><div class="seg grow"><button class="${tm?'':'on'}" data-gtm="pick">🧩 단어블럭</button><button class="${tm?'on':''}" data-gtm="type">⌨️ 직접 쓰기</button></div></div>
   <p class="muted" style="font-size:13px;text-align:center;margin-top:10px">🔊 소리가 나와요. 풍선 터뜨리기는 소리를 켜고 해 주세요</p>`;
 }
 
