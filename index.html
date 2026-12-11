@@ -42,6 +42,18 @@ input{font:inherit;font-size:17px}
 .hhero{gap:10px;background:linear-gradient(135deg,#FFF8DB,#E8F0FC);margin-bottom:14px}
 .hdue{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#E8F0FC;border:2px solid #AFC8EF;border-radius:18px;padding:10px 14px;margin-bottom:14px;color:var(--pinkD)}.hdue small{display:block;color:var(--soft);font-size:13px}.hdue b{font-size:17px}
 .hmenu{display:grid;gap:14px}
+.hsec{font-size:18px;margin:4px 2px 8px;color:var(--ink)}
+.sgrid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.scard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:10px 12px 10px;text-align:left;border-radius:20px;background:linear-gradient(135deg,var(--hl),#fff 90%);border:2px solid var(--hb);box-shadow:0 4px 0 var(--hb);transition:transform .08s,box-shadow .08s}
+.scard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--hb)}
+.scard .snum{position:absolute;right:10px;top:8px;font-family:'Fredoka';font-weight:700;font-size:13px;color:var(--soft);background:#fff;border-radius:999px;width:22px;height:22px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--hb)}
+.scard .sic{font-size:26px;line-height:1.1}.scard b{font-size:20px;line-height:1.2}
+.scard .ssub{color:var(--soft);font-size:12px;line-height:1.3;min-height:31px}
+.scard .sbar{display:block;width:100%;height:7px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px var(--hb);margin-top:5px;overflow:hidden}.scard .sbar i{display:block;height:100%;background:var(--hb);filter:saturate(1.6) brightness(.85);border-radius:9px}
+.scard .sinfo{font-family:'Jua';font-size:12px;color:var(--pinkD);margin-top:3px;white-space:nowrap}
+.hmenu.slim{gap:10px}.hmenu.slim .hcard{min-height:64px;padding:8px 74px 8px 10px;border-radius:18px;box-shadow:0 3px 0 var(--hb)}
+.hmenu.slim .hcard .hic{width:44px;height:44px;border-radius:14px;font-size:24px}.hmenu.slim .hcard b{font-size:19px}.hmenu.slim .hcard .hinfo{margin-top:3px;font-size:12px}
+.hmenu.slim .hcard img{width:66px;height:66px;bottom:-6px}
 .hcard{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:108px;padding:14px 100px 14px 14px;text-align:left;border-radius:24px;background:linear-gradient(135deg,var(--hl),#fff 90%);border:2px solid var(--hb);box-shadow:0 5px 0 var(--hb);overflow:hidden;transition:transform .08s,box-shadow .08s}
 .hcard:active{transform:translateY(4px);box-shadow:0 1px 0 var(--hb)}
 .hcard .hic{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--hb);font-size:32px}
@@ -267,6 +279,8 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
  .nav button{flex-direction:row;gap:12px;font-size:18px;padding:10px 14px;justify-content:flex-start}
  .nav button .ic{font-size:26px}
  .hcard{min-height:120px;padding-right:130px}.hcard img{width:120px;height:120px}
+ .hmenu.slim .hcard{min-height:72px;padding-right:90px}.hmenu.slim .hcard img{width:80px;height:80px}
+ .sgrid4{grid-template-columns:repeat(4,1fr)}
  .chips{flex-wrap:wrap;overflow:visible}
  .sheet{max-width:560px;border-radius:26px;margin-bottom:5vh}
  .sheet-bg{align-items:center}
@@ -527,7 +541,7 @@ async function pullProg(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Back.flush();else pullProg()});
 window.addEventListener('pagehide',()=>Back.flush());
 window.addEventListener('focus',()=>pullProg());
-async function refreshRoster(){try{await Back.flush();await Back.roster();if(st.user&&!L&&['rank','me','home','word','sent','review'].includes(st.tab))render()}catch(e){}}
+async function refreshRoster(){try{await Back.flush();await Back.roster();if(st.user&&!L&&['rank','me','home','word','sent','review','stage'].includes(st.tab))render()}catch(e){}}
 
 /* ========== 데이터 ========== */
 let DATA,W={},S={},WORD_COURSES=[],SENT_COURSES=[];
@@ -539,12 +553,28 @@ async function load(){
   else DATA=await r.json();
   DATA.words.forEach(w=>W[w[0]]=w);DATA.sentences.forEach(s=>S[s[0]]=s);
   DATA.courses.forEach((c,i)=>(DATA.courseType[i]==='word'?WORD_COURSES:SENT_COURSES).push(i));
+  buildStages();
+}
+/* ========== 학습 단계 4개 (이름·설명 바꿀 땐 STAGES만) ========== */
+const STAGES=[['🌱','스타터','파닉스 · 그림 단어 · 짧은 문장','#CDEBC4','#F0FAEC'],['⭐','베이직','초등 단어 · 쉬운 문장','#FFE9A8','#FFF8DB'],['🚀','플러스','중등·일상 단어 · 구동사','#C9DAF6','#EEF4FD'],['👑','마스터','고등·고급 단어 · 관용어','#DCD2FF','#F3EFFF']];
+const STG1_W=[90,100,111,140,143,147,156,157,161,164,171,173,174,178,186,189,190,194,200,204,207,210,211,216,224,226,227,239,242,243,249,257,258,268,271,273,276,278,282,284,292,294,300,301,302,304,307,316,320,322,323,330,331,335,336,338,342,343,344,348,349,350,352,353,354,359,364,366,367,373,374,377,378,382,383,392,395,405,407,408,409,411,415,416,419,422,424,428,429,433,435,436,437,441,443,449,452,453,455,456,466,470,471,476,477,479,480,481,482,484,485,487,498,499,503,504,507,508,511,513,517,519,521,522,525,526,530,534,535,536,537,542,546,547,549,550,554,557,571,565,561,572,573,576,577,578,581,582,583,584,588,592,593,594,596,598,601,604,605,607,610,613,614,615,617,618,628,629,632,634,636,643,648,650,653,655,656,658,659,660,661,665,667,670,673,674,677,678,680,681,682,683,689,690,694,698,699,700,702,704,705,708,709,710,715,717,718,721,722,723,724,725,727,732,734,737,738,742,743,744,749,752,753,754,755,757,762,763,764,765,766,768,771,772,773,774,776,777,778,780,784,785,787,788,790,792,795,796,799,800,801,805,806,810,816,829,837,851,854,856,905,923,925,972,976,990,1011,1039,1041,1042,1044,1047,1048,1052,1055,1060,1061,1064,1071,1077,1081,1086,1089,1090,1091,1094,1098,1100,1101,1102,1137,1143,1118,1120,1128],STG1_S=[540,1217,95,209,741,797,859,88,448,926,993,1,231,953,1025,1123,1199,83,199,277,380,427,593,745,980,1016,1216,50,101,164,323,377,462,736,1119,1194,123,317,479,481,107,348,648,705,172,511,642,844,5,278,451,703,233,419,770,925,395,776,777,897,242,632,641,819,922,1213,19,100,358,360,422,531,544,737,906,918,961,996,1165,97,243,567,940,964,31,391,466,568,609,788,905,494,860,372,1118,220,589,558,1062,1067];/* 스타터: 쉬운 그림 단어 295개(번호), 짧은 문장 100개(번호). 나머지 단계는 buildStages()가 코스·난이도로 나눔 */
+let STG=[];
+function buildStages(){
+  STG=STAGES.map(()=>({w:[],s:[]}));
+  const w1=STG1_W.map(n=>'w'+String(n).padStart(5,'0')),s1=STG1_S.map(n=>'s'+String(n).padStart(4,'0')),W1=new Set(w1),S1=new Set(s1);
+  STG[0].w=w1.filter(id=>W[id]);STG[0].s=s1.filter(id=>S[id]);
+  /* 겹치는 단어는 가장 낮은 단계에 한 번만: 초등→베이직, 일상·구동사·중등→플러스, 고등·고급 어휘→마스터 */
+  for(const w of DATA.words.slice().sort((x,y)=>x[8]-y[8])){if(W1.has(w[0]))continue;const m=w[3];
+    STG[m>>4&1?1:m&(1|4|32)?2:3].w.push(w[0])}
+  /* 문장: 관용어·상급·고급→마스터, 중급→플러스, 기초·초급→베이직 */
+  for(const s of DATA.sentences){if(S1.has(s[0]))continue;STG[s[3]===3||s[5]>=3?3:s[5]===2?2:1].s.push(s[0])}
 }
 
 /* ========== 상태 ========== */
-const st0=0;const st={user:null,p:null,tab:'home',mode:{word:'level',sent:'level'},course:{word:0,sent:1},topic:{word:0,sent:0},level:{word:0,sent:0},showUnits:{},admin:false};
+const st0=0;const st={user:null,p:null,tab:'home',mode:{word:'level',sent:'level'},course:{word:0,sent:1},topic:{word:0,sent:0},level:{word:0,sent:0},showUnits:{},admin:false,stg:0,stp:-1,sk:{}};
 const isWord=id=>id[0]==='w';
 function itemsFor(kind){
+  if(st.tab==='stage'){const a=STG[st.stg][kind==='word'?'w':'s'];return st.stp<0?a:a.filter(id=>(kind==='word'?W[id]:S[id])[4]===st.stp)}
   const m=st.mode[kind];
   if(kind==='word'){
     let a=DATA.words;
@@ -623,7 +653,7 @@ function topbar(){
   <div class="stat" style="background:#FFF8DB;color:#C79A12" title="모은 별">⭐ ${p.stars||0}</div></div>`;
 }
 function nav(){
-  const t=[['home','🏠','홈'],['review','🔁','복습'],['rank','🏆','순위'],['me','⭐','나']],cur=MENU[st.tab]?'home':st.tab;
+  const t=[['home','🏠','홈'],['review','🔁','복습'],['rank','🏆','순위'],['me','⭐','나']],cur=MENU[st.tab]||OLD_MENU[st.tab]||st.tab==='stage'?'home':st.tab;
   return `<nav class="nav">${t.map(x=>`<button class="${cur===x[0]?'on':''}" data-tab="${x[0]}"><span class="ic">${x[1]}</span>${x[2]}</button>`).join('')}</nav>`;
 }
 function render(){
@@ -632,27 +662,34 @@ function render(){
   if(st.tab==='home')body=mainView();
   else if(st.tab==='word'||st.tab==='sent')body=homeView(st.tab);
   else if(st.tab==='phonics')body=phonicsView();
+  else if(st.tab==='stage')body=stageView();
   else if(st.tab==='native'||st.tab==='daily'){st.tab='native';body=nativeView()}
   else if(st.tab==='story')body=storyView();
   else if(st.tab==='game')body=gameView();
   else if(st.tab==='review')body=reviewView();
   else if(st.tab==='rank')body=rankView();
   else if(st.tab==='me')body=st.admin?adminView():meView();
-  $('#app').classList.remove('login');$('#app').innerHTML=topbar()+`<div class="main">${MENU[st.tab]?subHead(st.tab):''}${body}</div>`+nav()+rightPanel();
+  $('#app').classList.remove('login');$('#app').innerHTML=topbar()+`<div class="main">${MENU[st.tab]||OLD_MENU[st.tab]||st.tab==='stage'?subHead(st.tab):''}${body}</div>`+nav()+rightPanel();
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.admin=false;render();scrollTo(0,0);if(USE_FB&&(st.tab==='rank'||st.tab==='me'))refreshRoster()});
   bind();
 }
 /* ========== 홈(메인) 화면: 학습 메뉴 큰 카드 ========== */
 const RB_NAME='한 끗 영어';/* 이름 바꿀 땐 여기만 */
-const MENU={phonics:['🔤','파닉스','영어 읽기 첫걸음','w_read','#FFE9A8','#FFF8DB'],word:['📘','단어','그림·소리로 단어 외우기','w_write','#C9DAF6','#EEF4FD'],sent:['💬','문장','자주 쓰는 문장 익히기','w_think','#CDEBC4','#F0FAEC'],native:['🗣️','원어민 따라잡기','하루1문장 · '+RB_NAME,'w_go','#FFD3C2','#FFF1EA'],story:['📖','동화','영어 동화 직접 읽기','w_yay','#DCD2FF','#F3EFFF'],game:['🎮','게임','놀면서 단어 복습하기','w_thumb','#BFE6F2','#EEFAFD']};
-function subHead(k){const m=MENU[k];return `<div class="subhd"><button class="hbk" data-tab="home" aria-label="홈으로">◀ 홈</button><span class="t">${m[0]} ${m[1]}</span></div>`}
+/* 홈에 보이는 큰 메뉴. 파닉스·단어·문장은 학습 단계(STAGES) 안으로 들어감. 옛 화면(phonics/word/sent)은 코드만 남김 */
+const OLD_MENU={phonics:['🔤','파닉스','영어 읽기 첫걸음','w_read','#FFE9A8','#FFF8DB'],word:['📘','단어','그림·소리로 단어 외우기','w_write','#C9DAF6','#EEF4FD'],sent:['💬','문장','자주 쓰는 문장 익히기','w_think','#CDEBC4','#F0FAEC']};
+const MENU={native:['🗣️','원어민 따라잡기','하루1문장 · '+RB_NAME,'w_go','#FFD3C2','#FFF1EA'],story:['📖','동화','영어 동화 직접 읽기','w_yay','#DCD2FF','#F3EFFF'],game:['🎮','게임','놀면서 단어 복습하기','w_thumb','#BFE6F2','#EEFAFD']};
+function subHead(k){const m=k==='stage'?STAGES[st.stg]:MENU[k]||OLD_MENU[k];return `<div class="subhd"><button class="hbk" data-tab="home" aria-label="홈으로">◀ 홈</button><span class="t">${m[0]} ${m[1]}</span></div>`}
 function mainView(){
   const p=st.p,s=stats(p),t=today(),words=s.learned-s.sent,phn=Object.keys(p.ph||{}).length,rd=Object.keys(p.stories||{}).length,dToday=Object.values(p.daily||{}).includes(t),rbN=Object.keys(p.rb||{}).length;
+  on('[data-stage]','click',el=>{st.stg=+el.dataset.stage;st.stp=-1;st.tab='stage';render();scrollTo(0,0)});
   const info={phonics:phn?`⭐ ${phn}스테이지 완료`:'처음이라면 여기부터!',word:`배운 단어 ${words.toLocaleString()}개`,sent:`배운 문장 ${s.sent.toLocaleString()}개`,native:(dToday?'✓ 오늘 문장 완료!':'오늘의 문장이 기다려요')+(rbN?` · ✏️ ${rbN}세트`:''),story:rd?`📚 ${rd}편 읽었어요`:'새 이야기가 있어요!',game:(()=>{const g=gToday(),n=Object.keys(GAMES).reduce((a,k)=>a+(g[k]||0),0);return n?`⭐ 오늘 게임 별 ${n}개`:'짝맞추기 · 풍선 · 퀴즈 · 기차'})()};
   const hi=s.todayCount>=p.goal?'오늘 목표 달성! 정말 멋져요 🎉':`오늘도 ${chName()}와 영어놀이 해요!`;
   return `<div class="card hhero row">${bear(s.todayCount>=p.goal?'wow':'happy',86)}<div class="grow"><div class="t" style="font-size:21px;line-height:1.3">${esc(st.user.name)}, 안녕!<br>${hi}</div><div class="muted" style="margin-top:2px">무엇을 공부할까요? 골라 보세요</div></div></div>
   ${s.due?`<button class="hdue" data-tab="review"><span style="font-size:26px">🔁</span><span class="grow"><b class="t">복습할 것이 ${s.due}개 있어요</b><small>잊기 전에 한 번 더 보면 오래 기억해요</small></span><span class="t">가기 ▶</span></button>`:''}
-  <div class="hmenu">${Object.entries(MENU).map(([k,m])=>`<button class="hcard" data-tab="${k}" style="--hb:${m[4]};--hl:${m[5]}"><span class="hic">${m[0]}</span><span class="htx"><b class="t">${m[1]}</b><span class="hsub">${m[2]}</span><span class="hinfo">${info[k]}</span></span><img src="img/${m[3]}.webp" alt="" draggable="false"></button>`).join('')}</div>
+  <div class="hsec t">📚 학습 단계</div>
+  <div class="sgrid4">${STAGES.map((m,i)=>{const a=STG[i].w.concat(STG[i].s),n=a.filter(id=>p.it[id]).length,pc=Math.floor(n/a.length*100);return `<button class="scard" data-stage="${i}" style="--hb:${m[3]};--hl:${m[4]}"><span class="snum">${i+1}</span><span class="sic">${m[0]}</span><b class="t">${m[1]}</b><span class="ssub">${m[2]}</span><span class="sbar"><i style="width:${Math.max(n?4:0,pc)}%"></i></span><span class="sinfo">${n?`${pc}% · ${n.toLocaleString()}개 배움`:i===0?'처음이라면 여기부터!':`${a.length.toLocaleString()}개`}</span></button>`}).join('')}</div>
+  <div class="hsec t">🎈 더 즐기기</div>
+  <div class="hmenu slim">${Object.entries(MENU).map(([k,m])=>`<button class="hcard" data-tab="${k}" style="--hb:${m[4]};--hl:${m[5]}"><span class="hic">${m[0]}</span><span class="htx"><b class="t">${m[1]}</b><span class="hinfo">${info[k]}</span></span><img src="img/${m[3]}.webp" alt="" draggable="false"></button>`).join('')}</div>
   <p class="muted" style="text-align:center;font-size:13px;margin-top:22px">🌐 크롬(Chrome)에 최적화되어 있어요</p>`;
 }
 function rightPanel(){
@@ -672,13 +709,24 @@ function bind(){for(const [s,e,f] of binders)document.querySelectorAll(s).forEac
   document.querySelectorAll('.chips .chip.on').forEach(c=>{const P=c.parentElement;P.scrollLeft=c.offsetLeft-P.offsetLeft-P.clientWidth/2+c.offsetWidth/2});
   const cur=$('.node.cur');if(cur&&st.scrollCur){st.scrollCur=false;cur.scrollIntoView({block:'center'})}}
 
+/* ========== 화면: 학습 단계 안 (파닉스/단어/문장 + 주제) ========== */
+function stKind(){const k=st.sk[st.stg];return k||(st.stg===0?'ph':'word')}
+function stageView(){
+  const k=stKind(),m=STAGES[st.stg],tabs=(st.stg===0?[['ph','🔤 파닉스']]:[]).concat([['word','📘 단어 '+STG[st.stg].w.length.toLocaleString()],['sent','💬 문장 '+STG[st.stg].s.length.toLocaleString()]]);
+  on('[data-sk]','click',el=>{st.sk[st.stg]=el.dataset.sk;st.stp=-1;const y=scrollY;render();scrollTo(0,y)});
+  const h=`<div class="seg" style="margin-bottom:10px">${tabs.map(t=>`<button class="${k===t[0]?'on':''}" data-sk="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  return h+(k==='ph'?phonicsView():homeView(k));
+}
 /* ========== 화면: 단어 / 문장 홈 (학습 경로) ========== */
 const cntC={};function cnt(kind,f,i){const k=kind+f+i;if(cntC[k]==null){const a=kind==='word'?DATA.words.filter(w=>WORD_COURSES.some(c=>w[3]>>c&1)):DATA.sentences;cntC[k]=a.filter(x=>x[f]===i).length}return cntC[k].toLocaleString()}
 function homeView(kind){
-  const word=kind==='word',m=st.mode[kind];
+  const word=kind==='word',inStg=st.tab==='stage',m=inStg?'stage':st.mode[kind];
   const courses=word?WORD_COURSES:SENT_COURSES;
-  let h=`<div class="seg" style="margin-bottom:10px"><button class="${m==='level'?'on':''}" data-mode="level">난이도별</button><button class="${m==='topic'?'on':''}" data-mode="topic">주제별</button><button class="${m==='course'?'on':''}" data-mode="course">학습코스</button></div>`;
-  if(m==='course')h+=`<div class="chips">${courses.map((c,i)=>`<button class="chip ${st.course[kind]===c?'on':''}" style="${cv(i)}" data-course="${c}">${esc(DATA.courses[c])}</button>`).join('')}</div>`;
+  let h=inStg?'':`<div class="seg" style="margin-bottom:10px"><button class="${m==='level'?'on':''}" data-mode="level">난이도별</button><button class="${m==='topic'?'on':''}" data-mode="topic">주제별</button><button class="${m==='course'?'on':''}" data-mode="course">학습코스</button></div>`;
+  if(inStg){const a=STG[st.stg][word?'w':'s'],tc={};for(const id of a){const t=(word?W[id]:S[id])[4];tc[t]=(tc[t]||0)+1}
+    h+=`<div class="chips"><button class="chip ${st.stp<0?'on':''}" style="${cv(0)}" data-stp="-1">🌈 전체 <small style="opacity:.75">${a.length.toLocaleString()}</small></button>${DATA.topics.map((t,i)=>tc[i]?`<button class="chip ${st.stp===i?'on':''}" style="${cv(i+1)}" data-stp="${i}">${TOPIC_IC[i]} ${esc(t)} <small style="opacity:.75">${tc[i]}</small></button>`:'').join('')}</div>`;
+    on('[data-stp]','click',el=>{st.stp=+el.dataset.stp;const y=scrollY;render();scrollTo(0,y)})}
+  else if(m==='course')h+=`<div class="chips">${courses.map((c,i)=>`<button class="chip ${st.course[kind]===c?'on':''}" style="${cv(i)}" data-course="${c}">${esc(DATA.courses[c])}</button>`).join('')}</div>`;
   else if(m==='level')h+=`<div class="chips">${[0,1,2,3,4].map(i=>`<button class="chip ${st.level[kind]===i?'on':''}" style="${cv(i)}" data-level="${i}">${'★'.repeat(i+1)} ${esc(DATA.levels[i])} <small style="opacity:.75">${cnt(kind,5,i)}</small></button>`).join('')}</div>`;
   else h+=`<div class="chips">${DATA.topics.map((t,i)=>`<button class="chip ${st.topic[kind]===i?'on':''}" style="${cv(i)}" data-topic="${i}">${TOPIC_IC[i]} ${esc(t)} <small style="opacity:.75">${cnt(kind,4,i)}</small></button>`).join('')}</div>`;
   on('[data-mode]','click',el=>{st.mode[kind]=el.dataset.mode;const y=scrollY;render();scrollTo(0,y)});
@@ -690,12 +738,12 @@ function homeView(kind){
   const it=st.p.it,lessons=[];for(let i=0;i<ids.length;i+=LS)lessons.push(ids.slice(i,i+LS));
   let cur=lessons.findIndex(l=>l.some(id=>!it[id]));if(cur<0)cur=lessons.length;
   const learnedHere=ids.filter(id=>it[id]).length;
-  const lkey=kind+'|'+m+'|'+(m==='course'?st.course[kind]:m==='topic'?st.topic[kind]:st.level[kind]),FR={};
+  const lkey=inStg?'stg'+st.stg+'|'+kind+'|'+st.stp:kind+'|'+m+'|'+(m==='course'?st.course[kind]:m==='topic'?st.topic[kind]:st.level[kind]),FR={};
   for(const u of ROSTER)if(u.id!==st.user.id){const g=uStats(u).pos[lkey];if(g!=null&&g>=0)(FR[g]=FR[g]||[]).push(u)}
   const nUnits=Math.ceil(lessons.length/US),curU=Math.min(nUnits-1,Math.floor(cur/US)),nStages=Math.ceil(lessons.length/SL),curS=Math.floor(cur/SL);
-  const key=kind+m+st.course[kind]+'_'+st.topic[kind]+'_'+st.level[kind];
+  const key=inStg?lkey:kind+m+st.course[kind]+'_'+st.topic[kind]+'_'+st.level[kind];
   const from=Math.max(0,curU-(st.showUnits[key]||0)-1),to=Math.min(nUnits-1,curU+1);
-  h+=`<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px"><div class="grow"><div class="t" style="font-size:18px">${m==='course'?esc(DATA.courses[st.course[kind]]):m==='level'?'★'.repeat(st.level[kind]+1)+' '+esc(DATA.levels[st.level[kind]])+(word?' 단어':' 문장'):TOPIC_IC[st.topic[kind]]+' '+esc(DATA.topics[st.topic[kind]])}</div><div class="muted">${ids.length.toLocaleString()}개 중 ${learnedHere.toLocaleString()}개 배웠어요 · 자주 쓰는 순서</div></div><div class="t" style="font-size:22px;color:var(--mintD)">${Math.floor(learnedHere/ids.length*100)}%</div></div>`;
+  h+=`<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px"><div class="grow"><div class="t" style="font-size:18px">${inStg?esc(STAGES[st.stg][1])+(word?' 단어':' 문장')+(st.stp<0?'':' · '+TOPIC_IC[st.stp]+' '+esc(DATA.topics[st.stp])):m==='course'?esc(DATA.courses[st.course[kind]]):m==='level'?'★'.repeat(st.level[kind]+1)+' '+esc(DATA.levels[st.level[kind]])+(word?' 단어':' 문장'):TOPIC_IC[st.topic[kind]]+' '+esc(DATA.topics[st.topic[kind]])}</div><div class="muted">${ids.length.toLocaleString()}개 중 ${learnedHere.toLocaleString()}개 배웠어요 · ${inStg&&st.stg===0?'쉬운 것부터':'자주 쓰는 순서'}</div></div><div class="t" style="font-size:22px;color:var(--mintD)">${Math.floor(learnedHere/ids.length*100)}%</div></div>`;
   if(from>0)h+=`<button class="btn ghost" style="margin-top:14px" data-more="${key}">이전 단원 더 보기 (${from}개)</button>`;
   const ZIG=[0,48,72,48,0,-48,-72,-48];
   for(let u=from;u<=to;u++){
@@ -710,7 +758,7 @@ function homeView(kind){
     }
     h+='</div>';
   }
-  if(cur>=lessons.length)h+=`<div class="card" style="text-align:center;margin-top:16px">${bear('wow',100)}<div class="t" style="font-size:20px">이 코스를 모두 배웠어요! 이제 복습으로 오래 기억해요.</div></div>`;
+  if(cur>=lessons.length)h+=`<div class="card" style="text-align:center;margin-top:16px">${bear('wow',100)}<div class="t" style="font-size:20px">${inStg?'여기 있는 것을':'이 코스를'} 모두 배웠어요! 이제 복습으로 오래 기억해요.</div></div>`;
   on('[data-more]','click',el=>{st.showUnits[el.dataset.more]=(st.showUnits[el.dataset.more]||0)+3;render()});
   on('[data-stg]','click',el=>{const g=+el.dataset.stg,ls=[g*SL,g*SL+1].filter(l=>l<lessons.length),todo=ls.filter(l=>!lessons[l].every(id=>it[id]));
     if(todo.length&&g>curS){toast('앞의 스테이지를 먼저 끝내면 열려요 🔒');return}
@@ -1055,7 +1103,7 @@ function openRb(si){
 
 /* ========== 화면: 파닉스 ========== */
 let PH=null,phErr=false,phLoading=false,PL=null;
-async function loadPh(){if(phLoading)return;phLoading=true;try{const r=await fetch('phonics.json',{cache:'no-cache'});if(!r.ok)throw 0;PH=await r.json()}catch(e){phErr=true}phLoading=false;if(st.tab==='phonics'&&!L&&!PL)render()}
+async function loadPh(){if(phLoading)return;phLoading=true;try{const r=await fetch('phonics.json',{cache:'no-cache'});if(!r.ok)throw 0;PH=await r.json()}catch(e){phErr=true}phLoading=false;if((st.tab==='phonics'||st.tab==='stage'&&stKind()==='ph')&&!L&&!PL)render()}
 const phFn=w=>String(w).toLowerCase().replace(/[^a-z0-9]/g,'_');
 const LNAME_EN={a:'ay',b:'bee',c:'see',d:'dee',e:'ee',f:'eff',g:'jee',h:'aitch',i:'eye',j:'jay',k:'kay',l:'el',m:'em',n:'en',o:'oh',p:'pee',q:'cue',r:'are',s:'ess',t:'tee',u:'you',v:'vee',w:'double you',x:'ex',y:'why',z:'zee'};
 let phTok=0;
