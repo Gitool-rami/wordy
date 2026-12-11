@@ -683,7 +683,7 @@ function mainView(){
   const p=st.p,s=stats(p),t=today(),words=s.learned-s.sent,phn=Object.keys(p.ph||{}).length,rd=Object.keys(p.stories||{}).length,dToday=Object.values(p.daily||{}).includes(t),rbN=Object.keys(p.rb||{}).length;
   on('[data-stage]','click',el=>{st.stg=+el.dataset.stage;st.stp=-1;st.tab='stage';render();scrollTo(0,0)});
   const info={phonics:phn?`⭐ ${phn}스테이지 완료`:'처음이라면 여기부터!',word:`배운 단어 ${words.toLocaleString()}개`,sent:`배운 문장 ${s.sent.toLocaleString()}개`,native:(dToday?'✓ 오늘 문장 완료!':'오늘의 문장이 기다려요')+(rbN?` · ✏️ ${rbN}세트`:''),story:rd?`📚 ${rd}편 읽었어요`:'새 이야기가 있어요!',game:(()=>{const g=gToday(),n=Object.keys(GAMES).reduce((a,k)=>a+(g[k]||0),0);return n?`⭐ 오늘 게임 별 ${n}개`:'짝맞추기 · 풍선 · 퀴즈 · 기차'})()};
-  const hi=s.todayCount>=p.goal?'오늘 목표 달성! 정말 멋져요 🎉':`오늘도 ${chName()}와 영어놀이 해요!`;
+  const hi=s.todayCount>=p.goal?'오늘 목표 달성! 정말 멋져요 🎉':`오늘도 ${chName()}${josa(chName(),'과','와')} 함께<br>영어놀이 해요!`;
   return `<div class="card hhero row">${bear(s.todayCount>=p.goal?'wow':'happy',86)}<div class="grow"><div class="t" style="font-size:21px;line-height:1.3">${esc(st.user.name)}, 안녕!<br>${hi}</div><div class="muted" style="margin-top:2px">무엇을 공부할까요? 골라 보세요</div></div></div>
   ${s.due?`<button class="hdue" data-tab="review"><span style="font-size:26px">🔁</span><span class="grow"><b class="t">복습할 것이 ${s.due}개 있어요</b><small>잊기 전에 한 번 더 보면 오래 기억해요</small></span><span class="t">가기 ▶</span></button>`:''}
   <div class="hsec t">📚 학습 단계</div>
