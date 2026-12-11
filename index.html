@@ -400,6 +400,12 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 .m3c.sel span{outline:3px solid var(--pink);outline-offset:-3px}
 .m3c.pop{transition:transform .2s;animation:m3pop .23s forwards}
 @keyframes m3pop{to{opacity:0;scale:1.4}}
+/* 숫자 합치기 */
+.nmb{position:relative;margin:0 auto;border-radius:18px;background:#E8DFD3;touch-action:none;user-select:none;-webkit-user-select:none}
+.nmb>i{position:absolute;border-radius:12px;background:#F4EEE6}
+.nmt{position:absolute;left:0;top:0;border-radius:12px;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;box-shadow:0 3px 0 #0000001a;transition:transform .12s ease-out}
+.nmt.new{animation:pop .2s}.nmt.mg{animation:nmg .18s}
+@keyframes nmg{50%{scale:1.15}}
 /* 꾸미기 */
 .dstage{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto;border-radius:24px;overflow:hidden;container-type:inline-size;border:3px solid #F9D5E5;touch-action:none}
 .dstage .dch{position:absolute;left:20%;top:8%;width:60%;height:88%;object-fit:contain;pointer-events:none}
@@ -1645,7 +1651,7 @@ function gFinish(id,sn,score,title,lines){const r=gReward(id,sn,score);GX=null;
   $('#lb').innerHTML=`<div class="done">${bear(sn===3?'wow':'happy',130)}<h2>${title}</h2><div class="t" style="font-size:34px;color:#E6A700">${gStars(sn)}</div><div class="muted" style="font-size:16px;margin:6px 0 14px">${lines}${r.best?'<br>🏅 나의 최고 기록이에요!':''}${r.add?`<br>⭐ 별 ${r.add}개를 받았어요! (모은 별 ${st.p.stars}개)`:'<br>오늘 이 게임 별은 이미 받았어요. 더 잘하면 별이 늘어요!'}</div>
   <button class="btn" id="gagain">한 판 더!</button><button class="btn ghost" id="fin" style="margin-top:12px">게임 목록으로</button></div>`;
   if(sn>=2)confetti();$('#fin').onclick=gClose;$('#gagain').onclick=()=>openGame(id)}
-function openGame(id){stopAud();if(FUN[id]&&!funOpen(id)){toast(`별 ${FUN[id][6]}개를 모으면 열려요 ⭐ (지금 ${st.p.stars||0}개)`);return}({match:gMatch,balloon:gBalloon,speed:gSpeed,train:gTrain,listen:gListen,bingo:gBingo,run:fRun,catch:fCatch,stack:fStack,mole:fMole,m3:fM3,fly:fFly,deco:fDeco})[id]()}
+function openGame(id){stopAud();if(FUN[id]&&!funOpen(id)){toast(`별 ${FUN[id][6]}개를 모으면 열려요 ⭐ (지금 ${st.p.stars||0}개)`);return}({match:gMatch,balloon:gBalloon,speed:gSpeed,train:gTrain,listen:gListen,bingo:gBingo,run:fRun,catch:fCatch,stack:fStack,mole:fMole,m3:fM3,fly:fFly,num:fNum,deco:fDeco})[id]()}
 
 /* ---------- 1. 카드 짝맞추기 ---------- */
 function gMatch(){gShell('match');const P=6,ws=gPick(P),chars=[...myChars()];
@@ -1774,7 +1780,7 @@ function gBingo(){gShell('bingo');const N=4,CALLS=18,SEC=9,board=gPick(N*N),deco
    FUN_LOCK=true 로 바꾸면 '모은 별'이 FUN[k][6]개 이상일 때만 열린다(별을 쓰지는 않음).
    꾸미기 아이템도 DECO_LOCK=true 면 아이템마다 정한 별 개수가 있어야 입을 수 있다. 지금은 성은님 요청으로 둘 다 잠금 없음. */
 const FUN_LOCK=false,DECO_LOCK=false;
-const FUN={run:['🏃','점프 달리기','톡 눌러서 장애물을 폴짝!','#CDEBC4','#F0FAEC','m',0],catch:['🍎','과일 받기','과일은 쏙, 폭탄은 피해요','#FFD3C2','#FFF1EA','점',10],stack:['🧱','블록 쌓기','타이밍 맞춰 높이높이','#FFE9A8','#FFF8DB','층',20],mole:['🐹','두더지 잡기','튀어나온 친구를 톡!','#DCD2FF','#F3EFFF','점',30],m3:['💎','같은 그림 3개','친구 얼굴 3개를 한 줄로','#C9DAF6','#EEF4FD','점',40],fly:['🪽','날갯짓 비행','톡톡 날아서 기둥 사이로','#BFE6F2','#EEFAFD','개',50],deco:['🎀','워디 꾸미기','내 캐릭터에 모자·옷 입히기','#F9D5E5','#FFF0F6','',0]};
+const FUN={run:['🏃','점프 달리기','톡 눌러서 장애물을 폴짝!','#CDEBC4','#F0FAEC','m',0],catch:['🍎','과일 받기','과일은 쏙, 폭탄은 피해요','#FFD3C2','#FFF1EA','점',10],stack:['🧱','블록 쌓기','타이밍 맞춰 높이높이','#FFE9A8','#FFF8DB','층',20],mole:['🐹','두더지 잡기','튀어나온 친구를 톡!','#DCD2FF','#F3EFFF','점',30],m3:['💎','같은 그림 3개','친구 얼굴 3개를 한 줄로','#C9DAF6','#EEF4FD','점',40],fly:['🪽','날갯짓 비행','톡톡 날아서 기둥 사이로','#BFE6F2','#EEFAFD','개',50],num:['🔢','숫자 합치기','밀어서 같은 숫자를 합쳐요','#FFE9A8','#FFF8DB','점',60],deco:['🎀','워디 꾸미기','내 캐릭터에 모자·옷 입히기','#F9D5E5','#FFF0F6','',0]};
 const funOpen=k=>!FUN_LOCK||(st.p.stars||0)>=FUN[k][6];
 function fFinish(id,score,title,lines){const p=st.p,u=FUN[id][5];p.gb=p.gb||{};const best=score>(p.gb[id]||0);if(best){p.gb[id]=score;save();Back.flush()}GX=null;
   $('#lb').innerHTML=`<div class="done">${bear(best?'wow':'happy',130)}<h2>${title}</h2><div class="t" style="font-size:44px;color:var(--skyD);line-height:1">${score}<small style="font-size:22px"> ${u}</small></div><div class="muted" style="font-size:16px;margin:6px 0 14px">${lines||''}${best&&score?'<br>🏅 나의 최고 기록이에요!':`<br>나의 최고 기록 ${p.gb[id]||0}${u}`}</div>
@@ -1950,6 +1956,42 @@ function fFly(){gShell('fly');const g=gCanvas('화면을 톡톡 누르면 날아
     draw();if(crash){over=true;try{navigator.vibrate&&navigator.vibrate(90)}catch(e){}setTimeout(()=>fFinish('fly',sc,sc>=10?'멋지게 날았어요! 🪽':'쿵! 다시 날아 볼까요?',`기둥 ${sc}개를 지나갔어요`),700);return false}});
   const hover=gLoop(dt=>{if(started)return false;t+=dt;y=H*.42+Math.sin(t*3)*10;draw()});
   img.onload=draw;draw();gHud('🪽 0개');hover.start();gTap(g,tap);GX={pause(){loop.pause();hover.pause()},resume(){if(started&&!over)loop.start();else if(!started)hover.start()},stop(){loop.stop();hover.stop();over=true}}}
+
+/* ---------- 놀이 8. 숫자 합치기 ---------- */
+function fNum(){gShell('num');const N=4,box=$('#lb'),G=8,Sz=Math.floor((Math.min(box.clientWidth,box.clientHeight-150,440)-G)/N);
+  const COL={2:['#EEF4FD','#3B2A25'],4:['#DCE8FB','#3B2A25'],8:['#FFE9A8','#3B2A25'],16:['#FFD3A0','#3B2A25'],32:['#FFB98A','#fff'],64:['#FF8FA0','#fff'],128:['#B6E3A8','#2E5E22'],256:['#7ED36A','#fff'],512:['#8DB8F2','#fff'],1024:['#3D6FCB','#fff'],2048:['#B6A2FF','#fff']};
+  box.innerHTML=`<div class="t" style="text-align:center;font-size:17px;margin:2px 0 10px">손가락으로 밀면 같은 숫자끼리 합쳐져요! <span class="muted" style="font-size:14px">2048까지 가 볼까요?</span></div>
+  <div class="nmb" id="nmb" style="width:${Sz*N+G}px;height:${Sz*N+G}px">${[...Array(N*N)].map((_,i)=>`<i style="left:${(i%N)*Sz+G}px;top:${Math.floor(i/N)*Sz+G}px;width:${Sz-G}px;height:${Sz-G}px"></i>`).join('')}</div>
+  <div class="muted" id="nmm" style="text-align:center;min-height:26px;margin-top:10px;font-size:17px"></div>
+  <div class="row" style="gap:10px;margin-top:6px"><button class="btn ghost" id="nmend" style="flex:1">그만하고 점수 보기</button></div>`;
+  const bd=$('#nmb');let T=[...Array(N)].map(()=>Array(N).fill(null)),sc=0,busy=false,over=false,won=false,tm=[];
+  const pos=(x,r,c)=>{x.el.style.transform=`translate(${c*Sz+G}px,${r*Sz+G}px)`};
+  const paint=x=>{const k=COL[x.v]||['#6A55C8','#fff'];x.el.style.background=k[0];x.el.style.color=k[1];x.el.textContent=x.v;x.el.style.fontSize=(x.v>=1024?.3:x.v>=128?.36:.44)*Sz+'px'};
+  const mk=(v,r,c)=>{const el=document.createElement('div');el.className='nmt new';el.style.width=el.style.height=(Sz-G)+'px';const x={v,el};paint(x);pos(x,r,c);bd.appendChild(el);return x};
+  const spawn=()=>{const e=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!T[r][c])e.push([r,c]);if(!e.length)return;const [r,c]=pick(e);T[r][c]=mk(Math.random()<.9?2:4,r,c)};
+  const canMove=()=>{for(let r=0;r<N;r++)for(let c=0;c<N;c++){const x=T[r][c];if(!x)return true;if(c<N-1&&T[r][c+1]&&T[r][c+1].v===x.v)return true;if(r<N-1&&T[r+1][c]&&T[r+1][c].v===x.v)return true}return false};
+  const hud=()=>gHud(`🔢 ${sc}점`);
+  const finish=why=>{if(over)return;over=true;tm.forEach(clearTimeout);const mx=Math.max(...T.flat().filter(Boolean).map(x=>x.v));setTimeout(()=>fFinish('num',sc,why,`가장 큰 숫자 <b>${mx}</b>`),why?900:0)};
+  const move=d=>{if(busy||over)return;const [dr,dc]=[[-1,0],[1,0],[0,-1],[0,1]][d];let moved=false,gain=0;const kill=[];
+    const order=[...Array(N).keys()];const rs=dr>0?[...order].reverse():order,cs=dc>0?[...order].reverse():order;
+    const merged=[...Array(N)].map(()=>Array(N).fill(false));
+    for(const r of rs)for(const c of cs){const x=T[r][c];if(!x)continue;let nr=r,nc=c;
+      while(true){const tr=nr+dr,tc=nc+dc;if(tr<0||tc<0||tr>=N||tc>=N)break;const y=T[tr][tc];if(!y){nr=tr;nc=tc;continue}
+        if(y.v===x.v&&!merged[tr][tc]){nr=tr;nc=tc}break}
+      if(nr===r&&nc===c)continue;moved=true;T[r][c]=null;const y=T[nr][nc];
+      if(y){merged[nr][nc]=true;y.v*=2;gain+=y.v;kill.push([x,y]);pos(x,nr,nc);x.el.style.zIndex=1}else{T[nr][nc]=x;pos(x,nr,nc)}}
+    if(!moved)return;busy=true;sc+=gain;hud();
+    tm.push(setTimeout(()=>{kill.forEach(([x,y])=>{x.el.remove();paint(y);y.el.classList.remove('mg');void y.el.offsetWidth;y.el.classList.add('mg')});
+      if(gain>=64)$('#nmm').textContent=`+${gain} 멋져요! ✨`;else $('#nmm').textContent='';
+      if(!won&&T.flat().some(x=>x&&x.v>=2048)){won=true;$('#nmm').textContent='🎉 2048 달성! 계속 해도 돼요';confetti()}
+      spawn();busy=false;if(!canMove())finish('더 움직일 수 없어요!')},130))};
+  let st0=null;
+  bd.addEventListener('pointerdown',e=>{e.preventDefault();st0={x:e.clientX,y:e.clientY};try{bd.setPointerCapture(e.pointerId)}catch(_){}});
+  bd.addEventListener('pointermove',e=>{if(!st0)return;const dx=e.clientX-st0.x,dy=e.clientY-st0.y;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;st0=null;move(Math.abs(dx)>Math.abs(dy)?(dx>0?3:2):(dy>0?1:0))});
+  bd.addEventListener('pointerup',()=>{st0=null});
+  const key=e=>{if(!$('#nmb')){removeEventListener('keydown',key);return}const k={ArrowUp:0,ArrowDown:1,ArrowLeft:2,ArrowRight:3}[e.key];if(k!=null){e.preventDefault();move(k)}};addEventListener('keydown',key);
+  $('#nmend').onclick=()=>finish('');
+  spawn();spawn();hud();GX={pause(){},resume(){},stop(){over=true;tm.forEach(clearTimeout)}}}
 
 /* ---------- 놀이 7. 워디 꾸미기 ---------- */
 const DECO={hat:['🎩 모자',[['👑',0],['🎩',0],['🧢',0],['🎓',0],['👒',0],['🎀',0],['🌸',0],['🌼',0],['⛑️',0],['🪖',-1]]],face:['👓 얼굴',[['👓',0],['🕶️',0],['🥽',0],['💖',0],['⭐',0],['🌟',0]]],cloth:['👕 옷',[['👕',0],['👗',0],['🥋',0],['👘',0],['🦺',0],['🧥',0],['👚',0],['🩱',0]]],neck:['🧣 목',[['🧣',0],['🎀',0],['🏅',0],['📿',0],['🔔',0]]],hand:['🎈 손',[['🎈',0],['🌻',0],['🍦',0],['🪄',0],['⚽',0],['🧸',0],['🍭',0],['📚',0],['🏀',0],['🌈',0]]],bg:['🌈 배경',[['sky',0],['sea',0],['space',0],['forest',0],['party',0],['snow',0]]]};
