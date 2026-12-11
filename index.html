@@ -375,6 +375,34 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 /* 캔버스 게임 */
 .cvw{position:relative;flex:1;min-height:360px;border-radius:22px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid #D3E3F7}
 .cvw canvas{display:block}
+.gtintro{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-bottom:4px}.gtintro img{height:110px}.gtintro span{font-size:70px;line-height:1}
+.gtmodes{display:flex;gap:8px;width:100%;max-width:400px;margin:10px 0}.gtm{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:18px;background:#fff;border:2px solid #D3E3F7;box-shadow:0 4px 0 #D3E3F7;font-family:Jua;font-size:17px;color:var(--ink)}.gtm span{font-size:28px}.gtm.on{border-color:var(--sky);box-shadow:0 4px 0 var(--skyD);background:#EEF4FD}
+.gtq{text-align:center;margin:2px 0 6px}.gtqm{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px}.gtqm span{font-size:34px}.gtqm b{color:var(--ink);line-height:1.15}
+.gtst{position:relative;flex:1;min-height:300px;border-radius:22px;overflow:hidden;border:2px solid #D3E3F7;background:linear-gradient(#A9D8FF 0,#E4F4FF 30%,#9EDB8C 30%,#7CC66A 100%);user-select:none;-webkit-user-select:none}
+.gtroad{position:absolute;left:0;right:0;top:30%;bottom:0;background:#8C8F99;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);box-shadow:inset 0 0 0 4px #F7CF48}
+.gtroad::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#F7CF48 0 1.5%,transparent 1.5% 98.5%,#F7CF48 98.5%)}
+.gtline{position:absolute;left:49.2%;width:1.6%;top:30%;bottom:0;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);background:repeating-linear-gradient(#fff 0 26px,transparent 26px 52px);animation:gtl 0.9s linear infinite}
+@keyframes gtl{to{background-position:0 52px}}
+.gtwall{position:absolute;left:50%;top:0;transform-origin:50% 100%;border-radius:14px 14px 4px 4px;background:repeating-linear-gradient(0deg,#C9744A 0 22px,#B4603A 22px 24px),#C9744A;box-shadow:inset 0 0 0 5px #A65530,0 8px 0 #0002;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.gtban{margin:8% 6% 0;padding:4px 12px;background:#FFF8E7;border:3px solid #6B4A2E;border-radius:12px;color:#3B2A25;font-weight:700;line-height:1.1;text-align:center;max-width:88%;word-break:keep-all}
+.gtdoor{position:absolute;left:31%;right:31%;bottom:0;height:52%;background:#FFE680;border-radius:40px 40px 0 0;overflow:hidden;box-shadow:inset 0 0 0 4px #6B4A2E;perspective:300px}
+.gtlight{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;background:radial-gradient(#FFFDF0,#FFE680)}
+.gtdoor i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#8B5A33,#A06A3E);box-shadow:inset 0 0 0 3px #6B4A2E;transition:transform .35s ease-in}
+.gtdoor .gl{left:0;transform-origin:0 50%;border-radius:40px 0 0 0}.gtdoor .gr{right:0;transform-origin:100% 50%;border-radius:0 40px 0 0}
+.gtdoor .gl::after,.gtdoor .gr::after{content:'';position:absolute;top:55%;width:8px;height:8px;border-radius:50%;background:#F7CF48}.gtdoor .gl::after{right:8px}.gtdoor .gr::after{left:8px}
+.gtwall.open .gl{transform:rotateY(-85deg)}.gtwall.open .gr{transform:rotateY(85deg)}.gtwall.open .gtban{background:#DFF5D8;border-color:#57B142}
+.gtwall.hit{animation:gtshk .4s}.gtwall.hit .gtban{background:#FFE1E1;border-color:#E05555}
+@keyframes gtshk{0%,100%{margin-left:0}25%{margin-left:-10px}75%{margin-left:10px}}
+.gtme{position:absolute;left:50%;bottom:3%;height:28%;max-height:150px;transform:translate(-50%,0);transform-origin:50% 100%;z-index:3;animation:gtrun .4s ease-in-out infinite alternate;pointer-events:none}
+.gtme.go{animation:none;transition:transform .75s ease-in,opacity .75s;opacity:.15}.gtme.bump{animation:gtbump .5s}
+@keyframes gtrun{to{bottom:4.5%}}@keyframes gtbump{0%,100%{rotate:0}30%{rotate:-14deg}60%{rotate:10deg}}
+.gtboom{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(0);font-size:44px;color:#E05555;text-shadow:0 3px 0 #fff;z-index:4;pointer-events:none}.gtboom.show{animation:gtbm .8s}
+@keyframes gtbm{0%{transform:translate(-50%,-50%) scale(0)}30%{transform:translate(-50%,-50%) scale(1.2)}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.gth{display:flex;align-items:center;gap:8px;min-height:44px;margin:8px 0;font-size:17px}.gth .en{font-size:19px}
+.gtmic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#E3EEF0;font-size:20px}.gtmic.on{background:#DFF5D8;animation:gtpul 1.2s infinite}
+@keyframes gtpul{0%{box-shadow:0 0 0 0 #7ED36A99}100%{box-shadow:0 0 0 12px #7ED36A00}}
+.tgl{flex:none;position:relative;width:62px;height:34px;border-radius:20px;background:#CFCAC4;transition:background .2s}.tgl::after{content:'';position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:left .2s}.tgl.on{background:#57B142}.tgl.on::after{left:32px}
+.funoff{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:#F3EFFF;margin-top:8px}
 .cvtip{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:#ffffffe8;border-radius:18px;padding:14px 18px;text-align:center;font-size:20px;line-height:1.35;box-shadow:0 4px 0 #D3E3F7;width:max-content;max-width:86%;pointer-events:none}
 .cvtip small{font-size:14px;color:var(--soft);font-family:'Gowun Dodum'}
 .cvtip[hidden]{display:none}
@@ -508,6 +536,7 @@ function uStats(u){
   return {pos:s.pos||{},stars:s.stars||0,level:s.level||1,learned:s.learned||0,mastered:s.mastered||0,best:s.best||0,last:s.last??-1,streak:(s.last??-1)>=t-1?(s.streak||0):0,week:Object.entries(s.xp||{}).filter(([d])=>+d>t-7).reduce((a,[,b])=>a+b,0)};
 }
 let ROSTER=[],F=null,fauth=null,fdb=null,saveT=null;
+let SET={funOff:false};/* 앱 전체 설정(관리자만 바꿈): funOff = 놀이 게임 끄기 */
 const Back={
   async init(){
     if(!USE_FB){seed();ROSTER=DB.users();return}
@@ -597,6 +626,8 @@ const Back={
     await F.updatePassword(fauth.currentUser,fbpw(newPin));
     await F.setDoc(F.doc(fdb,'pins',st.user.id),{pin:String(newPin)});
   },
+  async loadSet(){try{if(!USE_FB){SET=Object.assign({funOff:false},DB.get('settings',{}));return SET}const d=await F.getDoc(F.doc(fdb,'meta','settings'));SET=Object.assign({funOff:false},d.exists()?d.data():{})}catch(e){}return SET},
+  async saveSet(x){const n=Object.assign({},SET,x);if(!USE_FB)DB.set('settings',n);else await F.setDoc(F.doc(fdb,'meta','settings'),n);SET=n},
   async progOf(u){if(!USE_FB)return DB.prog(u.id);const d=await F.getDoc(F.doc(fdb,'progress',u.id));let p={};try{p=JSON.parse(d.data()?.data||'{}')}catch(e){}return Object.assign(blankProg(),p)}
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Back.flush()});
@@ -610,7 +641,7 @@ async function pullProg(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Back.flush();else pullProg()});
 window.addEventListener('pagehide',()=>Back.flush());
 window.addEventListener('focus',()=>pullProg());
-async function refreshRoster(){try{await Back.flush();await Back.roster();if(st.user&&!L&&['rank','me','home','word','sent','review','stage'].includes(st.tab))render()}catch(e){}}
+async function refreshRoster(){try{await Back.flush();await Back.roster();await Back.loadSet();if(st.user&&!L&&['rank','me','home','word','sent','review','stage','game'].includes(st.tab))render()}catch(e){}}
 
 /* ========== 데이터 ========== */
 let DATA,W={},S={},WORD_COURSES=[],SENT_COURSES=[];
@@ -709,7 +740,7 @@ function renderLogin(){
     try{const u=await Back.setupAdmin(a);needSetup=false;toast('관리자 계정을 만들었어요 🎉');await enter(u)}
     catch(x){if(x.code==='auth/email-already-in-use'){needSetup=false;renderLogin();toast('관리자 계정이 이미 있어요. 로그인해 주세요.')}else err('#serr',sf,'만들지 못했어요: '+(x.code||x.message))}};
 }
-async function enter(u){st.user=u;curCh=chOf(u);st.p=Object.assign(blankProg(),await Back.loadProg(u));if(st.p.dailyV!==2){st.p.daily={};st.p.dailyV=2;save()}/* 샘플 3문장 기록은 지우고 Day 1부터 */pickVoice();st.tab='home';try{await Back.roster()}catch(e){}st.user=ROSTER.find(x=>x.id===u.id)||u;curCh=chOf(st.user);if(st.user.ch&&st.user.ch!==curCh){try{await Back.setCh('wordy');st.user=Object.assign({},st.user,{ch:'wordy'})}catch(e){}}render()}
+async function enter(u){st.user=u;curCh=chOf(u);st.p=Object.assign(blankProg(),await Back.loadProg(u));if(st.p.dailyV!==2){st.p.daily={};st.p.dailyV=2;save()}/* 샘플 3문장 기록은 지우고 Day 1부터 */pickVoice();st.tab='home';try{await Back.roster()}catch(e){}await Back.loadSet();st.user=ROSTER.find(x=>x.id===u.id)||u;curCh=chOf(st.user);if(st.user.ch&&st.user.ch!==curCh){try{await Back.setCh('wordy');st.user=Object.assign({},st.user,{ch:'wordy'})}catch(e){}}render()}
 
 /* ========== 공통 틀 ========== */
 function ring(v,max){const r=12,c=2*Math.PI*r,f=Math.min(1,v/max);return `<svg class="ring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${r}" fill="none" stroke="#E3EEF0" stroke-width="5"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${f>=1?'#57B142':'#3D6FCB'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 15 15)"/></svg>`}
@@ -739,7 +770,7 @@ function render(){
   else if(st.tab==='rank')body=rankView();
   else if(st.tab==='me')body=st.admin?adminView():meView();
   $('#app').classList.remove('login');$('#app').innerHTML=topbar()+`<div class="main">${MENU[st.tab]||OLD_MENU[st.tab]||st.tab==='stage'?subHead(st.tab):''}${body}</div>`+nav()+rightPanel();
-  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.admin=false;render();scrollTo(0,0);if(USE_FB&&(st.tab==='rank'||st.tab==='me'))refreshRoster()});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.admin=false;render();scrollTo(0,0);if(USE_FB&&(st.tab==='rank'||st.tab==='me'))refreshRoster();if(st.tab==='game'){const o=SET.funOff;Back.loadSet().then(x=>{if(x.funOff!==o&&st.tab==='game'&&!L)render()})}});
   bind();
 }
 /* ========== 홈(메인) 화면: 학습 메뉴 큰 카드 ========== */
@@ -1534,6 +1565,7 @@ function meView(){
 function adminView(){
   const us=ROSTER;
   on('#back','click',()=>{st.admin=false;render()});
+  on('#funTg','click',async el=>{const off=!SET.funOff;el.disabled=true;try{await Back.saveSet({funOff:off});toast(off?'놀이 게임을 껐어요. 모두에게 안 보여요 🌙':'놀이 게임을 켰어요 🎈');render()}catch(x){el.disabled=false;toast('바꾸지 못했어요: '+(x.code||x.message))}});
   on('#nf','submit',(el,e)=>{e.preventDefault();const n=$('#nn').value.trim(),pw=$('#np').value;
     if(!n||!pw){toast('이름과 비밀번호를 모두 적어 주세요');return}
     if(us.some(u=>u.name===n)){toast('같은 이름이 이미 있어요');return}
@@ -1568,6 +1600,7 @@ function adminView(){
    <label class="lb" for="nn">이름</label><input class="field" id="nn" maxlength="12" autocomplete="off" placeholder="예: 지우">
    <label class="lb" for="np">비밀번호</label><input class="field" id="np" autocomplete="off" placeholder="영문·숫자 모두 돼요 (아이는 숫자 4개가 쉬워요)">
    <button class="btn mint">계정 만들기</button></form>
+  <div class="card" style="margin-top:14px"><div class="row" style="gap:12px"><div class="grow"><div class="t" style="font-size:19px">🎈 놀이 게임 ${SET.funOff?'<span style="color:var(--redD)">꺼짐</span>':'<span style="color:var(--mintD)">켜짐</span>'}</div><div class="muted" style="font-size:14px;line-height:1.5">${SET.funOff?'모든 사람의 게임 화면에서 놀이 게임이 안 보여요.':'모두 놀이 게임(점프 달리기·과일 받기 등 8개)을 할 수 있어요.'}<br>영어 게임은 항상 켜져 있어요.</div></div><button class="tgl ${SET.funOff?'':'on'}" id="funTg" role="switch" aria-checked="${!SET.funOff}" aria-label="놀이 게임 켜기/끄기"></button></div></div>
   <div class="h2" style="margin-top:20px">계정 ${us.length}개</div>
   <div class="ulist">${us.map(u=>{const s=uStats(u);return `<div class="card urow"><div class="row">${avatar(u)}<div class="grow"><div class="t" style="font-size:19px">${esc(u.name)} ${u.admin?'<span class="guess" style="background:#EEE8FF;color:#6A55C8">관리자</span>':''}</div><div class="muted">배운 ${s.learned} · 외운 ${s.mastered} · 🔥${s.streak}일</div></div></div>
    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="minibtn" data-see="${esc(u.id)}">📊 진도 보기</button><button class="minibtn" data-pw="${esc(u.id)}">🔑 비번 바꾸기</button>${u.admin?'':`<button class="minibtn" data-cu="${esc(u.id)}">🐾 캐릭터 해금</button>`}${u.admin?'':`<button class="minibtn danger" data-del="${esc(u.id)}">🗑 삭제</button>`}</div></div>`}).join('')}</div>`;
@@ -1596,7 +1629,7 @@ async function makeShortcut(){
 /* ========== 게임: 카드 짝맞추기 / 풍선 터뜨리기 / 스피드 퀴즈 / 단어 기차 ==========
    출제 단어: '내가 배운 단어'(기본, 배운 단어가 충분할 때) 또는 난이도(기초~고급).
    별: 게임마다 하루 최대 3개(그날 가장 잘한 판 기준). 최고 기록 p.gb, 오늘 받은 별 p.gm{d:날짜,게임:별}. */
-const GAMES={match:['🃏','카드 짝맞추기','단어와 그림·뜻 카드를 뒤집어 짝 찾기','#C9DAF6','#EEF4FD'],balloon:['🎈','풍선 터뜨리기','들리는 단어의 풍선을 톡!','#FFD3C2','#FFF1EA'],speed:['⚡','스피드 퀴즈','30초 동안 몇 개나 맞힐까?','#FFE9A8','#FFF8DB'],train:['🚂','단어 기차','끝 글자로 이어 가는 영어 끝말잇기','#CDEBC4','#F0FAEC'],listen:['🎧','문장 듣고 고르기','들리는 영어 문장을 찾아요','#DCD2FF','#F3EFFF'],bingo:['🎯','단어 빙고','불러 주는 단어를 빙고판에서 톡!','#F9D5E5','#FFF0F6']};
+const GAMES={match:['🃏','카드 짝맞추기','단어와 그림·뜻 카드를 뒤집어 짝 찾기','#C9DAF6','#EEF4FD'],balloon:['🎈','풍선 터뜨리기','들리는 단어의 풍선을 톡!','#FFD3C2','#FFF1EA'],speed:['⚡','스피드 퀴즈','30초 동안 몇 개나 맞힐까?','#FFE9A8','#FFF8DB'],train:['🚂','단어 기차','끝 글자로 이어 가는 영어 끝말잇기','#CDEBC4','#F0FAEC'],listen:['🎧','문장 듣고 고르기','들리는 영어 문장을 찾아요','#DCD2FF','#F3EFFF'],bingo:['🎯','단어 빙고','불러 주는 단어를 빙고판에서 톡!','#F9D5E5','#FFF0F6'],gate:['🚪','발음 관문','소리 내어 읽으면 문이 열려요!','#BFE6F2','#EEFAFD']};
 const gOK=w=>w&&/^[a-z]{3,10}$/.test(w[1])&&w[2];
 function gMean(w){let m=String(w[2]).split('/').slice(0,2).join(', ').replace(/\([^)]*$/,'').trim();return m||w[2]}
 const gPic=w=>w[9]||'';
@@ -1630,9 +1663,9 @@ function gameView(){
   ${n<8?`<p class="muted" style="font-size:13px;margin:0 0 6px">단어를 8개 넘게 배우면 '내가 배운 단어'로 복습 게임을 할 수 있어요.</p>`:''}
   <div class="ggrid">${Object.entries(GAMES).map(([k,g])=>card(k,g)).join('')}</div>
   <div class="row" style="gap:8px;margin-top:16px;align-items:center"><span class="t" style="font-size:15px;white-space:nowrap">🚂 기차 방법</span><div class="seg grow"><button class="${tm?'':'on'}" data-gtm="pick">🧩 단어블럭</button><button class="${tm?'on':''}" data-gtm="type">⌨️ 직접 쓰기</button></div></div>
-  <p class="muted" style="font-size:13px;text-align:center;margin-top:10px">🔊 소리가 나와요. 풍선·문장 듣기·빙고는 소리를 켜고 해 주세요</p>
+  <p class="muted" style="font-size:13px;text-align:center;margin-top:10px">🔊 소리가 나와요. 풍선·문장 듣기·빙고는 소리를 켜고 해 주세요<br>🎤 발음 관문은 마이크로 내 목소리를 들어요 (크롬, 인터넷 필요)</p>
   <div class="gsec"><span class="t">🎈 놀이 게임</span><span class="muted">공부는 쉬고 신나게! (별은 없어요)</span></div>
-  <div class="ggrid">${Object.entries(FUN).map(([k,g])=>card(k,g,1)).join('')}</div>`;
+  ${SET.funOff?`<div class="funoff">${bear('normal',64)}<div class="grow"><div class="t" style="font-size:18px">놀이 게임은 지금 쉬는 중이에요 🌙</div><div class="muted" style="font-size:14px">${st.user.admin?'관리자 화면(나 → 관리자 화면)에서 다시 켤 수 있어요':'영어 게임은 계속 할 수 있어요!'}</div></div></div>`:`<div class="ggrid">${Object.entries(FUN).map(([k,g])=>card(k,g,1)).join('')}</div>`}`;
 }
 
 /* 공통 틀 */
@@ -1651,7 +1684,7 @@ function gFinish(id,sn,score,title,lines){const r=gReward(id,sn,score);GX=null;
   $('#lb').innerHTML=`<div class="done">${bear(sn===3?'wow':'happy',130)}<h2>${title}</h2><div class="t" style="font-size:34px;color:#E6A700">${gStars(sn)}</div><div class="muted" style="font-size:16px;margin:6px 0 14px">${lines}${r.best?'<br>🏅 나의 최고 기록이에요!':''}${r.add?`<br>⭐ 별 ${r.add}개를 받았어요! (모은 별 ${st.p.stars}개)`:'<br>오늘 이 게임 별은 이미 받았어요. 더 잘하면 별이 늘어요!'}</div>
   <button class="btn" id="gagain">한 판 더!</button><button class="btn ghost" id="fin" style="margin-top:12px">게임 목록으로</button></div>`;
   if(sn>=2)confetti();$('#fin').onclick=gClose;$('#gagain').onclick=()=>openGame(id)}
-function openGame(id){stopAud();if(FUN[id]&&!funOpen(id)){toast(`별 ${FUN[id][6]}개를 모으면 열려요 ⭐ (지금 ${st.p.stars||0}개)`);return}({match:gMatch,balloon:gBalloon,speed:gSpeed,train:gTrain,listen:gListen,bingo:gBingo,run:fRun,catch:fCatch,stack:fStack,mole:fMole,m3:fM3,fly:fFly,num:fNum,deco:fDeco})[id]()}
+function openGame(id){stopAud();if(FUN[id]&&SET.funOff){toast('놀이 게임은 지금 쉬는 중이에요 🌙');return}if(FUN[id]&&!funOpen(id)){toast(`별 ${FUN[id][6]}개를 모으면 열려요 ⭐ (지금 ${st.p.stars||0}개)`);return}({match:gMatch,balloon:gBalloon,speed:gSpeed,train:gTrain,listen:gListen,bingo:gBingo,gate:gGate,run:fRun,catch:fCatch,stack:fStack,mole:fMole,m3:fM3,fly:fFly,num:fNum,deco:fDeco})[id]()}
 
 /* ---------- 1. 카드 짝맞추기 ---------- */
 function gMatch(){gShell('match');const P=6,ws=gPick(P),chars=[...myChars()];
@@ -1775,6 +1808,102 @@ function gBingo(){gShell('bingo');const N=4,CALLS=18,SEC=9,board=gPick(N*N),deco
       else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}});
     $('#bno').onclick=()=>{if(busy||ci<0)return;const w=calls[ci];if(board.includes(w)){const b=$('#bno');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');msg('판 어딘가에 있어요! 다시 찾아봐요 👀')}else{busy=true;clk.pause();msg(`맞아요! <b class="en">${esc(w[1])}</b>(${esc(gMean(w))})는 판에 없어요 👍`);setTimeout(call,1100)}}};
   gCount(()=>{draw();GX={pause(){clk.pause()},resume(){if(!busy)clk.run()},stop(){clk.stop()}};call()},'불러 주는 단어를 빙고판에서 찾아요!')}
+
+/* ---------- 7. 발음 관문 (말해서 문 열기) ----------
+   벽(카드)이 다가오고, 적힌 영어를 소리 내어 정확히 읽으면 문이 열려 내 캐릭터가 통과한다. 60초 동안 통과한 수가 점수.
+   브라우저 음성 인식(안드로이드 크롬 기준, 인터넷 필요). 안 되는 기기면 안내만 보여 줌. */
+const GATE_SEC=60;
+const GATE_HOMO=[['to','two','too'],['for','four'],['ate','eight'],['eye','i'],['see','sea'],['son','sun'],['right','write'],['hear','here'],['meet','meat'],['flower','flour'],['be','bee'],['blue','blew'],['by','buy','bye'],['night','knight'],['know','no'],['read','red'],['sail','sale'],['tail','tale'],['week','weak'],['wear','where'],['pair','pear'],['hole','whole'],['mail','male'],['road','rode'],['dear','deer'],['hour','our'],['there','their'],['one','won'],['new','knew'],['hi','high'],['ant','aunt'],['plain','plane'],['piece','peace'],['wood','would'],['which','witch'],['not','knot'],['sell','cell'],['flew','flu'],['bear','bare'],['wait','weight'],['way','weigh'],['made','maid'],['rain','reign'],['ok','okay']];
+const GATE_EQ={};GATE_HOMO.forEach(g=>g.forEach(w=>GATE_EQ[w]=g));
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const gWords=s=>plain(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\b(\d+)\b/g,(m,n)=>NUMW[+n]||m).replace(/'/g,'').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);
+const gSame=(a,b)=>a===b||(GATE_EQ[a]&&GATE_EQ[a].includes(b))||b===a+'s'||b===a+'es'||a===b+'s'||a===b+'es';
+/* 들린 말(후보 여러 개) 중 하나라도 맞으면 통과. 단어 = 그 단어가 들어 있으면, 문장 = 단어 80% 이상 */
+function gHeardOK(target,alts){const want=gWords(target);if(!want.length)return false;
+  for(const a of alts){const got=gWords(a);
+    if(want.length===1){if(got.some(g=>gSame(want[0],g))||got.join('')===want[0])return true;continue}
+    const hit=want.filter(w=>got.some(g=>gSame(w,g))).length;if(hit/want.length>=.8)return true}
+  return false}
+/* 마이크: 계속 듣고, 끊기면 다시 켬 */
+function gMic(onHeard,onState){const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,want=false,t=null,fails=0;
+  const spawn=()=>{t=null;if(!want||rec)return;let r;try{r=new SRC()}catch(e){onState('none');return}rec=r;
+    r.lang='en-US';r.continuous=true;r.interimResults=true;r.maxAlternatives=5;
+    r.onstart=()=>{if(rec===r)onState('on')};
+    r.onresult=e=>{if(rec!==r)return;fails=0;const alts=[];for(let i=e.resultIndex;i<e.results.length;i++)for(let j=0;j<e.results[i].length;j++)alts.push(e.results[i][j].transcript);if(alts.length)onHeard(alts)};
+    r.onerror=e=>{if(rec!==r)return;const x=e.error;if(x==='not-allowed'||x==='service-not-allowed'){want=false;onState('denied')}else if(x==='audio-capture'){want=false;onState('nomic')}else if(x==='network'){if(++fails>=3){want=false;onState('network')}}};
+    r.onend=()=>{if(rec!==r)return;rec=null;if(want){onState('wait');t=setTimeout(spawn,fails?900:100)}};
+    try{r.start()}catch(e){rec=null;t=setTimeout(spawn,500)}};
+  return {start(){want=true;if(!rec&&!t)spawn()},stop(){want=false;clearTimeout(t);t=null;if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}}}}
+/* 출제: 짧은 것부터 조금씩 길게 */
+function gBuckets(items,len,cuts){const out=[];let lo=-1;cuts.forEach(([hi,n])=>{out.push(...shuffle(items.filter(x=>{const L=len(x);return L>lo&&L<=hi})).slice(0,n));lo=hi});return out}
+function gateDeck(mode){
+  const wd=()=>{let pool=gPool().filter(gOK);if(pool.length<24)pool=pool.concat(gLevel(0).filter(w=>!pool.includes(w)));
+    return gBuckets(pool,w=>w[1].length,[[4,8],[6,10],[99,40]]).map(w=>({en:w[1],ko:gMean(w),pic:gPic(w)}))};
+  const sd=()=>{const s1=STG1_S.map(n=>S['s'+String(n).padStart(4,'0')]).filter(Boolean),ids=new Set(s1.map(x=>x[0]));
+    const more=DATA.sentences.filter(x=>x[5]<=1&&!ids.has(x[0])&&gWords(x[1]).length<=6&&!/[0-9]/.test(x[1]));
+    const all=s1.concat(more).filter(x=>gWords(x[1]).length>=2);
+    return gBuckets(all,x=>gWords(x[1]).length,[[3,5],[4,6],[6,40]]).map(x=>({en:x[1],ko:x[2],pic:'',s:1}))};
+  if(mode==='word')return wd();if(mode==='sent')return sd();
+  const a=wd(),b=sd(),out=a.splice(0,5);while(a.length||b.length){if(b.length)out.push(b.shift());if(a.length)out.push(a.shift())}return out}
+function gGate(){gShell('gate');const SRC=window.SpeechRecognition||window.webkitSpeechRecognition,p=st.p,me=curCh;
+  const say=h=>`<div class="gcd">${bear('sad',100)}<div class="t" style="font-size:20px">${h}</div><button class="btn" id="fin" style="max-width:320px;margin-top:14px">게임 목록으로</button></div>`;
+  const fail=k=>{const m={none:'이 기기(브라우저)에서는 음성 인식이 안 돼요 😢<br><span class="muted" style="font-size:16px">안드로이드 폰의 <b>크롬(Chrome)</b>에서 해 주세요.</span>',
+    denied:'마이크를 쓸 수 없어요 🎤<br><span class="muted" style="font-size:15px;line-height:1.6">크롬 주소창 왼쪽 아이콘(⚙️ 또는 🔒)을 누르고<br><b>권한 → 마이크 → 허용</b>으로 바꾼 뒤 다시 해 주세요.<br>(바로가기 앱이면: 폰 설정 → 앱 → 크롬 → 권한 → 마이크)</span>',
+    nomic:'마이크를 찾지 못했어요 🎤<br><span class="muted" style="font-size:16px">다른 앱이 마이크를 쓰고 있는지 확인해 주세요.</span>',
+    network:'음성 인식에 인터넷이 필요해요 📶<br><span class="muted" style="font-size:16px">와이파이나 데이터를 켜고 다시 해 주세요.</span>'}[k];
+    GX&&GX.stop&&GX.stop();GX=null;$('#lb').innerHTML=say(m);$('#fin').onclick=gClose};
+  if(!SRC){fail('none');return}
+  const md=p.ggate||'word';
+  $('#lb').innerHTML=`<div class="gcd"><div class="gtintro"><img src="img/${me}.webp" alt=""><span>🚪</span></div>
+    <div class="t" style="font-size:21px;line-height:1.35">벽에 적힌 영어를 <b style="color:var(--skyD)">소리 내어</b> 읽어요!</div>
+    <div class="muted" style="font-size:15px;line-height:1.55">정확히 말하면 문이 열리고 ${esc(CH[me][1])}${josa(CH[me][1],'이','가')} 쏙 통과해요.<br>${GATE_SEC}초 동안 관문을 몇 개나 지날까요?</div>
+    <div class="gtmodes">${[['word','🔤','단어'],['sent','💬','짧은 문장'],['mix','🔀','섞어서']].map(([k,i,n])=>`<button class="gtm ${md===k?'on':''}" data-gtm2="${k}"><span>${i}</span>${n}</button>`).join('')}</div>
+    <div class="muted" style="font-size:13px;line-height:1.5">🎤 처음엔 <b>마이크 허용</b> 창이 떠요 → <b>허용</b>을 눌러 주세요<br>조용한 곳에서 또박또박 말하면 잘 들려요 · 인터넷이 필요해요</div></div>`;
+  document.querySelectorAll('[data-gtm2]').forEach(b=>b.onclick=()=>{p.ggate=b.dataset.gtm2;save();run(p.ggate)});
+  function run(mode){
+    let deck=gateDeck(mode),di=-1,cur=null,z=0,T=6,passed=0,busy=true,over=false,started=false,lastHeard='',geo=null,micOn=false;
+    const mic=gMic(alts=>{if(over)return;const h=alts[0].trim();if(h&&h!==lastHeard){lastHeard=h;const e=$('#gth');if(e)e.innerHTML=`👂 <span class="en">${esc(h)}</span>`}
+        if(!busy&&cur&&gHeardOK(cur.en,alts))pass()},
+      s=>{if(over)return;micOn=s==='on';if(s==='on'){const m=$('#gtmic');m&&m.classList.add('on');if(!started){started=true;begin()}}
+        else if(s==='wait'){const m=$('#gtmic');m&&m.classList.remove('on')}
+        else if(s==='denied'||s==='nomic'||s==='network'||s==='none'){over=true;clk.stop();loop.stop();fail(s)}});
+    const clk=gClock(GATE_SEC,v=>{const b=$('#gtb');if(b){b.style.width=v/GATE_SEC*100+'%';b.classList.toggle('low',v<=10)}hud()},()=>end());
+    const hud=()=>gHud(`⏱ ${Math.ceil(clk.v)} · 🚪 ${passed}`);
+    const loop=gLoop(dt=>{if(busy||over)return;z=Math.min(1,z+dt/T);place();if(z>=1)crash()});
+    $('#lb').innerHTML=`<div class="gcd">${bear('go',100)}<div class="t" style="font-size:20px">🎤 마이크를 켜는 중이에요...</div><div class="muted" style="font-size:15px">허용 창이 뜨면 <b>허용</b>을 눌러 주세요</div></div>`;
+    GX={pause(){},resume(){},stop(){over=true;mic.stop()}};mic.start();
+    function begin(){gCount(()=>{draw();GX={pause(){loop.pause();clk.pause();mic.stop()},resume(){if(over)return;mic.start();clk.run();loop.start()},stop(){over=true;loop.stop();clk.stop();mic.stop()}};next();clk.run();loop.start()},'적힌 영어를 크게 읽어요! 🎤');
+      const g0=GX;GX={pause(){g0.pause()},resume(){g0.resume()},stop(){over=true;g0.stop();mic.stop()}}}
+    function draw(){$('#lb').innerHTML=`<div class="rbtimer"><div class="tb"><i id="gtb"></i></div></div>
+      <div class="gtq"><div class="gtqm"><span id="gtpic"></span><b class="en" id="gten"></b></div><div class="muted" id="gtko"></div></div>
+      <div class="gtst" id="gtst"><div class="gtroad"></div><div class="gtline"></div>
+        <div class="gtwall" id="gtw"><div class="gtban en" id="gtwt"></div><div class="gtdoor"><div class="gtlight">✨</div><i class="gl"></i><i class="gr"></i></div></div>
+        <img class="gtme" id="gtme" src="img/${me}.webp" alt=""><div class="gtboom t" id="gtboom">쿵!</div></div>
+      <div class="gth"><span class="gtmic ${micOn?'on':''}" id="gtmic">🎤</span><span id="gth" class="grow">말해 보세요!</span></div>
+      <div class="row" style="gap:10px"><button class="btn ghost" id="gtsay" style="flex:1;padding:12px">🔊 들어 보기</button><button class="btn ghost" id="gtskip" style="flex:1;padding:12px">⏭ 넘기기</button></div>`;
+      const s=$('#gtst');geo={W:s.clientWidth,H:s.clientHeight};geo.hz=geo.H*.3;geo.ny=geo.H*.86;
+      const wall=$('#gtw'),ww=Math.min(geo.W*.84,330);wall.style.width=ww+'px';wall.style.height=ww*.78+'px';geo.wh=ww*.78;
+      $('#gtsay').onclick=()=>{if(busy||over)return;mic.stop();ttsOne(cur.en,null,cur.s?false:true,()=>{if(!over)mic.start()})};
+      $('#gtskip').onclick=()=>{if(busy||over)return;busy=true;const e=$('#gth');if(e)e.innerHTML=`넘겼어요 · <b class="en">${esc(cur.en)}</b>`;setTimeout(next,500)}}
+    function place(){const s=1/(1+4*(1-z)),y=geo.hz+(geo.ny-geo.hz)*s,w=$('#gtw');if(w){w.style.transform=`translate(-50%,${y-geo.wh}px) scale(${s})`;w.style.opacity=Math.min(1,z*6+.2)}}
+    function next(){if(over)return;di++;if(di>=deck.length){deck=gateDeck(mode);di=0}cur=deck[di];z=0;lastHeard='';
+      const n=cur.s?gWords(cur.en).length:cur.en.length;T=(cur.s?3.6+n*1.15:5+n*.2)*Math.max(.7,1-passed*.025);
+      const w=$('#gtw'),me2=$('#gtme');w.classList.remove('open','hit');me2.classList.remove('go','bump');me2.style.transform='';
+      const L=cur.en.length;$('#gtwt').textContent=cur.en;$('#gtwt').style.fontSize=(cur.s?(L>22?20:L>14?24:28):(L>8?34:L>5?40:46))+'px';
+      $('#gten').textContent=cur.en;$('#gten').style.fontSize=(cur.s?(L>24?22:L>16?25:28):34)+'px';$('#gtpic').textContent=cur.pic||'';$('#gtko').textContent=cur.ko||'';
+      const e=$('#gth');if(e)e.textContent='말해 보세요!';place();busy=false}
+    function pass(){busy=true;passed++;hud();const w=$('#gtw'),m=$('#gtme');w.classList.add('open');
+      const s=1/(1+4*(1-z)),y=geo.hz+(geo.ny-geo.hz)*s,mb=geo.H*.97;
+      setTimeout(()=>{if(over)return;m.classList.add('go');m.style.transform=`translate(-50%,${y-mb}px) scale(${Math.max(.15,s*.55)})`},180);
+      const e=$('#gth');if(e)e.innerHTML=`👏 <b class="en">${esc(cur.en)}</b> 통과!`;setTimeout(next,1050)}
+    function crash(){busy=true;const w=$('#gtw'),m=$('#gtme'),b=$('#gtboom');w.classList.add('hit');m.classList.add('bump');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');
+      const e=$('#gth');if(e)e.innerHTML=`쿵! 이렇게 읽어요 → <b class="en">${esc(cur.en)}</b>`;mic.stop();
+      ttsOne(cur.en,null,false,()=>{if(over)return;mic.start();setTimeout(next,250)})}
+    function end(){if(over)return;over=true;busy=true;loop.stop();mic.stop();
+      const [a,b2]=mode==='sent'?[6,3]:mode==='mix'?[8,4]:[10,5],sn=passed>=a?3:passed>=b2?2:1;
+      setTimeout(()=>gFinish('gate',sn,passed,'시간 끝! ⏰',`${GATE_SEC}초 동안 관문을 <b>${passed}개</b> 통과했어요`),400)}
+  }
+}
 
 /* ========== 놀이 게임 (공부 아님): 별은 안 주고 최고 기록만 ==========
    FUN_LOCK=true 로 바꾸면 '모은 별'이 FUN[k][6]개 이상일 때만 열린다(별을 쓰지는 않음).
