@@ -107,7 +107,8 @@ input{font:inherit;font-size:17px}
 .mword{display:flex;flex-direction:column;align-items:center}.mword .en{font-size:56px;line-height:1.1}.mword small{color:var(--soft)}
 .phq{flex-direction:column;justify-content:center}
 .blank{display:inline-block;min-width:.8em;color:var(--sky);border-bottom:4px solid var(--sky);margin:0 2px}
-.opts.g1 .opt{text-align:center;font-size:24px}.opts.g2{grid-template-columns:1fr 1fr}.opts.g3{grid-template-columns:repeat(3,1fr)}.opts.g5{grid-template-columns:repeat(5,1fr)}
+.opts.g1 .opt{text-align:center;font-size:24px}.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mgrid>div{display:grid;gap:10px}.mcard{min-height:62px;border-radius:18px;border:3px solid var(--line);background:#fff;box-shadow:0 4px 0 var(--line);font-size:36px;color:var(--pinkD)}.mcard.lo{color:var(--mintD)}.mcard.sel{border-color:var(--sky);background:#EAF6FF}.mcard.ok{border-color:var(--mint);background:#E6FAF1;color:#9BC9A8;box-shadow:none}.mcard.no{border-color:var(--red);background:#FFECEE}
+.opts.g2{grid-template-columns:1fr 1fr}.opts.g3{grid-template-columns:repeat(3,1fr)}.opts.g5{grid-template-columns:repeat(5,1fr)}
 .opts.g2 .opt,.opts.g3 .opt,.opts.g5 .opt{text-align:center;font-size:30px;padding:10px 4px;min-height:72px}
 .tile.big{font-size:30px;min-width:52px;min-height:58px}
 @keyframes bob{50%{transform:translateY(-6px)}}
@@ -1361,7 +1362,9 @@ function phBuild(){
       if(j%2===0)q.push({k:'lw',it,opts:phOpts(it.w,similar(it.w,other).slice(0,3).concat(its.map(x=>x.w)),4,x=>x.toLowerCase())});
     });
   }
-  PL.q=shuffle(q);PL.qi=0;
+  PL.q=shuffle(q);
+  if(its[0].t==='L')PL.q.push({k:'mt',it:its[0],ls:its.map(x=>x.l)}); // 마지막: 대문자·소문자 짝맞추기
+  PL.qi=0;
 }
 function phAsk(x){ // 문제의 소리
   const it=x.it;
@@ -1377,6 +1380,7 @@ function phQuiz(){
   phBar();phStop();
   if(PL.qi>=PL.q.length)return phEnd();
   const x=PL.q[PL.qi],it=x.it;PL.sel=null;PL.built=[];
+  if(x.k==='mt')return phMatch(x);
   const spk=`<button class="spk" id="qs" style="width:84px;height:84px;font-size:40px;border-radius:24px">🔊</button>`;
   let title='',prompt='',opts='';
   const optBtns=(arr,f,cls='g1')=>`<div class="opts ${cls}">${arr.map((o,i)=>`<button class="opt en ${cls?'big':''}" data-o="${i}">${f(o)}</button>`).join('')}</div>`;
@@ -1402,6 +1406,20 @@ function phQuiz(){
   if(x.k==='bd')phTilesDraw(x);
   $('#chk').onclick=()=>phCheck(x);
 }
+function phMatch(x){
+  const up=shuffle(x.ls),lo=shuffle(x.ls),got=new Set();let pick=null,miss=new Set();
+  $('#lb').innerHTML=`<div style="flex:1"><div class="q-title">대문자와 소문자 짝을 찾아요!</div><div class="muted" style="margin:-8px 0 14px">왼쪽 큰 글자를 누르고, 짝인 오른쪽 작은 글자를 눌러요</div>
+  <div class="mgrid"><div>${up.map(l=>`<button class="mcard en" data-mu="${l}">${l.toUpperCase()}</button>`).join('')}</div><div>${lo.map(l=>`<button class="mcard en lo" data-ml="${l}">${l}</button>`).join('')}</div></div></div><div class="lfoot" id="lf"></div>`;
+  const U=l=>document.querySelector(`[data-mu="${l}"]`),Lo=l=>document.querySelector(`[data-ml="${l}"]`);
+  document.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{const l=b.dataset.mu;if(got.has(l))return;document.querySelectorAll('[data-mu]').forEach(e=>e.classList.remove('sel'));b.classList.add('sel');pick=l;phStop();phName(l)});
+  document.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{const l=b.dataset.ml;if(got.has(l))return;
+    if(!pick){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);toast('먼저 왼쪽 큰 글자를 골라요');return}
+    if(l===pick){got.add(l);[U(l),b].forEach(e=>{e.classList.remove('sel');e.classList.add('ok','pop')});phStop();phName(l);pick=null;
+      if(got.size===x.ls.length){PL.total+=x.ls.length;PL.correct+=x.ls.length-miss.size;
+        setTimeout(()=>{$('#lf').innerHTML=`<div class="fb ${miss.size?'bad':'good'}"><h3>${miss.size?'💗 다 찾았어요! 조금 헷갈렸지만 잘했어요':'⭐ '+pick_(PRAISE)}</h3><p class="en" style="font-size:22px">${x.ls.map(l=>l.toUpperCase()+l).join('  ')}</p><button class="btn ${miss.size?'red':'mint'}" id="cont">계속하기</button></div>`;$('#cont').onclick=()=>{PL.qi++;phQuiz()}},500)}}
+    else{miss.add(pick);PL.wrong.add(pick);b.classList.add('no','shake');setTimeout(()=>b.classList.remove('no','shake'),450)}});
+}
+const pick_=pick;
 function phTilesDraw(x){
   $('#ans').innerHTML=PL.built.map((k,j)=>`<button class="tile en big" data-b="${j}">${esc(x.tiles[k])}</button>`).join('');
   $('#pool').innerHTML=x.tiles.map((t,k)=>`<button class="tile en big ${PL.built.includes(k)?'used':''}" data-p="${k}">${esc(t)}</button>`).join('');
