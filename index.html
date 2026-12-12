@@ -1887,7 +1887,7 @@ function gGate(){gShell('gate');const SRC=window.SpeechRecognition||window.webki
       $('#gtskip').onclick=()=>{if(busy||over)return;busy=true;const e=$('#gth');if(e)e.innerHTML=`넘겼어요 · <b class="en">${esc(cur.en)}</b>`;setTimeout(next,500)}}
     function place(){const s=1/(1+1.3*(1-z)),y=geo.hz+(geo.ny-geo.hz)*s,w=$('#gtw');if(w){w.style.transform=`translate(-50%,${y-geo.wh}px) scale(${s})`;w.style.opacity=Math.min(1,z*8+.4)}}
     function next(){if(over)return;di++;if(di>=deck.length){deck=gateDeck(mode);di=0}cur=deck[di];z=0;lastHeard='';
-      const n=cur.s?gWords(cur.en).length:cur.en.length;T=(cur.s?3.6+n*1.15:5+n*.2)*Math.max(.7,1-passed*.025);
+      const n=cur.s?gWords(cur.en).length:cur.en.length;T=(cur.s?7+n*2:10+n*.35)*Math.max(.8,1-passed*.02);/* 성은님 요청: 천천히 다가오게 */
       const w=$('#gtw'),me2=$('#gtme');w.classList.remove('open','hit');me2.classList.remove('go','bump');me2.style.transform='';
       const L=cur.en.length;$('#gtwt').textContent=cur.en;$('#gtwt').style.fontSize=(cur.s?(L>22?28:L>14?34:40):(L>8?48:L>5?58:68))+'px';
       $('#gten').textContent=cur.en;$('#gten').style.fontSize=(cur.s?(L>24?22:L>16?25:28):34)+'px';$('#gtpic').textContent=cur.pic||'';$('#gtko').textContent=cur.ko||'';
