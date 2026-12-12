@@ -124,6 +124,22 @@ input{font:inherit;font-size:17px}
 @keyframes conf{to{transform:translateY(110vh) rotate(720deg)}}
 .pop{animation:pop .35s ease-out both}
 .shake{animation:shake .4s}
+.sbq{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sbko{font-size:21px;line-height:1.4;flex:1}
+.sbtt{font-size:15px;color:var(--muted,#8a8a8a);text-align:center;margin:8px 0 4px}
+.sbline{display:flex;flex-wrap:wrap;gap:7px;align-items:flex-end;min-height:60px;padding:10px 6px;border-radius:18px;background:#FFF9EF;border:2px dashed #F1D6A8;margin-bottom:14px;transition:background .2s}
+.sbline.good{background:#E6FAF1;border:2px solid var(--mint)}.sbline.shown{background:#FFF4D9;border:2px solid #FFD45E}
+.sbs{display:inline-flex;align-items:center;min-height:42px;border-bottom:3px solid #E8CFA4;padding:0 4px}
+.sbs.nx{border-bottom-color:var(--sky);animation:sbblink 1s infinite}
+.sbs.on{border-bottom:0;padding:6px 11px;border-radius:12px;background:#fff;box-shadow:0 3px 0 #F1D6A8;font-size:19px;font-weight:600;animation:sbpop .2s}
+@keyframes sbpop{from{transform:scale(.6);opacity:.3}}
+.sbend{font-size:22px;font-weight:600;padding-bottom:6px}
+@keyframes sbblink{50%{border-bottom-color:transparent}}
+.sbpool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sbt{font-size:20px;min-height:50px;padding:10px 15px}
+.sbt.used{background:#EFE7DA;color:transparent;box-shadow:none;pointer-events:none}
+.sbt.hint{border-color:#FFC83D;background:#FFF6D6;box-shadow:0 3px 0 #FFC83D;animation:sbhint .5s 3}
+@keyframes sbhint{50%{transform:scale(1.12)}}
 .sheet-bg{position:fixed;inset:0;background:#3B2A2566;z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:440px;background:#fff;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:rise .25s ease-out;max-height:88vh;overflow:auto}
 .modal-bg{position:fixed;inset:0;background:#3B2A2577;z-index:30;display:grid;place-items:center;padding:20px}
@@ -1760,7 +1776,7 @@ async function makeShortcut(){
 /* ========== 게임: 카드 짝맞추기 / 풍선 터뜨리기 / 스피드 퀴즈 / 단어 기차 ==========
    출제 단어: '내가 배운 단어'(기본, 배운 단어가 충분할 때) 또는 난이도(기초~고급).
    별: 게임마다 하루 최대 3개(그날 가장 잘한 판 기준). 최고 기록 p.gb, 오늘 받은 별 p.gm{d:날짜,게임:별}. */
-const GAMES={match:['🃏','카드 짝맞추기','단어와 그림·뜻 카드를 뒤집어 짝 찾기','#C9DAF6','#EEF4FD'],balloon:['🎈','풍선 터뜨리기','들리는 단어의 풍선을 톡!','#FFD3C2','#FFF1EA'],speed:['⚡','스피드 퀴즈','30초 동안 몇 개나 맞힐까?','#FFE9A8','#FFF8DB'],train:['🚂','단어 기차','끝 글자로 이어 가는 영어 끝말잇기','#CDEBC4','#F0FAEC'],listen:['🎧','문장 듣고 고르기','들리는 영어 문장을 찾아요','#DCD2FF','#F3EFFF'],bingo:['🎯','단어 빙고','불러 주는 단어를 빙고판에서 톡!','#F9D5E5','#FFF0F6'],gate:['🚪','발음 챌린지','소리 내어 읽으면 문이 열려요!','#BFE6F2','#EEFAFD']};
+const GAMES={match:['🃏','카드 짝맞추기','단어와 그림·뜻 카드를 뒤집어 짝 찾기','#C9DAF6','#EEF4FD'],balloon:['🎈','풍선 터뜨리기','들리는 단어의 풍선을 톡!','#FFD3C2','#FFF1EA'],speed:['⚡','스피드 퀴즈','30초 동안 몇 개나 맞힐까?','#FFE9A8','#FFF8DB'],train:['🚂','단어 기차','끝 글자로 이어 가는 영어 끝말잇기','#CDEBC4','#F0FAEC'],listen:['🎧','문장 듣고 고르기','들리는 영어 문장을 찾아요','#DCD2FF','#F3EFFF'],bingo:['🎯','단어 빙고','불러 주는 단어를 빙고판에서 톡!','#F9D5E5','#FFF0F6'],gate:['🚪','발음 챌린지','소리 내어 읽으면 문이 열려요!','#BFE6F2','#EEFAFD'],build:['🏗️','문장 조립','한글 뜻에 맞게 영어 블록을 차례로!','#FFDDB0','#FFF5E6']};
 const gOK=w=>w&&/^[a-z]{3,10}$/.test(w[1])&&w[2];
 function gMean(w){let m=String(w[2]).split('/').slice(0,2).join(', ').replace(/\([^)]*$/,'').trim();return m||w[2]}
 const gPic=w=>w[9]||'';
@@ -1815,7 +1831,7 @@ function gFinish(id,sn,score,title,lines){const r=gReward(id,sn,score);GX=null;
   $('#lb').innerHTML=`<div class="done">${bear(sn===3?'wow':'happy',130)}<h2>${title}</h2><div class="t" style="font-size:34px;color:#E6A700">${gStars(sn)}</div><div class="muted" style="font-size:16px;margin:6px 0 14px">${lines}${r.best?'<br>🏅 나의 최고 기록이에요!':''}${r.add?`<br>⭐ 별 ${r.add}개를 받았어요! (모은 별 ${st.p.stars}개)`:'<br>오늘 이 게임 별은 이미 받았어요. 더 잘하면 별이 늘어요!'}</div>
   <button class="btn" id="gagain">한 판 더!</button><button class="btn ghost" id="fin" style="margin-top:12px">게임 목록으로</button></div>`;
   if(sn>=2)confetti();$('#fin').onclick=gClose;$('#gagain').onclick=()=>openGame(id)}
-function openGame(id){stopAud();if(FUN[id]&&SET.funOff){toast('놀이 게임은 지금 쉬는 중이에요 🌙');return}if(FUN[id]&&!funOpen(id)){toast(`별 ${FUN[id][6]}개를 모으면 열려요 ⭐ (지금 ${st.p.stars||0}개)`);return}({match:gMatch,balloon:gBalloon,speed:gSpeed,train:gTrain,listen:gListen,bingo:gBingo,gate:gGate,run:fRun,catch:fCatch,stack:fStack,mole:fMole,m3:fM3,fly:fFly,num:fNum,deco:fDeco})[id]()}
+function openGame(id){stopAud();if(FUN[id]&&SET.funOff){toast('놀이 게임은 지금 쉬는 중이에요 🌙');return}if(FUN[id]&&!funOpen(id)){toast(`별 ${FUN[id][6]}개를 모으면 열려요 ⭐ (지금 ${st.p.stars||0}개)`);return}({match:gMatch,balloon:gBalloon,speed:gSpeed,train:gTrain,listen:gListen,bingo:gBingo,gate:gGate,build:gBuild,run:fRun,catch:fCatch,stack:fStack,mole:fMole,m3:fM3,fly:fFly,num:fNum,deco:fDeco})[id]()}
 
 /* ---------- 1. 카드 짝맞추기 ---------- */
 function gMatch(){gShell('match');const P=6,ws=gPick(P),chars=[...myChars()];
@@ -1939,6 +1955,59 @@ function gBingo(){gShell('bingo');const N=4,CALLS=18,SEC=9,board=gPick(N*N),deco
       else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}});
     $('#bno').onclick=()=>{if(busy||ci<0)return;const w=calls[ci];if(board.includes(w)){const b=$('#bno');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');msg('판 어딘가에 있어요! 다시 찾아봐요 👀')}else{busy=true;clk.pause();msg(`맞아요! <b class="en">${esc(w[1])}</b>(${esc(gMean(w))})는 판에 없어요 👍`);setTimeout(call,1100)}}};
   gCount(()=>{draw();GX={pause(){clk.pause()},resume(){if(!busy)clk.run()},stop(){clk.stop()}};call()},'불러 주는 단어를 빙고판에서 찾아요!')}
+
+/* ---------- 8. 문장 조립 (한글 뜻 → 영어 블록을 순서대로) ----------
+   위에 한국어 문장, 아래에 섞인 영어 블록. 맞는 순서대로 누르면 한 칸씩 채워짐(틀리면 흔들림).
+   한 판 5문장, 짧은 것부터. 3번째 문장부터 가짜 블록 1~2개 섞임. 같은 자리에서 2번 틀리면 다음 블록이 반짝(힌트). */
+const SB_N=5;
+function sbTok(en){const t=plain(en).trim().split(/\s+/).filter(Boolean);let end='';const m=t.length&&t[t.length-1].match(/^(.*?)([.!?]+)$/);if(m&&m[1]){t[t.length-1]=m[1];end=m[2]}return {t,end}}
+function sbDeck(){const src=gSrc(),nS=x=>({en:x[1],ko:x[2],src:null}),seen=new Set(),out=[];
+  let base;
+  if(src==='me'){base=Object.keys(st.p.it).filter(id=>id[0]==='s'&&S[id]).map(id=>S[id]);if(base.length<10)base=null}
+  if(!base){const lv=src==='me'?0:src;base=DATA.sentences.filter(x=>lv>=3?x[5]>=3:x[5]===lv);
+    if(lv===0)base=STG1_S.map(n=>S['s'+String(n).padStart(4,'0')]).filter(Boolean).concat(base)}
+  let items=base.map(nS);if(src==='me'||src<=1)items=items.concat(lsPool());
+  const max=src!=='me'&&src>=3?12:9;
+  items=items.filter(x=>{const n=sbTok(x.en).t.length;if(n<2||n>max||seen.has(x.en)||!x.ko)return false;seen.add(x.en);return true});
+  out.push(...gBuckets(items,x=>sbTok(x.en).t.length,[[3,2],[5,2],[99,1]]));
+  for(const x of shuffle(items)){if(out.length>=SB_N)break;if(!out.includes(x))out.push(x)}
+  return out.slice(0,SB_N)}
+async function gBuild(){gShell('build');$('#lb').innerHTML=`<div class="gcd">${bear('normal',100)}<div class="t" style="font-size:19px">문장을 불러오는 중이에요</div></div>`;
+  await needDaily();if(!L||L.game!=='build')return;
+  const qs=sbDeck();if(qs.length<3){$('#lb').innerHTML=`<div class="gcd">${bear('sad',100)}<div class="t" style="font-size:19px">문장이 부족해요. 다른 난이도를 골라 주세요</div><button class="btn ghost" id="fin" style="max-width:260px">게임 목록으로</button></div>`;$('#fin').onclick=gClose;return}
+  const R=qs.length;let r=0,perfect=0,miss=0,busy=true,cur=null,pos=0,wrongHere=0,errs=0,tiles=[];
+  const clk=gClock(0,v=>hud(),()=>{});
+  const hud=()=>gHud(`🧱 ${Math.min(r+1,R)}/${R} · ⏱ ${clk.v|0}초`);
+  const extra=(toks)=>{const have=new Set(toks.map(w=>w.toLowerCase()));for(const y of shuffle(DATA.sentences).slice(0,30)){const c=sbTok(y[1]).t.map(w=>w.replace(/[^A-Za-z']/g,'')).filter(w=>w.length>1&&!have.has(w.toLowerCase()));if(c.length)return pick(c).toLowerCase()}return null};
+  const msg=h=>{const m=$('#sbm');if(m)m.innerHTML=h};
+  const drawLine=()=>{$('#sbl').innerHTML=cur.t.map((w,j)=>j<pos?`<span class="sbs on en">${esc(w)}</span>`:`<span class="sbs ${j===pos?'nx':''}" style="min-width:${Math.max(34,w.length*11)}px"></span>`).join('')+(cur.end?`<span class="sbend en">${esc(cur.end)}</span>`:'')};
+  const q=()=>{const x=qs[r];const {t,end}=sbTok(x.en);cur={x,t,end};pos=0;wrongHere=0;errs=0;
+    const ex=[];if(r>=2){for(let i=0;i<(t.length<=4?1:2);i++){const e=extra(t.concat(ex));if(e)ex.push(e)}}
+    tiles=shuffle([...t.map(w=>({w,ok:1})),...ex.map(w=>({w,ok:0}))]);hud();
+    $('#lb').innerHTML=`<div class="sbq">${bear('normal',62)}<div class="bubble t sbko">${esc(x.ko)}</div></div>
+      <div class="t sbtt">영어 블록을 순서대로 눌러 문장을 만들어요</div>
+      <div class="sbline" id="sbl"></div>
+      <div class="sbpool" id="sbp">${tiles.map((o,k)=>`<button class="tile en sbt" data-sb="${k}">${esc(o.w)}</button>`).join('')}</div>
+      <div class="muted" id="sbm" style="min-height:48px;text-align:center;margin-top:12px;font-size:16px"></div>
+      <div class="row" style="gap:10px"><button class="btn ghost" id="sbh" style="flex:1;padding:12px">💡 힌트</button><button class="btn ghost" id="sbsk" style="flex:1;padding:12px">⏭ 정답 보기</button></div>`;
+    drawLine();busy=false;
+    document.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{if(busy)return;const k=+b.dataset.sb,o=tiles[k];if(o.used)return;
+      if(o.w===cur.t[pos]){o.used=1;b.classList.add('used');b.classList.remove('hint');pos++;wrongHere=0;drawLine();msg('');if(pos>=cur.t.length)done(true)}
+      else{errs++;miss++;wrongHere++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+        msg(o.ok?'순서가 달라요! 앞에 올 블록을 찾아봐요 🔍':'이 블록은 이 문장에 없어요 🙅');if(wrongHere>=2)hint()}});
+    $('#sbh').onclick=()=>{if(busy)return;errs++;hint()};
+    $('#sbsk').onclick=()=>{if(busy)return;errs++;miss++;done(false)}};
+  const hint=()=>{const k=tiles.findIndex(o=>!o.used&&o.w===cur.t[pos]);const b=$(`[data-sb="${k}"]`);if(b){b.classList.remove('hint');void b.offsetWidth;b.classList.add('hint')}};
+  const done=ok=>{busy=true;clk.pause();if(ok&&!errs)perfect++;
+    if(!ok){pos=cur.t.length;drawLine()}document.querySelectorAll('[data-sb]').forEach(b=>b.classList.add('used'));
+    $('#sbl').classList.add(ok?'good':'shown');
+    msg(`${ok?(errs?'👍 완성!':'⭐ '+pick(PRAISE)):'💗 이렇게 말해요'}<br><b class="en">${esc(cur.x.en)}</b> <button class="minibtn" id="sbsay">🔊</button>`);
+    let gone=false;const go=()=>{if(gone||!L||L.game!=='build')return;gone=true;r++;if(r<R){clk.run();q()}else end()};
+    $('#sbsay').onclick=()=>playClip(cur.x.src,cur.x.en,null,false);
+    playClip(cur.x.src,cur.x.en,null,false,()=>setTimeout(go,ok?700:1400));setTimeout(go,8000)};
+  const end=()=>{stopAud();clk.stop();const sn=perfect>=R?3:perfect>=R-2?2:1;
+    gFinish('build',sn,perfect,perfect>=R?'문장 조립 왕! 🏗️':'문장을 다 만들었어요!',`${R}문장 중 <b>${perfect}개</b>를 한 번도 안 틀리고 만들었어요<br>⏱ ${Math.round(clk.v)}초`)};
+  gCount(()=>{GX={pause(){clk.pause();stopAud()},resume(){if(!busy)clk.run()},stop(){clk.stop();stopAud()}};q();clk.run()},'한글 뜻에 맞게 영어 블록을 순서대로!')}
 
 /* ---------- 7. 발음 챌린지 (말해서 문 열기) ----------
    벽(카드)이 다가오고, 적힌 영어를 소리 내어 정확히 읽으면 문이 열려 내 캐릭터가 통과한다. 60초 동안 통과한 수가 점수.
