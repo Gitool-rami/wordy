@@ -719,7 +719,7 @@ try{pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(st.user&&st.
 /* 관사 a를 알파벳 '에이'로 읽지 않게: 'a' 한 단어는 'uh', 문장 앞 대문자 A는 소문자로 */
 function fixSay(t){t=String(t||'').trim();if(/^a[.!?]?$/i.test(t))return 'uh';return t.replace(/(^|[.!?"“]\s*)A(?=\s+[a-z])/g,'$1a')}
 /* 녹음된 구글 음성 파일: 단어 audio/w/ID, 예문 audio/x/ID, 문장 audio/s/ID. 없거나 실패하면 기기 목소리 */
-const AUDIO_FILES=false;let SAYMAP=null;
+const AUDIO_FILES=true;let SAYMAP=null;
 function sayFile(t){if(!AUDIO_FILES||!DATA)return null;
   if(!SAYMAP){SAYMAP=new Map();const put=(k,v)=>{k=String(k||'').trim();if(k&&!SAYMAP.has(k))SAYMAP.set(k,v);const l=k.toLowerCase();if(l&&!SAYMAP.has(l))SAYMAP.set(l,v)};
     for(const w of DATA.words)put(w[1],'audio/w/'+w[0]+'.mp3');for(const s of DATA.sentences)put(s[1],'audio/s/'+s[0]+'.mp3');for(const w of DATA.words)if(w[6])put(w[6],'audio/x/'+w[0]+'.mp3')}
