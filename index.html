@@ -711,7 +711,13 @@ function pickVoice(){let v=[];try{v=HAS_TTS?speechSynthesis.getVoices():[]}catch
 try{pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(st.user&&st.tab==='me'&&!st.admin&&!L)render()}}catch(e){}
 /* 관사 a를 알파벳 '에이'로 읽지 않게: 'a' 한 단어는 'uh', 문장 앞 대문자 A는 소문자로 */
 function fixSay(t){t=String(t||'').trim();if(/^a[.!?]?$/i.test(t))return 'uh';return t.replace(/(^|[.!?"“]\s*)A(?=\s+[a-z])/g,'$1a')}
-function speak(t,slow){t=fixSay(t);try{if(!voice||st.p&&st.p.voice&&voice.name!==st.p.voice)pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(st.p?st.p.rate:.9)*(slow?.7:1);speechSynthesis.speak(u)}catch(e){}}
+/* 녹음된 구글 음성 파일: 단어 audio/w/ID, 예문 audio/x/ID, 문장 audio/s/ID. 없거나 실패하면 기기 목소리 */
+const AUDIO_FILES=false;let SAYMAP=null;
+function sayFile(t){if(!AUDIO_FILES||!DATA)return null;
+  if(!SAYMAP){SAYMAP=new Map();const put=(k,v)=>{k=String(k||'').trim();if(k&&!SAYMAP.has(k))SAYMAP.set(k,v);const l=k.toLowerCase();if(l&&!SAYMAP.has(l))SAYMAP.set(l,v)};
+    for(const w of DATA.words)put(w[1],'audio/w/'+w[0]+'.mp3');for(const s of DATA.sentences)put(s[1],'audio/s/'+s[0]+'.mp3');for(const w of DATA.words)if(w[6])put(w[6],'audio/x/'+w[0]+'.mp3')}
+  const k=String(t||'').trim();return SAYMAP.get(k)||SAYMAP.get(k.toLowerCase())||null}
+function speak(t,slow){const f=sayFile(t);if(f){playClip(f,t,null,slow);return}try{stopAud()}catch(e){}t=fixSay(t);try{if(!voice||st.p&&st.p.voice&&voice.name!==st.p.voice)pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=(st.p?st.p.rate:.9)*(slow?.7:1);speechSynthesis.speak(u)}catch(e){}}
 
 /* ========== 화면: 로그인 ========== */
 let needSetup=false;
