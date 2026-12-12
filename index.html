@@ -42,6 +42,13 @@ input{font:inherit;font-size:17px}
 .hhero{gap:10px;word-break:keep-all;background:linear-gradient(135deg,#FFF8DB,#E8F0FC);margin-bottom:14px}
 .hdue{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#E8F0FC;border:2px solid #AFC8EF;border-radius:18px;padding:10px 14px;margin-bottom:14px;color:var(--pinkD)}.hdue small{display:block;color:var(--soft);font-size:13px}.hdue b{font-size:17px}
 .hmenu{display:grid;gap:14px}
+.hsec small{font-family:'Gowun Dodum';font-size:13px;color:var(--soft);margin-left:4px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.fcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:10px 12px 12px;text-align:left;border-radius:20px;background:linear-gradient(135deg,var(--hl),#fff 90%);border:2px solid var(--hb);box-shadow:0 4px 0 var(--hb);transition:transform .08s,box-shadow .08s}
+.fcard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--hb)}
+.fcard .sic{font-size:26px;line-height:1.1}.fcard b{font-size:20px;line-height:1.2;white-space:nowrap}
+.fcard .ssub{color:var(--soft);font-size:13px;white-space:nowrap}
+.fcard .hinfo{margin-top:6px;background:#fff;border-radius:999px;padding:2px 10px;font-family:'Jua';font-size:12px;color:var(--pinkD);box-shadow:inset 0 0 0 2px var(--hb);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .hsec{font-size:18px;margin:4px 2px 8px;color:var(--ink)}
 .sgrid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .scard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:10px 12px 10px;text-align:left;border-radius:20px;background:linear-gradient(135deg,var(--hl),#fff 90%);border:2px solid var(--hb);box-shadow:0 4px 0 var(--hb);transition:transform .08s,box-shadow .08s}
@@ -181,7 +188,6 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 .tile.used{background:#E3EEF0;color:transparent;box-shadow:none}
 .lfoot{padding-top:12px}
 .fb{margin:0 -16px -16px;padding:16px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;animation:rise .2s}
-.nseg{margin-bottom:14px;background:#FFE3D6}.nseg button{font-size:17px;min-height:48px}.nseg button.on{color:#D2643A;box-shadow:0 3px 0 #F3C2AC}
 .rbq{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:16px}
 .rbq .ko{font-family:'Jua';font-size:21px;margin-bottom:8px}
 .rbq .en{font-size:23px;line-height:1.5}
@@ -782,7 +788,7 @@ function topbar(){
   <div class="stat" style="background:#FFF8DB;color:#C79A12" title="모은 별">⭐ ${p.stars||0}</div></div>`;
 }
 function nav(){
-  const t=[['home','🏠','홈'],['review','🔁','복습'],['rank','🏆','순위'],['me','⭐','나']],cur=MENU[st.tab]||OLD_MENU[st.tab]||st.tab==='stage'?'home':st.tab;
+  const t=[['home','🏠','홈'],['review','🔁','복습'],['rank','🏆','순위'],['me','⭐','나']],cur=MENU[st.tab]||FIVE[st.tab]||OLD_MENU[st.tab]||st.tab==='stage'?'home':st.tab;
   return `<nav class="nav">${t.map(x=>`<button class="${cur===x[0]?'on':''}" data-tab="${x[0]}"><span class="ic">${x[1]}</span>${x[2]}</button>`).join('')}</nav>`;
 }
 function render(){
@@ -792,13 +798,14 @@ function render(){
   else if(st.tab==='word'||st.tab==='sent')body=homeView(st.tab);
   else if(st.tab==='phonics')body=phonicsView();
   else if(st.tab==='stage')body=stageView();
-  else if(st.tab==='native'||st.tab==='daily'){st.tab='native';body=nativeView()}
+  else if(st.tab==='native'||st.tab==='daily'){st.tab='daily';body=dailyView()}
+  else if(st.tab==='rb')body=rbView();
   else if(st.tab==='story')body=storyView();
   else if(st.tab==='game')body=gameView();
   else if(st.tab==='review')body=reviewView();
   else if(st.tab==='rank')body=rankView();
   else if(st.tab==='me')body=st.admin?adminView():meView();
-  $('#app').classList.remove('login');$('#app').innerHTML=topbar()+`<div class="main">${MENU[st.tab]||OLD_MENU[st.tab]||st.tab==='stage'?subHead(st.tab):''}${body}</div>`+nav()+rightPanel();
+  $('#app').classList.remove('login');$('#app').innerHTML=topbar()+`<div class="main">${MENU[st.tab]||FIVE[st.tab]||OLD_MENU[st.tab]||st.tab==='stage'?subHead(st.tab):''}${body}</div>`+nav()+rightPanel();
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.admin=false;render();scrollTo(0,0);if(USE_FB&&(st.tab==='rank'||st.tab==='me'))refreshRoster();if(st.tab==='game'){const o=SET.funOff;Back.loadSet().then(x=>{if(x.funOff!==o&&st.tab==='game'&&!L)render()})}});
   bind();
 }
@@ -806,15 +813,19 @@ function render(){
 const RB_NAME='한 끗 영어';/* 이름 바꿀 땐 여기만 */
 /* 홈에 보이는 큰 메뉴. 파닉스·단어·문장은 학습 단계(STAGES) 안으로 들어감. 옛 화면(phonics/word/sent)은 코드만 남김 */
 const OLD_MENU={phonics:['🔤','파닉스','영어 읽기 첫걸음','w_read','#FFE9A8','#FFF8DB'],word:['📘','단어','그림·소리로 단어 외우기','w_write','#C9DAF6','#EEF4FD'],sent:['💬','문장','자주 쓰는 문장 익히기','w_think','#CDEBC4','#F0FAEC']};
-const MENU={native:['🗣️','원어민 따라잡기','하루1문장 · '+RB_NAME,'w_go','#FFD3C2','#FFF1EA'],story:['📖','동화','영어 동화 직접 읽기','w_yay','#DCD2FF','#F3EFFF'],game:['🎮','게임','놀면서 단어 복습하기','w_thumb','#BFE6F2','#EEFAFD']};
-function subHead(k){const m=k==='stage'?STAGES[st.stg]:MENU[k]||OLD_MENU[k];return `<div class="subhd"><button class="hbk" data-tab="home" aria-label="홈으로">◀ 홈</button><span class="t">${m[0]} ${m[1]}</span></div>`}
+/* 홈 "5분 영어" 카드 2개: [아이콘, 이름, 설명, 테두리색, 바탕색]. 하루1문장=배우기, 한 끗 영어=테스트 */
+const FIVE={daily:['☀️','하루 1문장','듣고 따라 말해요','#FFD3C2','#FFF1EA'],rb:['✏️',RB_NAME,'30초 안에 툭!','#BFE3D0','#EDF9F2']};
+const MENU={story:['📖','동화','영어 동화 직접 읽기','w_yay','#DCD2FF','#F3EFFF'],game:['🎮','게임','놀면서 단어 복습하기','w_thumb','#BFE6F2','#EEFAFD']};
+function subHead(k){const m=k==='stage'?STAGES[st.stg]:MENU[k]||FIVE[k]||OLD_MENU[k];return `<div class="subhd"><button class="hbk" data-tab="home" aria-label="홈으로">◀ 홈</button><span class="t">${m[0]} ${m[1]}</span></div>`}
 function mainView(){
   const p=st.p,s=stats(p),t=today(),words=s.learned-s.sent,phn=Object.keys(p.ph||{}).length,rd=Object.keys(p.stories||{}).length,dToday=Object.values(p.daily||{}).includes(t),rbN=Object.keys(p.rb||{}).length;
   on('[data-stage]','click',el=>{st.stg=+el.dataset.stage;st.stp=-1;st.tab='stage';render();scrollTo(0,0)});
-  const info={phonics:phn?`⭐ ${phn}스테이지 완료`:'처음이라면 여기부터!',word:`배운 단어 ${words.toLocaleString()}개`,sent:`배운 문장 ${s.sent.toLocaleString()}개`,native:(dToday?'✓ 오늘 문장 완료!':'오늘의 문장이 기다려요')+(rbN?` · ✏️ ${rbN}세트`:''),story:rd?`📚 ${rd}편 읽었어요`:'새 이야기가 있어요!',game:(()=>{const g=gToday(),n=Object.keys(GAMES).reduce((a,k)=>a+(g[k]||0),0);return n?`⭐ 오늘 게임 별 ${n}개`:'영어 게임 '+Object.keys(GAMES).length+' · 놀이 게임 '+Object.keys(FUN).length})()};
+  const info={phonics:phn?`⭐ ${phn}스테이지 완료`:'처음이라면 여기부터!',word:`배운 단어 ${words.toLocaleString()}개`,sent:`배운 문장 ${s.sent.toLocaleString()}개`,daily:dToday?'✓ 오늘 완료!':'오늘의 문장 도착',rb:rbN?`⭐ ${rbN}세트 완료`:'함정을 피해 봐요',story:rd?`📚 ${rd}편 읽었어요`:'새 이야기가 있어요!',game:(()=>{const g=gToday(),n=Object.keys(GAMES).reduce((a,k)=>a+(g[k]||0),0);return n?`⭐ 오늘 게임 별 ${n}개`:'영어 게임 '+Object.keys(GAMES).length+' · 놀이 게임 '+Object.keys(FUN).length})()};
   const hi=s.todayCount>=p.goal?'오늘 목표 달성!<br>정말 멋져요 🎉':`오늘도 ${chName()}${josa(chName(),'과','와')} 함께<br>영어놀이 해요!`;
   return `<div class="card hhero row">${bear(s.todayCount>=p.goal?'wow':'happy',86)}<div class="grow"><div class="t" style="font-size:21px;line-height:1.3">${esc(st.user.name)}, 안녕!<br>${hi}</div><div class="muted" style="margin-top:2px">무엇을 공부할까요? 골라 보세요</div></div></div>
   ${s.due?`<button class="hdue" data-tab="review"><span style="font-size:26px">🔁</span><span class="grow"><b class="t">복습할 것이 ${s.due}개 있어요</b><small>잊기 전에 한 번 더 보면 오래 기억해요</small></span><span class="t">가기 ▶</span></button>`:''}
+  <div class="hsec t">⏱️ 5분 영어 <small>배우고, 바로 말해 봐요</small></div>
+  <div class="fgrid">${Object.entries(FIVE).map(([k,m])=>`<button class="fcard" data-tab="${k}" style="--hb:${m[3]};--hl:${m[4]}"><span class="sic">${m[0]}</span><b class="t">${m[1]}</b><span class="ssub">${m[2]}</span><span class="hinfo">${info[k]}</span></button>`).join('')}</div>
   <div class="hsec t">📚 학습 단계</div>
   <div class="sgrid4">${STAGES.map((m,i)=>{const a=STG[i].w.concat(STG[i].s),n=a.filter(id=>p.it[id]).length,pc=Math.floor(n/a.length*100);return `<button class="scard" data-stage="${i}" style="--hb:${m[3]};--hl:${m[4]}"><span class="snum">${i+1}</span><span class="sic">${m[0]}</span><b class="t">${m[1]}</b><span class="ssub">${m[2]}</span><span class="sbar"><i style="width:${Math.max(n?4:0,pc)}%"></i></span><span class="sinfo">${n?`${pc}% · ${n.toLocaleString()}개 배움`:i===0?'처음이라면 여기부터!':`${a.length.toLocaleString()}개`}</span></button>`}).join('')}</div>
   <div class="hsec t">🎈 더 즐기기</div>
@@ -1068,7 +1079,7 @@ function reviewView(){
 
 /* ========== 화면: 하루 1문장 ========== */
 let DAILY=null,dailyErr=false,dailyLoading=false;
-async function loadDaily(){if(dailyLoading)return;dailyLoading=true;try{const r=await fetch('daily.json',{cache:'no-cache'});if(!r.ok)throw 0;DAILY=await r.json()}catch(e){dailyErr=true}dailyLoading=false;if(st.tab==='native'&&!L)render()}
+async function loadDaily(){if(dailyLoading)return;dailyLoading=true;try{const r=await fetch('daily.json',{cache:'no-cache'});if(!r.ok)throw 0;DAILY=await r.json()}catch(e){dailyErr=true}dailyLoading=false;if(st.tab==='daily'&&!L)render()}
 const HUMAN={mom:['👩','엄마'],dad:['👨','아빠'],teacher:['🧑‍🏫','선생님'],server:['🧑‍🍳','점원'],clerk:['🧑‍💼','점원'],grandma:['👵','할머니'],grandpa:['👴','할아버지'],friend:['🧒','친구']};
 function whoOf(w){const k=String(w||'').toLowerCase(),id=k==='tai'?'tyg':k,c=CHARS.find(x=>x[0]===id);
   if(c)return {name:c[1],av:`<div class="av" style="width:44px;height:44px"><img src="img/${c[0]}.webp" alt=""></div>`};
@@ -1165,11 +1176,8 @@ function openDay(d){
 }
 
 /* ========== 원어민 따라잡기: 하루1문장 + 빈칸(RB) 탭 ========== */
-function nativeView(){const nt=st.ntab||'daily';
-  on('[data-nt]','click',el=>{st.ntab=el.dataset.nt;render();scrollTo(0,0)});
-  return `<div class="seg nseg"><button class="${nt==='daily'?'on':''}" data-nt="daily">☀️ 하루1문장</button><button class="${nt==='rb'?'on':''}" data-nt="rb">✏️ ${RB_NAME}</button></div>`+(nt==='rb'?rbView():dailyView())}
 let RB=null,rbErr=false,rbLoading=false;const RB_SET=10;
-async function loadRb(){if(rbLoading)return;rbLoading=true;try{const r=await fetch('real.json',{cache:'no-cache'});if(!r.ok)throw 0;RB=await r.json()}catch(e){rbErr=true}rbLoading=false;if(st.tab==='native'&&!L)render()}
+async function loadRb(){if(rbLoading)return;rbLoading=true;try{const r=await fetch('real.json',{cache:'no-cache'});if(!r.ok)throw 0;RB=await r.json()}catch(e){rbErr=true}rbLoading=false;if(st.tab==='rb'&&!L)render()}
 function rbSets(){const s=[];for(let i=0;i<RB.items.length;i+=RB_SET)s.push(RB.items.slice(i,i+RB_SET));return s}
 const rbNorm=v=>String(v||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' \-\/]/g,'').replace(/\s+/g,' ').trim();
 const rbStars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
