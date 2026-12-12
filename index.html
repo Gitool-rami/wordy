@@ -107,13 +107,13 @@ input{font:inherit;font-size:17px}
 .mword{display:flex;flex-direction:column;align-items:center}.mword .en{font-size:56px;line-height:1.1}.mword small{color:var(--soft)}
 .phq{flex-direction:column;justify-content:center}
 .blank{display:inline-block;min-width:.8em;color:var(--sky);border-bottom:4px solid var(--sky);margin:0 2px}
-.opts.g1 .opt{text-align:center;font-size:24px}.pgcard{margin-top:12px;background:linear-gradient(135deg,#FFF8DB,#E8F0FC)}.pgrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pgb{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:'Jua';font-size:15px}.pgb span{font-size:30px}.pgb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opts.g1 .opt{text-align:center;font-size:24px}.pgcard{margin-top:12px;background:linear-gradient(135deg,#FFF8DB,#E8F0FC)}.pgrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pgb{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:'Jua';font-size:15px}.pgb span{font-size:30px}.pgb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .abcg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}.abc{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:22px;color:var(--pinkD);line-height:1.1;transition:transform .12s,background .12s}.abc small{font-size:14px;color:var(--mintD)}.abc.on{background:#FFE58A;border-color:var(--lemon);transform:scale(1.18);z-index:1}
 .slyr{text-align:center;font-size:17px;line-height:1.9;color:var(--soft)}.sl{padding:1px 4px;border-radius:8px}.sl.on{background:#FFE58A;color:var(--ink)}
 @keyframes hop{40%{transform:translateY(-14px)}}.hop{animation:hop .3s}
 .dot text{font-family:'Fredoka';font-weight:600;font-size:17px;fill:#3B2A25;pointer-events:none}.dot .dc{fill:#fff;stroke:#3D6FCB;stroke-width:3}.dot.nx .dc{fill:#FFE58A;stroke:#F2B705;r:10}.dot.ok .dc{fill:#3D6FCB}.dot.ok text{fill:#B8AEA5}.dot{cursor:pointer}
 .mseq{display:flex;justify-content:center;gap:10px;font-size:46px;margin:10px 0 24px;color:var(--pinkD)}.mseq .blank{min-width:1em;text-align:center}.fillin{color:var(--mintD)}
-.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mgrid>div{display:grid;gap:10px}.mcard{min-height:62px;border-radius:18px;border:3px solid var(--line);background:#fff;box-shadow:0 4px 0 var(--line);font-size:36px;color:var(--pinkD)}.mcard.lo{color:var(--mintD)}.mcard.sel{border-color:var(--sky);background:#EAF6FF}.mcard.ok{border-color:var(--mint);background:#E6FAF1;color:#9BC9A8;box-shadow:none}.mcard.no{border-color:var(--red);background:#FFECEE}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}.mgrid>div{display:grid;gap:10px}.mcard{min-height:62px;border-radius:18px;border:3px solid var(--line);background:#fff;box-shadow:0 4px 0 var(--line);font-size:36px;color:var(--pinkD)}.mcard.lo{color:var(--mintD)}.mcard.sel{border-color:var(--sky);background:#EAF6FF}.mcard.ok{border-color:var(--mint);background:#E6FAF1;color:#9BC9A8;box-shadow:none}.mcard.no{border-color:var(--red);background:#FFECEE}
 .opts.g2{grid-template-columns:1fr 1fr}.opts.g3{grid-template-columns:repeat(3,1fr)}.opts.g5{grid-template-columns:repeat(5,1fr)}
 .opts.g2 .opt,.opts.g3 .opt,.opts.g5 .opt{text-align:center;font-size:30px;padding:10px 4px;min-height:72px}
 .tile.big{font-size:30px;min-width:52px;min-height:58px}
@@ -1238,8 +1238,8 @@ function phonicsView(){
   let h=`<div class="card phhero"><div class="row" style="gap:10px">${bear('happy',72)}<div class="grow"><div class="t" style="font-size:20px">영어 읽기 첫걸음, 파닉스!</div><div class="muted">글자 소리를 알면 처음 보는 단어도 읽을 수 있어요</div></div></div><button class="chromebadge" id="phhow" style="margin-top:8px">❓ 파닉스가 뭐예요?</button></div>
   <div class="chips" style="margin-top:12px">${PH.units.map((x,i)=>`<button class="chip ${ui===i?'on':''}" style="${cv(i)}" data-phu="${i}">${x.icon} ${i+1}. ${esc(x.name)}${phUnitDone(x)?' ✓':''}</button>`).join('')}</div>`;
   const nd=u.stages.filter(s=>done[s.id]).length;
-  if(ui===0){h+=`<div class="card pgcard"><div class="t" style="font-size:18px;margin-bottom:8px">🎪 알파벳 놀이터 <span class="muted" style="font-family:'Gowun Dodum';font-size:13px">순서를 놀면서 외워요</span></div><div class="pgrow"><button class="pgb" data-pg="song"><span>🎵</span>ABC 노래</button><button class="pgb" data-pg="dots"><span>🔗</span>점 잇기</button><button class="pgb" data-pg="miss"><span>🔍</span>빠진 글자</button></div></div>`;
-    on('[data-pg]','click',el=>({song:pgSong,dots:()=>pgDots(0),miss:pgMiss})[el.dataset.pg]())}
+  if(ui===0){h+=`<div class="card pgcard"><div class="t" style="font-size:18px;margin-bottom:8px">🎪 알파벳 놀이터 <span class="muted" style="font-family:'Gowun Dodum';font-size:13px">순서를 놀면서 외워요</span></div><div class="pgrow"><button class="pgb" data-pg="match"><span>🧩</span>짝맞추기</button><button class="pgb" data-pg="song"><span>🎵</span>ABC 노래</button><button class="pgb" data-pg="dots"><span>🔗</span>점 잇기</button><button class="pgb" data-pg="miss"><span>🔍</span>빠진 글자</button></div></div>`;
+    on('[data-pg]','click',el=>({match:pgMatch,song:pgSong,dots:()=>pgDots(0),miss:pgMiss})[el.dataset.pg]())}
   h+=`<div class="unit" style="background:var(${COLORS[ui%6][0]})"><div class="grow"><b>${ui+1}단원 · ${esc(u.name)}</b><small>${esc(u.sub)}</small></div><div style="text-align:center"><div style="font-size:30px">${u.icon}</div><small>${nd}/${u.stages.length}</small></div></div><div class="path">`;
   const ZIG=[0,48,72,48,0,-48,-72,-48];
   u.stages.forEach((s,g)=>{const sv=done[s.id]||0,isCur=g===cur,lock=!sv&&!isCur,x=ZIG[g%8];
@@ -1448,7 +1448,6 @@ function phBuild(){
     });
   }
   PL.q=shuffle(q);
-  if(its[0].t==='L')PL.q.push({k:'mt',it:its[0],ls:its.map(x=>x.l)}); // 마지막: 대문자·소문자 짝맞추기
   PL.qi=0;
 }
 function phAsk(x){ // 문제의 소리
@@ -1465,7 +1464,6 @@ function phQuiz(){
   phBar();phStop();
   if(PL.qi>=PL.q.length)return phEnd();
   const x=PL.q[PL.qi],it=x.it;PL.sel=null;PL.built=[];
-  if(x.k==='mt')return phMatch(x);
   const spk=`<button class="spk" id="qs" style="width:84px;height:84px;font-size:40px;border-radius:24px">🔊</button>`;
   let title='',prompt='',opts='';
   const optBtns=(arr,f,cls='g1')=>`<div class="opts ${cls}">${arr.map((o,i)=>`<button class="opt en ${cls?'big':''}" data-o="${i}">${f(o)}</button>`).join('')}</div>`;
@@ -1491,20 +1489,27 @@ function phQuiz(){
   if(x.k==='bd')phTilesDraw(x);
   $('#chk').onclick=()=>phCheck(x);
 }
-function phMatch(x){
-  const up=shuffle(x.ls),lo=shuffle(x.ls),got=new Set();let pick=null,miss=new Set();
-  $('#lb').innerHTML=`<div style="flex:1"><div class="q-title">대문자와 소문자 짝을 찾아요!</div><div class="muted" style="margin:-8px 0 14px">왼쪽 큰 글자를 누르고, 짝인 오른쪽 작은 글자를 눌러요</div>
-  <div class="mgrid"><div>${up.map(l=>`<button class="mcard en" data-mu="${l}">${l.toUpperCase()}</button>`).join('')}</div><div>${lo.map(l=>`<button class="mcard en lo" data-ml="${l}">${l}</button>`).join('')}</div></div></div><div class="lfoot" id="lf"></div>`;
-  const U=l=>document.querySelector(`[data-mu="${l}"]`),Lo=l=>document.querySelector(`[data-ml="${l}"]`);
-  document.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{const l=b.dataset.mu;if(got.has(l))return;document.querySelectorAll('[data-mu]').forEach(e=>e.classList.remove('sel'));b.classList.add('sel');pick=l;phStop();phName(l)});
-  document.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{const l=b.dataset.ml;if(got.has(l))return;
-    if(!pick){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);toast('먼저 왼쪽 큰 글자를 골라요');return}
-    if(l===pick){got.add(l);[U(l),b].forEach(e=>{e.classList.remove('sel');e.classList.add('ok','pop')});phStop();phName(l);pick=null;
-      if(got.size===x.ls.length){PL.total+=x.ls.length;PL.correct+=x.ls.length-miss.size;
-        setTimeout(()=>{$('#lf').innerHTML=`<div class="fb ${miss.size?'bad':'good'}"><h3>${miss.size?'💗 다 찾았어요! 조금 헷갈렸지만 잘했어요':'⭐ '+pick_(PRAISE)}</h3><p class="en" style="font-size:22px">${x.ls.map(l=>l.toUpperCase()+l).join('  ')}</p><button class="btn ${miss.size?'red':'mint'}" id="cont">계속하기</button></div>`;$('#cont').onclick=()=>{PL.qi++;phQuiz()}},500)}}
-    else{miss.add(pick);PL.wrong.add(pick);b.classList.add('no','shake');setTimeout(()=>b.classList.remove('no','shake'),450)}});
+/* 대문자·소문자 짝맞추기 (알파벳 놀이터) */
+function matchBoard(box,ls,done){
+  const up=shuffle(ls),lo=shuffle(ls),got=new Set(),miss=new Set();let sel=null;
+  box.innerHTML=`<div class="q-title">대문자와 소문자 짝을 찾아요!</div><div class="muted" style="margin:-8px 0 14px">왼쪽 큰 글자를 누르고, 짝인 오른쪽 작은 글자를 눌러요</div>
+  <div class="mgrid"><div>${up.map(l=>`<button class="mcard en" data-mu="${l}">${l.toUpperCase()}</button>`).join('')}</div><div>${lo.map(l=>`<button class="mcard en lo" data-ml="${l}">${l}</button>`).join('')}</div></div><div style="flex:1"></div><div id="mtf"></div>`;
+  const U=l=>box.querySelector(`[data-mu="${l}"]`);
+  box.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{const l=b.dataset.mu;if(got.has(l))return;box.querySelectorAll('[data-mu]').forEach(e=>e.classList.remove('sel'));b.classList.add('sel');sel=l;phStop();phName(l)});
+  box.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{const l=b.dataset.ml;if(got.has(l))return;
+    if(!sel){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);toast('먼저 왼쪽 큰 글자를 골라요');return}
+    if(l===sel){got.add(l);[U(l),b].forEach(e=>{e.classList.remove('sel');e.classList.add('ok','pop')});phStop();phName(l);sel=null;if(got.size===ls.length)setTimeout(()=>done(miss.size),450)}
+    else{miss.add(sel);b.classList.add('no','shake');setTimeout(()=>b.classList.remove('no','shake'),450)}});
 }
-const pick_=pick;
+function pgMatch(){
+  const R=5;let r=0,miss=0;const sets=[];for(let i=0;i<R;i++)sets.push(shuffle(ABC).slice(0,5));
+  pgOpen('🧩 대문자·소문자 짝맞추기','<div id="mtb" style="flex:1;display:flex;flex-direction:column"></div>');
+  const next=()=>{if(!PG)return;const box=$('#mtb');
+    if(r>=R){box.innerHTML=`<div class="done">${bear('wow',130)}<h2>${miss?'다 찾았어요!':'완벽해요!'}</h2><div class="bigstar">${starStr(miss===0?3:miss<=3?2:1)}</div><div class="muted">짝 ${R*5}개를 모두 찾았어요${miss?` · 헷갈린 것 ${miss}번`:''}</div><button class="btn" id="mre" style="margin-top:auto">한 번 더!</button><button class="btn ghost" id="mex" style="margin-top:12px">그만하기</button></div>`;confetti();$('#mre').onclick=pgMatch;$('#mex').onclick=pgClose;return}
+    box.insertAdjacentHTML('afterbegin','');matchBoard(box,sets[r],m=>{miss+=m;const ls=sets[r];r++;
+      $('#mtf').innerHTML=`<div class="fb ${m?'bad':'good'}"><h3>${m?'💗 다 찾았어요!':'⭐ '+pick(PRAISE)}</h3><p class="en" style="font-size:22px">${ls.map(l=>l.toUpperCase()+l).join('  ')}</p><button class="btn ${m?'red':'mint'}" id="mc">${r<R?`다음 (${r}/${R})`:'결과 보기'}</button></div>`;$('#mc').onclick=next})};
+  next();
+}
 function phTilesDraw(x){
   $('#ans').innerHTML=PL.built.map((k,j)=>`<button class="tile en big" data-b="${j}">${esc(x.tiles[k])}</button>`).join('');
   $('#pool').innerHTML=x.tiles.map((t,k)=>`<button class="tile en big ${PL.built.includes(k)?'used':''}" data-p="${k}">${esc(t)}</button>`).join('');
