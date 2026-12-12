@@ -1080,15 +1080,15 @@ function reviewView(){
 /* ========== 화면: 하루 1문장 ========== */
 let DAILY=null,dailyErr=false,dailyLoading=false;
 async function loadDaily(){if(dailyLoading)return;dailyLoading=true;try{const r=await fetch('daily.json',{cache:'no-cache'});if(!r.ok)throw 0;DAILY=await r.json()}catch(e){dailyErr=true}dailyLoading=false;if(st.tab==='daily'&&!L)render()}
-const HUMAN={mom:['👩','엄마'],dad:['👨','아빠'],teacher:['🧑‍🏫','선생님'],server:['🧑‍🍳','점원'],clerk:['🧑‍💼','점원'],grandma:['👵','할머니'],grandpa:['👴','할아버지'],friend:['🧒','친구']};
-function whoOf(w){const k=String(w||'').toLowerCase(),id=k==='tai'?'tyg':k,c=CHARS.find(x=>x[0]===id);
-  if(c)return {name:c[1],av:`<div class="av" style="width:44px;height:44px"><img src="img/${c[0]}.webp" alt=""></div>`};
-  const h=HUMAN[k]||['🙂',w];return {name:h[1],av:`<div class="av" style="width:44px;height:44px;display:grid;place-items:center;font-size:26px">${h[0]}</div>`}}
+const HUMAN={mom:['👩','엄마'],dad:['👨','아빠'],teacher:['🧑‍🏫','선생님'],server:['🧑‍🍳','점원'],clerk:['🧑‍💼','점원'],grandma:['👵','할머니'],grandpa:['👴','할아버지'],friend:['🧒','친구'],guest:['🧑','손님']};
+const PPL={jake:'👦',toby:'👦',danny:'👦',tyler:'👦',max:'👦',noah:'👦',leo:'👦',emma:'👧',mia:'👧',lily:'👧',chloe:'👧',grace:'👧',sophie:'👧',guest:'🧑'};
+function whoOf(w){const k=String(w||'').toLowerCase(),h=HUMAN[k]||[PPL[k]||'🙂',w];return {name:h[1],av:`<div class="av" style="width:44px;height:44px;display:grid;place-items:center;font-size:26px;background:#EEF2F8">${h[0]}</div>`}}
 const md=t=>esc(t||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const plain=t=>String(t||'').replace(/\*\*/g,'');
 /* 대화 목소리: 캐릭터마다 남녀 목소리·높이·빠르기를 다르게 */
 const VOX={wordy:['k',1.35,1.05],dino:['k',1.15,1.08],foxy:['g',1.5,1.05],berry:['k',.95,.92],tyg:['k',1.2,1.1],mongi:['k',1.4,1.1],lumi:['g',1.3,1],tori:['g',1.55,1.05],pugi:['k',1.45,1.12],pingu:['g',1.25,.98],uni:['g',1.6,1.02],sungi:['k',1.5,1.15],cindy:['g',1.35,.98],
   mom:['f',1.1,.95],dad:['m',.85,.92],teacher:['f',1,.9],server:['m',1,.95],clerk:['f',1.05,.95],grandma:['f',.95,.82],grandpa:['m',.8,.82],friend:['k',1.35,1.05]};
+for(const n of ['jake','toby','danny','tyler','max','noah','leo'])VOX[n]=['m',1.15,1.05];for(const n of ['emma','mia','lily','chloe','grace','sophie'])VOX[n]=['f',1.25,1.05];VOX.guest=['m',1,.95];
 const FEM=/female|woman|samantha|victoria|karen|zira|aria|jenny|ava|allison|susan|serena|moira|tessa|fiona|kate|libby|sonia|natasha|michelle|emma|olivia|sara|google us english$/i,MAL=/\bmale|daniel|alex\b|david|mark|guy|fred|tom\b|aaron|rishi|ryan|george|james|andrew|brian|christopher|eric|roger|steffan|william/i;
 function voicePick(sex,idx){const all=enVoices.length?enVoices:[];if(!all.length)return null;
   const want=sex==='m'?all.filter(v=>MAL.test(v.name)&&!/female/i.test(v.name)):all.filter(v=>FEM.test(v.name));
@@ -1111,16 +1111,16 @@ function speakAs(t,who){try{speechSynthesis.cancel();speechSynthesis.speak(utter
 function speakSeq(list){try{speechSynthesis.cancel();for(const x of list)speechSynthesis.speak(utter(x.en,x.who))}catch(e){}}
 function markStudy(p,t){if(p.last!==t){p.streak=p.last===t-1?p.streak+1:1;p.last=t;p.best=Math.max(p.best,p.streak)}}
 function dailyView(){
-  if(!DAILY){if(!dailyErr)loadDaily();return `<div class="card" style="text-align:center;margin-top:20px">${bear(dailyErr?'sad':'normal',100)}<div class="t" style="font-size:19px">${dailyErr?'하루 1문장을 아직 준비하고 있어요':'불러오는 중이에요'}</div></div>`}
+  if(!DAILY){if(!dailyErr)loadDaily();return `<div class="card" style="text-align:center;margin-top:20px"><div style="font-size:60px">${dailyErr?'🛠️':'⏳'}</div><div class="t" style="font-size:19px">${dailyErr?'하루 1문장을 아직 준비하고 있어요':'불러오는 중이에요'}</div></div>`}
   const p=st.p,t=today();p.daily=p.daily||{};
   const stg=st.dstage||DAILY.stages.find(s=>!s.locked).id;
   let h=`<div class="seg dseg" style="margin-bottom:12px">${DAILY.stages.map(s=>`<button class="${s.id===stg?'on':''} ${s.locked?'lk':''}" data-dst="${s.id}" data-lk="${s.locked?esc(s.note||'업데이트 예정입니다'):''}">${s.locked?'🔒 ':''}${esc(s.name)}</button>`).join('')}</div>`;
   on('[data-dst]','click',el=>{if(el.dataset.lk){document.querySelectorAll('.dbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='dbub pop';b.textContent=el.dataset.lk;el.appendChild(b);setTimeout(()=>b.remove(),1800);return}st.dstage=+el.dataset.dst;render()});
   const items=DAILY.days.filter(d=>d.stage===stg).sort((a,b)=>a.day-b.day);
-  if(!items.length)return h+`<div class="card" style="text-align:center">${bear('normal',100)}<div class="t" style="font-size:19px">곧 열려요!</div></div>`;
+  if(!items.length)return h+`<div class="card" style="text-align:center"><div style="font-size:60px">🔒</div><div class="t" style="font-size:19px">곧 열려요!</div></div>`;
   const nx=items.findIndex(d=>!p.daily[d.id]),doneN=items.filter(d=>p.daily[d.id]).length,todayDone=Object.values(p.daily).includes(t);
   const cur=nx<0?null:items[nx];
-  h+=`<div class="card dhero">${cur?`<div class="row" style="gap:10px"><div class="grow"><div class="muted">${todayDone?'오늘 1문장 완료! 하나 더 해 볼까요?':'오늘의 문장'} · Day ${cur.day}</div><div class="dpat en">${esc(cur.pattern)}</div><div class="t" style="font-size:17px">${esc(cur.pattern_ko)}</div><div class="muted" style="margin-top:4px">${cur.emoji||''} ${esc(cur.situation||'')}</div></div>${bear(todayDone?'wow':'happy',90)}</div><button class="btn" id="dgo" style="margin-top:12px">${todayDone?'하나 더 하기':'오늘의 문장 시작'}</button>`:`<div style="text-align:center">${bear('wow',100)}<div class="t" style="font-size:20px">${esc(DAILY.stages.find(s=>s.id===stg).name)} 문장을 모두 끝냈어요!</div></div>`}
+  h+=`<div class="card dhero">${cur?`<div class="row" style="gap:10px"><div class="grow"><div class="muted">${todayDone?'오늘 1문장 완료! 하나 더 해 볼까요?':'오늘의 문장'} · Day ${cur.day}</div><div class="dpat en">${esc(cur.pattern)}</div><div class="t" style="font-size:17px">${esc(cur.pattern_ko)}</div><div class="muted" style="margin-top:4px">${cur.emoji||''} ${esc(cur.situation||'')}</div></div><div style="font-size:56px">${cur.emoji||'💬'}</div></div><button class="btn" id="dgo" style="margin-top:12px">${todayDone?'하나 더 하기':'오늘의 문장 시작'}</button>`:`<div style="text-align:center"><div style="font-size:60px">🎉</div><div class="t" style="font-size:20px">${esc(DAILY.stages.find(s=>s.id===stg).name)} 문장을 모두 끝냈어요!</div></div>`}
   <div class="bar" style="margin-top:12px"><i style="width:${doneN/items.length*100}%"></i></div><div class="muted" style="margin-top:4px">${items.length}개 중 ${doneN}개 완료</div></div>
   <div class="h2" style="margin-top:18px">문장 목록</div><div class="dlist">${items.map((d,i)=>{const dn=p.daily[d.id],lk=!dn&&i!==nx;return `<button class="dday ${dn?'dn':''} ${i===nx?'cur':''} ${lk?'lk':''}" data-dday="${d.id}"><small>Day ${d.day}</small><span class="en">${lk?'🔒':esc(d.pattern)}</span>${dn?'<i>✓</i>':''}</button>`}).join('')}</div>`;
   on('#dgo','click',()=>openDay(cur));
@@ -1136,13 +1136,13 @@ function openDay(d){
   const spk=(t,f)=>`<button class="spk" data-dsay="${esc(plain(t))}" data-aud="${A(f)}" data-who="Wordy" aria-label="듣기">🔊</button>`;
   const first=d.dialogue&&d.dialogue[0]&&d.dialogue[0].who;
   const body=[
-   ()=>`<div style="text-align:center">${bear('happy',110)}<div class="muted">${d.emoji||''} ${esc(d.situation||'')} · Day ${d.day}</div><div class="dpat en" style="font-size:34px;margin:8px 0">${esc(d.pattern)}</div><div class="t" style="font-size:20px">${esc(d.pattern_ko)}</div></div>
+   ()=>`<div style="text-align:center"><div style="font-size:64px">${d.emoji||'💬'}</div><div class="muted">${d.emoji||''} ${esc(d.situation||'')} · Day ${d.day}</div><div class="dpat en" style="font-size:34px;margin:8px 0">${esc(d.pattern)}</div><div class="t" style="font-size:20px">${esc(d.pattern_ko)}</div></div>
      <div class="card dex"><div class="row">${spk(d.example_en,'ex')}<div class="grow"><div class="en" style="font-size:20px">${esc(d.example_en)}</div><div class="muted">${esc(d.example_ko)}</div></div></div></div>`,
    ()=>`<div class="muted" style="text-align:center;margin-bottom:8px">🎬 ${esc(d.scene||'')}</div><button class="btn sky" id="dall" style="margin-bottom:12px">▶ 시작</button><div class="chat">${(d.dialogue||[]).map((x,j)=>{const w=whoOf(x.who),r=x.who!==first;return `<div class="cl ${r?'r':''}">${w.av}<div class="cb ${x.key?'key':''}" data-dsay="${esc(plain(x.en))}" data-who="${esc(x.who)}" data-aud="${A('l'+(j+1))}"><small>${esc(w.name)}</small><div class="en">${md(x.en)}</div><div class="muted">${esc(x.ko)}</div></div></div>`}).join('')}</div>
      <p class="muted" style="text-align:center;margin-top:10px">말풍선을 누르면 한 줄씩 들을 수 있어요. 노란 줄이 오늘의 문장이에요.</p>`,
-   ()=>`<div style="text-align:center">${bear('think',100)}<div class="t" style="font-size:22px">원어민은 이런 느낌으로 써요</div></div><div class="card"><ul class="dnu">${(d.nuance||[]).map(x=>`<li>${md(x)}</li>`).join('')}</ul></div>`,
+   ()=>`<div style="text-align:center"><div style="font-size:56px">💡</div><div class="t" style="font-size:22px">원어민은 이런 느낌으로 써요</div></div><div class="card"><ul class="dnu">${(d.nuance||[]).map(x=>`<li>${md(x)}</li>`).join('')}</ul></div>`,
    ()=>`<div class="t" style="font-size:22px;text-align:center;margin-bottom:10px">단어만 바꿔서 말해 봐요</div>${(d.swaps||[]).map((x,j)=>`<div class="card dex"><div class="row">${spk(x.en,'s'+(j+1))}<div class="grow"><div class="en" style="font-size:19px">${md(x.en)}</div><div class="muted">${esc(x.ko)}</div></div></div></div>`).join('')}`,
-   ()=>{const sr=window.SpeechRecognition||window.webkitSpeechRecognition;return `<div style="text-align:center">${bear('go',100)}<div class="t" style="font-size:22px">끊어서 따라 말해 봐요</div><div class="dpat en" style="font-size:26px;margin:10px 0">${esc(d.repeat&&d.repeat.chunks||d.example_en)}</div><div class="muted" style="font-size:16px">${md(d.repeat&&d.repeat.tip||'')}</div></div>
+   ()=>{const sr=window.SpeechRecognition||window.webkitSpeechRecognition;return `<div style="text-align:center"><div style="font-size:56px">🗣️</div><div class="t" style="font-size:22px">끊어서 따라 말해 봐요</div><div class="dpat en" style="font-size:26px;margin:10px 0">${esc(d.repeat&&d.repeat.chunks||d.example_en)}</div><div class="muted" style="font-size:16px">${md(d.repeat&&d.repeat.tip||'')}</div></div>
      <div class="row" style="gap:10px;margin-top:14px"><button class="btn sky" id="dl1">🔊 듣기</button><button class="btn ghost" id="dl2">🐢 천천히</button></div>
      ${sr?`<button class="btn" id="dmic" style="margin-top:12px;background:var(--mint);box-shadow:0 5px 0 var(--mintD)">🎤 말해 보기</button><div id="dres" class="card" style="display:none;text-align:center;margin-top:12px"></div>`:`<p class="muted" style="text-align:center;margin-top:12px">소리 내서 3번 따라 말해 보세요!</p>`}`}
   ];
@@ -1170,7 +1170,7 @@ function openDay(d){
   const finish=()=>{const t=today(),first=!p.daily[d.id];p.daily=p.daily||{};p.daily[d.id]=t;if(first)p.stars=(p.stars||0)+1;
     p.xp[t]=(p.xp[t]||0)+10;markStudy(p,t);save();Back.flush();
     $('#lbar').style.width='100%';
-    $('#lb').innerHTML=`<div class="done">${bear('wow',140)}<h2>오늘의 문장 완료!</h2><div class="dpat en" style="font-size:24px">${esc(d.example_en)}</div><div class="muted" style="font-size:16px;margin:6px 0 14px">${first?`⭐ 별 1개를 받았어요! (모은 별 ${p.stars}개)`:'다시 연습했어요! 잘했어요.'}<br>🔥 ${p.streak}일 연속 공부 중이에요</div><button class="btn" id="fin" style="margin-top:auto">계속하기</button></div>`;
+    $('#lb').innerHTML=`<div class="done"><div style="font-size:80px">🎉</div><h2>오늘의 문장 완료!</h2><div class="dpat en" style="font-size:24px">${esc(d.example_en)}</div><div class="muted" style="font-size:16px;margin:6px 0 14px">${first?`⭐ 별 1개를 받았어요! (모은 별 ${p.stars}개)`:'다시 연습했어요! 잘했어요.'}<br>🔥 ${p.streak}일 연속 공부 중이에요</div><button class="btn" id="fin" style="margin-top:auto">계속하기</button></div>`;
     confetti();$('#fin').onclick=()=>{$('#layer').innerHTML='';L=null;render()}};
   draw();
 }
