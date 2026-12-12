@@ -107,7 +107,7 @@ input{font:inherit;font-size:17px}
 .mword{display:flex;flex-direction:column;align-items:center}.mword .en{font-size:56px;line-height:1.1}.mword small{color:var(--soft)}
 .phq{flex-direction:column;justify-content:center}
 .blank{display:inline-block;min-width:.8em;color:var(--sky);border-bottom:4px solid var(--sky);margin:0 2px}
-.opts.g1 .opt{text-align:center;font-size:24px}.pgcard{margin-top:12px;background:linear-gradient(135deg,#FFF8DB,#E8F0FC)}.pgrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pgb{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:'Jua';font-size:15px}.pgb span{font-size:30px}.pgb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opts.g1 .opt{text-align:center;font-size:24px}.pgcard{margin-top:12px;background:linear-gradient(135deg,#FFF8DB,#E8F0FC)}.pgrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pgb{display:flex;flex-direction:column;align-items:center;padding:10px 2px;white-space:nowrap;letter-spacing:-.3px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:'Jua';font-size:15px}.pgb span{font-size:30px}.pgb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .abcg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}.abc{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:22px;color:var(--pinkD);line-height:1.1;transition:transform .12s,background .12s}.abc small{font-size:14px;color:var(--mintD)}.abc.on{background:#FFE58A;border-color:var(--lemon);transform:scale(1.18);z-index:1}
 .slyr{text-align:center;font-size:17px;line-height:1.7;color:var(--soft)}.sline{margin:1px 0}.tapbig{display:block;width:100%;min-height:110px;border-radius:26px;background:var(--lemon);box-shadow:0 7px 0 var(--lemonD);font-size:44px;color:var(--ink)}.tapbig:active{transform:translateY(5px);box-shadow:0 2px 0 var(--lemonD)}.sl{padding:1px 4px;border-radius:8px}.sl.on{background:#FFE58A;color:var(--ink)}
 @keyframes hop{40%{transform:translateY(-14px)}}.hop{animation:hop .3s}
@@ -1260,7 +1260,7 @@ function phonicsView(){
   let h=`<div class="card phhero"><div class="row" style="gap:10px">${bear('happy',72)}<div class="grow"><div class="t" style="font-size:20px">영어 읽기 첫걸음, 파닉스!</div><div class="muted">글자 소리를 알면 처음 보는 단어도 읽을 수 있어요</div></div></div><button class="chromebadge" id="phhow" style="margin-top:8px">❓ 파닉스가 뭐예요?</button></div>
   <div class="chips" style="margin-top:12px">${PH.units.map((x,i)=>`<button class="chip ${ui===i?'on':''}" style="${cv(i)}" data-phu="${i}">${x.icon} ${i+1}. ${esc(x.name)}${phUnitDone(x)?' ✓':''}</button>`).join('')}</div>`;
   const nd=u.stages.filter(s=>done[s.id]).length;
-  if(ui===0){h+=`<div class="card pgcard"><div class="t" style="font-size:18px;margin-bottom:8px">🎪 알파벳 놀이터 <span class="muted" style="font-family:'Gowun Dodum';font-size:13px">순서를 놀면서 외워요</span></div><div class="pgrow"><button class="pgb" data-pg="match"><span>🧩</span>짝맞추기</button><button class="pgb" data-pg="song"><span>🎵</span>ABC 노래</button><button class="pgb" data-pg="dots"><span>🔗</span>점 잇기</button><button class="pgb" data-pg="miss"><span>🔍</span>빠진 글자</button></div></div>`;
+  if(ui===0){h+=`<div class="card pgcard"><div class="t" style="font-size:18px;margin-bottom:8px">🎪 알파벳 놀이터 <span class="muted" style="font-family:'Gowun Dodum';font-size:13px">순서를 놀면서 외워요</span></div><div class="pgrow"><button class="pgb" data-pg="match"><span>🧩</span>짝맞추기</button><button class="pgb" data-pg="song"><span>🎵</span>ABC송</button><button class="pgb" data-pg="dots"><span>🔗</span>점 잇기</button><button class="pgb" data-pg="miss"><span>🔍</span>빠진 글자</button></div></div>`;
     on('[data-pg]','click',el=>({match:pgMatch,song:pgSong,dots:()=>pgDots(0),miss:pgMiss})[el.dataset.pg]())}
   h+=`<div class="unit" style="background:var(${COLORS[ui%6][0]})"><div class="grow"><b>${ui+1}단원 · ${esc(u.name)}</b><small>${esc(u.sub)}</small></div><div style="text-align:center"><div style="font-size:30px">${u.icon}</div><small>${nd}/${u.stages.length}</small></div></div><div class="path">`;
   const ZIG=[0,48,72,48,0,-48,-72,-48];
@@ -1294,9 +1294,15 @@ const SONG_V=[[...SONG_L,["You can do it"],["You can sing it"],["Let's sing toge
 const SONG_TOK=[];SONG_V.forEach((v,vi)=>v.forEach((ln,li)=>ln.forEach((w,wi)=>SONG_TOK.push({v:vi,li,wi,w,l:w.length===1?w:null}))));
 // 음원 분석으로 잡은 대략의 시작 시각(초). 관리자가 '박자 맞추기'로 저장하면 그 값을 씀
 const SONG_EST=(()=>{const o=[],n1=SONG_TOK.filter(t=>t.v===0).length,n2=SONG_TOK.length-n1;for(let i=0;i<n1;i++)o.push(12.86+i*(44.6-12.86)/n1);for(let i=0;i<n2;i++)o.push(57.7+i*(87-57.7)/n2);return o})();
-let songTimes=null,songAud=null,songRaf=0,songTap=null;
-async function songLoadT(){if(songTimes)return songTimes;try{if(!USE_FB)songTimes=DB.get('abcsong',null);else{const d=await F.getDoc(F.doc(fdb,'meta','abcsong'));songTimes=d.exists()?d.data().t:null}}catch(e){}if(!songTimes||songTimes.length!==SONG_TOK.length)songTimes=null;return songTimes}
-async function songSaveT(t){if(!USE_FB)DB.set('abcsong',t);else await F.setDoc(F.doc(fdb,'meta','abcsong'),{t,at:Date.now()});songTimes=t}
+let songTimes=null,songOff=0,songAud=null,songRaf=0,songTap=null,songReady=null;
+// 노래의 박(반 박 포함) 시각: 음원 분석값. 사람이 누른 시각을 가장 가까운 박에 붙여 흔들림을 없앰
+const SONG_GRID=[2.37,2.66,2.95,3.23,3.51,3.8,4.09,4.38,4.67,4.95,5.22,5.5,5.78,6.07,6.36,6.65,6.94,7.22,7.5,7.79,8.08,8.36,8.64,8.93,9.22,9.51,9.8,10.12,10.45,10.74,11.03,11.34,11.66,11.95,12.24,12.52,12.79,13.08,13.37,13.65,13.93,14.22,14.51,14.8,15.09,15.37,15.65,15.94,16.23,16.52,16.81,17.09,17.37,17.66,17.95,18.23,18.51,18.8,19.09,19.38,19.67,19.95,20.22,20.51,20.81,21.1,21.39,21.66,21.94,22.23,22.52,22.8,23.08,23.37,23.66,23.94,24.22,24.51,24.8,25.09,25.38,25.67,25.96,26.24,26.52,26.81,27.1,27.38,27.65,27.95,28.24,28.51,28.79,29.08,29.37,29.66,29.95,30.23,30.51,30.79,31.07,31.36,31.65,31.94,32.23,32.52,32.81,33.09,33.37,33.66,33.95,34.24,34.53,34.88,35.22,35.51,35.81,36.1,36.39,36.73,37.08,37.37,37.66,37.95,38.24,38.52,38.8,39.09,39.38,39.67,39.96,40.24,40.52,40.8,41.08,41.37,41.66,41.95,42.24,42.52,42.79,43.08,43.37,43.67,43.96,44.23,44.51,44.8,45.09,45.37,45.65,45.94,46.23,46.52,46.81,47.09,47.37,47.66,47.95,48.24,48.53,48.81,49.09,49.38,49.67,49.95,50.22,50.52,50.81,51.1,51.39,51.66,51.94,52.23,52.52,52.81,53.1,53.38,53.66,53.95,54.24,54.52,54.8,55.09,55.38,55.67,55.96,56.24,56.52,56.81,57.1,57.39,57.68,57.97,58.26,58.55,58.84,59.13,59.42,59.71,60.0,60.28,60.56,60.85,61.14,61.43,61.72,62.01,62.3,62.58,62.86,63.15,63.44,63.73,64.02,64.31,64.6,64.89,65.18,65.46,65.74,66.01,66.29,66.58,66.87,67.18,67.48,67.76,68.03,68.32,68.61,68.89,69.17,69.46,69.75,70.04,70.33,70.61,70.89,71.18,71.47,71.76,72.05,72.33,72.61,72.9,73.19,73.48,73.77,74.05,74.33,74.62,74.91,75.2,75.49,75.77,76.05,76.34,76.63,76.92,77.21,77.5,77.79,78.08,78.37,78.65,78.92,79.2,79.48,79.77,80.06,80.35,80.64,80.92,81.2,81.49,81.78,82.06,82.34,82.63,82.92,83.2,83.48,83.77,84.06,84.35,84.64,84.92,85.19,85.48,85.77,86.06,86.36,86.63,86.91,87.2,87.49,87.77,88.05,88.34,88.63,88.92,89.21,89.49,89.77,90.05,90.33,90.63,90.93,91.21,91.49,91.78,92.07,92.35,92.62,92.91,93.2,93.48,93.76,94.04,94.32,94.61,94.9,95.18,95.46,95.75,96.04,96.33,96.62,96.91,97.2,97.48,97.76,98.03,98.31,98.59,98.87,99.15,99.43,99.71,99.99,100.29,100.59,100.88,101.17,101.46,101.75];
+function songSnap(T){if(!T)return T;let best=0,bd=1e9;for(let o=-.16;o<=.46;o+=.02){let d=0;for(const v of T){let m=9;for(const x of SONG_GRID){const e=Math.abs(x-v-o);if(e<m)m=e}d+=m}d+=Math.abs(o)*.5;if(d<bd){bd=d;best=o}}
+  const out=[];let prev=-1;for(const v of T){let m=9,k=v+best;for(const x of SONG_GRID)if(x>prev+.05&&Math.abs(x-v-best)<m){m=Math.abs(x-v-best);k=x}out.push(m<.2?k:v+best);prev=out[out.length-1]}return out}
+async function songLoadT(){let raw=null;try{if(!USE_FB)raw=DB.get('abcsong',null);else{const d=await F.getDoc(F.doc(fdb,'meta','abcsong'));raw=d.exists()?d.data():null}}catch(e){}
+  if(Array.isArray(raw))raw={t:raw};songOff=raw&&raw.off||0;songTimes=raw&&raw.t&&raw.t.length===SONG_TOK.length?songSnap(raw.t):null;return songTimes}
+async function songSaveT(t,off){const d={t,off:off||0,at:Date.now()};if(!USE_FB)DB.set('abcsong',d);else await F.setDoc(F.doc(fdb,'meta','abcsong'),d);songTimes=songSnap(t);songOff=d.off}
+let songRawT=null;
 function songStop(){cancelAnimationFrame(songRaf);if(songAud){songAud.pause();songAud.onended=null}songAud=null;document.querySelectorAll('.sl.on,.abc.on').forEach(e=>e.classList.remove('on'))}
 function songLyrics(v){return SONG_V[v].map((ln,li)=>`<div class="sline">${ln.map((w,wi)=>`<span class="sl" data-sv="${v}-${li}-${wi}">${esc(w.length===1?w.toUpperCase():w)}</span>`).join(' ')}</div>`).join('')}
 function songShow(k){document.querySelectorAll('.sl.on,.abc.on').forEach(e=>e.classList.remove('on'));if(k<0)return;const t=SONG_TOK[k];
@@ -1304,20 +1310,25 @@ function songShow(k){document.querySelectorAll('.sl.on,.abc.on').forEach(e=>e.cl
   const s=document.querySelector(`[data-sv="${t.v}-${t.li}-${t.wi}"]`);if(s)s.classList.add('on');
   if(t.l){const a=document.querySelector(`[data-abc="${t.l}"]`);if(a)a.classList.add('on')}
   const w=$('#sbear');if(w){w.classList.remove('hop');void w.offsetWidth;w.classList.add('hop')}}
-function songPlay(){songStop();phStop();const T=songTimes||SONG_EST;songAud=new Audio('audio/abc_song.mp3');let last=-2;
+async function songPlay(){songStop();phStop();await songReady;const T=(songTimes||SONG_EST).map(x=>x+songOff);songAud=new Audio('audio/abc_song.mp3');let last=-2;
   const tick=()=>{if(!songAud)return;const c=songAud.currentTime;let k=-1;for(let i=0;i<T.length;i++)if(T[i]<=c)k=i;const end=k>=0&&(k===T.length-1||SONG_TOK[k+1].v!==SONG_TOK[k].v)&&c-T[k]>3;if(end)k=-1;if(k!==last){last=k;songShow(k)}songRaf=requestAnimationFrame(tick)};
   songAud.onended=()=>{songStop();const b=$('#sgo');if(b)b.textContent='▶ 다시 부르기'};songAud.play().then(()=>{songRaf=requestAnimationFrame(tick)}).catch(()=>toast('노래를 틀지 못했어요. 소리를 켜고 다시 눌러 주세요'))}
 function pgSong(){
-  pgOpen('🎵 ABC 노래',`<div style="text-align:center"><div id="sbear" style="display:inline-block">${bear('happy',80)}</div></div>
+  pgOpen('🎵 ABC송',`<div style="text-align:center"><div id="sbear" style="display:inline-block">${bear('happy',80)}</div></div>
   <div class="abcg">${ABC.map(l=>`<button class="abc en" data-abc="${l}">${l.toUpperCase()}<small>${l}</small></button>`).join('')}</div>
   <div class="slyr en" id="slyr" data-v="0"><div class="muted" style="margin-bottom:2px">1절</div>${songLyrics(0)}</div>
   <div class="muted" style="text-align:center;margin:6px 0 10px">노래에 맞춰 불 켜진 글자를 따라 불러요 🎤 · 글자를 누르면 이름을 들려줘요</div>
-  <button class="btn" id="sgo" style="margin-top:auto">▶ 노래 시작</button>${st.user&&st.user.admin?`<button class="btn ghost" id="stap" style="margin-top:10px">🎯 박자 맞추기 (관리자)<span class="bsub">글자 불이 노래와 어긋나면 한 번 맞춰 주세요</span></button>`:''}`);
-  songLoadT();
+  <button class="btn" id="sgo" style="margin-top:auto">▶ 노래 시작</button>${st.user&&st.user.admin?`<div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost" id="soff-" style="font-size:15px">⏪ 불을 더 빨리<span class="bsub">0.1초</span></button><button class="btn ghost" id="soff+" style="font-size:15px">불을 더 늦게 ⏩<span class="bsub">0.1초</span></button></div><div class="muted" id="soffv" style="text-align:center;margin-top:4px"></div><button class="btn ghost" id="stap" style="margin-top:10px">🎯 박자 다시 맞추기 (관리자)<span class="bsub">처음부터 다시 눌러서 맞춰요</span></button>`:''}`);
+  songReady=songLoadT().then(t=>{const v=$('#soffv');if(v&&t)v.textContent=`불 켜지는 때: ${songOff>0?'+':''}${songOff.toFixed(1)}초 (모두에게 적용)`;return t});
   $('#sgo').onclick=()=>{$('#sgo').textContent='▶ 처음부터';songPlay()};
+  on2('#soff-','click',()=>songNudge(-.1));on2('#soff+','click',()=>songNudge(.1));
   if($('#stap'))$('#stap').onclick=songTapStart;
   document.querySelectorAll('[data-abc]').forEach(b=>b.onclick=()=>{if(songAud)return;phName(b.dataset.abc)});
 }
+const on2=(sel,ev,f)=>{const e=document.getElementById(sel.slice(1));if(e)e.addEventListener(ev,f)};
+async function songNudge(d){await songReady;if(!songTimes){toast('먼저 박자 맞추기를 해 주세요');return}songOff=Math.round((songOff+d)*10)/10;
+  const raw=USE_FB?null:DB.get('abcsong',null);try{if(USE_FB){await F.setDoc(F.doc(fdb,'meta','abcsong'),{off:songOff},{merge:true})}else{DB.set('abcsong',Object.assign({},Array.isArray(raw)?{t:raw}:raw,{off:songOff}))}}catch(e){toast('저장하지 못했어요');return}
+  $('#soffv').textContent=`불 켜지는 때: ${songOff>0?'+':''}${songOff.toFixed(1)}초 (모두에게 적용)`;if(songAud){const c=songAud.currentTime;songPlay().then(()=>{if(songAud)songAud.currentTime=c})}}
 /* 관리자: 노래를 들으며 글자·가사가 시작될 때마다 눌러서 박자 저장 */
 function songTapStart(){songStop();songTap=[];const nx=()=>SONG_TOK[songTap.length];
   const lab=t=>t?(t.l?t.l.toUpperCase():t.w):'';
@@ -1328,9 +1339,9 @@ function songTapStart(){songStop();songTap=[];const nx=()=>SONG_TOK[songTap.leng
   const show=()=>{const t=nx();$('#tapn').textContent=`${songTap.length} / ${SONG_TOK.length}`;if(t){songShow(songTap.length);$('#tapgo').textContent=lab(t)}};
   $('#tapgo').onclick=()=>{
     if(!songAud){songAud=new Audio('audio/abc_song.mp3');songAud.play();songAud.onended=()=>{songAud=null};show();return}
-    if(!nx())return;songTap.push(Math.max(0,+(songAud.currentTime-.12).toFixed(2)));
+    if(!nx())return;songTap.push(+songAud.currentTime.toFixed(2));
     if(nx())show();else{songStop();$('#tapn').textContent=`${SONG_TOK.length} / ${SONG_TOK.length} 끝!`;$('#tapgo').textContent='💾 저장하기';
-      $('#tapgo').onclick=async()=>{try{await songSaveT(songTap);toast('박자를 저장했어요! 모두의 노래에 바로 적용돼요 🎵');pgSong()}catch(e){toast('저장하지 못했어요: '+(e.code||e.message))}}}};
+      $('#tapgo').onclick=async()=>{try{await songSaveT(songTap,0);toast('박자를 저장했어요! 모두의 노래에 바로 적용돼요 🎵');pgSong()}catch(e){toast('저장하지 못했어요: '+(e.code||e.message))}}}};
   $('#tapun').onclick=()=>{if(songTap.length){songTap.pop();if(songAud)songAud.currentTime=Math.max(0,(songTap[songTap.length-1]||0)-1);show()}};
   $('#tapx').onclick=songTapStart;
 }
