@@ -384,8 +384,8 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 .gtline{position:absolute;left:49.2%;width:1.6%;top:30%;bottom:0;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);background:repeating-linear-gradient(#fff 0 26px,transparent 26px 52px);animation:gtl 0.9s linear infinite}
 @keyframes gtl{to{background-position:0 52px}}
 .gtwall{position:absolute;left:50%;top:0;transform-origin:50% 100%;border-radius:14px 14px 4px 4px;background:repeating-linear-gradient(0deg,#C9744A 0 22px,#B4603A 22px 24px),#C9744A;box-shadow:inset 0 0 0 5px #A65530,0 8px 0 #0002;display:flex;flex-direction:column;align-items:center;will-change:transform}
-.gtban{margin:8% 6% 0;padding:4px 12px;background:#FFF8E7;border:3px solid #6B4A2E;border-radius:12px;color:#3B2A25;font-weight:700;line-height:1.1;text-align:center;max-width:88%;word-break:keep-all}
-.gtdoor{position:absolute;left:31%;right:31%;bottom:0;height:52%;background:#FFE680;border-radius:40px 40px 0 0;overflow:hidden;box-shadow:inset 0 0 0 4px #6B4A2E;perspective:300px}
+.gtban{margin:7% 5% 0;padding:6px 14px;background:#FFF8E7;border:3px solid #6B4A2E;border-radius:12px;color:#3B2A25;font-weight:700;line-height:1.1;text-align:center;max-width:88%;word-break:keep-all}
+.gtdoor{position:absolute;left:30%;right:30%;bottom:0;height:50%;background:#FFE680;border-radius:40px 40px 0 0;overflow:hidden;box-shadow:inset 0 0 0 4px #6B4A2E;perspective:300px}
 .gtlight{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;background:radial-gradient(#FFFDF0,#FFE680)}
 .gtdoor i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#8B5A33,#A06A3E);box-shadow:inset 0 0 0 3px #6B4A2E;transition:transform .35s ease-in}
 .gtdoor .gl{left:0;transform-origin:0 50%;border-radius:40px 0 0 0}.gtdoor .gr{right:0;transform-origin:100% 50%;border-radius:0 40px 0 0}
@@ -393,7 +393,7 @@ label.lb{font-family:'Jua';font-size:15px;color:var(--soft)}
 .gtwall.open .gl{transform:rotateY(-85deg)}.gtwall.open .gr{transform:rotateY(85deg)}.gtwall.open .gtban{background:#DFF5D8;border-color:#57B142}
 .gtwall.hit{animation:gtshk .4s}.gtwall.hit .gtban{background:#FFE1E1;border-color:#E05555}
 @keyframes gtshk{0%,100%{margin-left:0}25%{margin-left:-10px}75%{margin-left:10px}}
-.gtme{position:absolute;left:50%;bottom:3%;height:28%;max-height:150px;transform:translate(-50%,0);transform-origin:50% 100%;z-index:3;animation:gtrun .4s ease-in-out infinite alternate;pointer-events:none}
+.gtme{position:absolute;left:50%;bottom:2%;height:30%;max-height:170px;transform:translate(-50%,0);transform-origin:50% 100%;z-index:3;animation:gtrun .4s ease-in-out infinite alternate;pointer-events:none}
 .gtme.go{animation:none;transition:transform .75s ease-in,opacity .75s;opacity:.15}.gtme.bump{animation:gtbump .5s}
 @keyframes gtrun{to{bottom:4.5%}}@keyframes gtbump{0%,100%{rotate:0}30%{rotate:-14deg}60%{rotate:10deg}}
 .gtboom{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(0);font-size:44px;color:#E05555;text-shadow:0 3px 0 #fff;z-index:4;pointer-events:none}.gtboom.show{animation:gtbm .8s}
@@ -1629,7 +1629,7 @@ async function makeShortcut(){
 /* ========== 게임: 카드 짝맞추기 / 풍선 터뜨리기 / 스피드 퀴즈 / 단어 기차 ==========
    출제 단어: '내가 배운 단어'(기본, 배운 단어가 충분할 때) 또는 난이도(기초~고급).
    별: 게임마다 하루 최대 3개(그날 가장 잘한 판 기준). 최고 기록 p.gb, 오늘 받은 별 p.gm{d:날짜,게임:별}. */
-const GAMES={match:['🃏','카드 짝맞추기','단어와 그림·뜻 카드를 뒤집어 짝 찾기','#C9DAF6','#EEF4FD'],balloon:['🎈','풍선 터뜨리기','들리는 단어의 풍선을 톡!','#FFD3C2','#FFF1EA'],speed:['⚡','스피드 퀴즈','30초 동안 몇 개나 맞힐까?','#FFE9A8','#FFF8DB'],train:['🚂','단어 기차','끝 글자로 이어 가는 영어 끝말잇기','#CDEBC4','#F0FAEC'],listen:['🎧','문장 듣고 고르기','들리는 영어 문장을 찾아요','#DCD2FF','#F3EFFF'],bingo:['🎯','단어 빙고','불러 주는 단어를 빙고판에서 톡!','#F9D5E5','#FFF0F6'],gate:['🚪','발음 첼린지','소리 내어 읽으면 문이 열려요!','#BFE6F2','#EEFAFD']};
+const GAMES={match:['🃏','카드 짝맞추기','단어와 그림·뜻 카드를 뒤집어 짝 찾기','#C9DAF6','#EEF4FD'],balloon:['🎈','풍선 터뜨리기','들리는 단어의 풍선을 톡!','#FFD3C2','#FFF1EA'],speed:['⚡','스피드 퀴즈','30초 동안 몇 개나 맞힐까?','#FFE9A8','#FFF8DB'],train:['🚂','단어 기차','끝 글자로 이어 가는 영어 끝말잇기','#CDEBC4','#F0FAEC'],listen:['🎧','문장 듣고 고르기','들리는 영어 문장을 찾아요','#DCD2FF','#F3EFFF'],bingo:['🎯','단어 빙고','불러 주는 단어를 빙고판에서 톡!','#F9D5E5','#FFF0F6'],gate:['🚪','발음 챌린지','소리 내어 읽으면 문이 열려요!','#BFE6F2','#EEFAFD']};
 const gOK=w=>w&&/^[a-z]{3,10}$/.test(w[1])&&w[2];
 function gMean(w){let m=String(w[2]).split('/').slice(0,2).join(', ').replace(/\([^)]*$/,'').trim();return m||w[2]}
 const gPic=w=>w[9]||'';
@@ -1663,7 +1663,7 @@ function gameView(){
   ${n<8?`<p class="muted" style="font-size:13px;margin:0 0 6px">단어를 8개 넘게 배우면 '내가 배운 단어'로 복습 게임을 할 수 있어요.</p>`:''}
   <div class="ggrid">${Object.entries(GAMES).map(([k,g])=>card(k,g)).join('')}</div>
   <div class="row" style="gap:8px;margin-top:16px;align-items:center"><span class="t" style="font-size:15px;white-space:nowrap">🚂 기차 방법</span><div class="seg grow"><button class="${tm?'':'on'}" data-gtm="pick">🧩 단어블럭</button><button class="${tm?'on':''}" data-gtm="type">⌨️ 직접 쓰기</button></div></div>
-  <p class="muted" style="font-size:13px;text-align:center;margin-top:10px">🔊 소리가 나와요. 풍선·문장 듣기·빙고는 소리를 켜고 해 주세요<br>🎤 발음 첼린지은 마이크로 내 목소리를 들어요 (크롬, 인터넷 필요)</p>
+  <p class="muted" style="font-size:13px;text-align:center;margin-top:10px">🔊 소리가 나와요. 풍선·문장 듣기·빙고는 소리를 켜고 해 주세요<br>🎤 발음 챌린지은 마이크로 내 목소리를 들어요 (크롬, 인터넷 필요)</p>
   <div class="gsec"><span class="t">🎈 놀이 게임</span><span class="muted">공부는 쉬고 신나게! (별은 없어요)</span></div>
   ${SET.funOff?`<div class="funoff">${bear('normal',64)}<div class="grow"><div class="t" style="font-size:18px">놀이 게임은 지금 쉬는 중이에요 🌙</div><div class="muted" style="font-size:14px">${st.user.admin?'관리자 화면(나 → 관리자 화면)에서 다시 켤 수 있어요':'영어 게임은 계속 할 수 있어요!'}</div></div></div>`:`<div class="ggrid">${Object.entries(FUN).map(([k,g])=>card(k,g,1)).join('')}</div>`}`;
 }
@@ -1809,7 +1809,7 @@ function gBingo(){gShell('bingo');const N=4,CALLS=18,SEC=9,board=gPick(N*N),deco
     $('#bno').onclick=()=>{if(busy||ci<0)return;const w=calls[ci];if(board.includes(w)){const b=$('#bno');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');msg('판 어딘가에 있어요! 다시 찾아봐요 👀')}else{busy=true;clk.pause();msg(`맞아요! <b class="en">${esc(w[1])}</b>(${esc(gMean(w))})는 판에 없어요 👍`);setTimeout(call,1100)}}};
   gCount(()=>{draw();GX={pause(){clk.pause()},resume(){if(!busy)clk.run()},stop(){clk.stop()}};call()},'불러 주는 단어를 빙고판에서 찾아요!')}
 
-/* ---------- 7. 발음 첼린지 (말해서 문 열기) ----------
+/* ---------- 7. 발음 챌린지 (말해서 문 열기) ----------
    벽(카드)이 다가오고, 적힌 영어를 소리 내어 정확히 읽으면 문이 열려 내 캐릭터가 통과한다. 60초 동안 통과한 수가 점수.
    브라우저 음성 인식(안드로이드 크롬 기준, 인터넷 필요). 안 되는 기기면 안내만 보여 줌. */
 const GATE_SEC=60;
@@ -1881,19 +1881,19 @@ function gGate(){gShell('gate');const SRC=window.SpeechRecognition||window.webki
         <img class="gtme" id="gtme" src="img/${me}.webp" alt=""><div class="gtboom t" id="gtboom">쿵!</div></div>
       <div class="gth"><span class="gtmic ${micOn?'on':''}" id="gtmic">🎤</span><span id="gth" class="grow">말해 보세요!</span></div>
       <div class="row" style="gap:10px"><button class="btn ghost" id="gtsay" style="flex:1;padding:12px">🔊 들어 보기</button><button class="btn ghost" id="gtskip" style="flex:1;padding:12px">⏭ 넘기기</button></div>`;
-      const s=$('#gtst');geo={W:s.clientWidth,H:s.clientHeight};geo.hz=geo.H*.3;geo.ny=geo.H*.86;
-      const wall=$('#gtw'),ww=Math.min(geo.W*.84,330);wall.style.width=ww+'px';wall.style.height=ww*.78+'px';geo.wh=ww*.78;
+      const s=$('#gtst');geo={W:s.clientWidth,H:s.clientHeight};geo.hz=geo.H*.3;geo.ny=geo.H*.97;
+      const wall=$('#gtw'),ww=geo.W*.96,wh=Math.min(ww*.95,geo.H*.9);wall.style.width=ww+'px';wall.style.height=wh+'px';geo.wh=wh;
       $('#gtsay').onclick=()=>{if(busy||over)return;mic.stop();ttsOne(cur.en,null,cur.s?false:true,()=>{if(!over)mic.start()})};
       $('#gtskip').onclick=()=>{if(busy||over)return;busy=true;const e=$('#gth');if(e)e.innerHTML=`넘겼어요 · <b class="en">${esc(cur.en)}</b>`;setTimeout(next,500)}}
-    function place(){const s=1/(1+4*(1-z)),y=geo.hz+(geo.ny-geo.hz)*s,w=$('#gtw');if(w){w.style.transform=`translate(-50%,${y-geo.wh}px) scale(${s})`;w.style.opacity=Math.min(1,z*6+.2)}}
+    function place(){const s=1/(1+1.3*(1-z)),y=geo.hz+(geo.ny-geo.hz)*s,w=$('#gtw');if(w){w.style.transform=`translate(-50%,${y-geo.wh}px) scale(${s})`;w.style.opacity=Math.min(1,z*8+.4)}}
     function next(){if(over)return;di++;if(di>=deck.length){deck=gateDeck(mode);di=0}cur=deck[di];z=0;lastHeard='';
       const n=cur.s?gWords(cur.en).length:cur.en.length;T=(cur.s?3.6+n*1.15:5+n*.2)*Math.max(.7,1-passed*.025);
       const w=$('#gtw'),me2=$('#gtme');w.classList.remove('open','hit');me2.classList.remove('go','bump');me2.style.transform='';
-      const L=cur.en.length;$('#gtwt').textContent=cur.en;$('#gtwt').style.fontSize=(cur.s?(L>22?20:L>14?24:28):(L>8?34:L>5?40:46))+'px';
+      const L=cur.en.length;$('#gtwt').textContent=cur.en;$('#gtwt').style.fontSize=(cur.s?(L>22?28:L>14?34:40):(L>8?48:L>5?58:68))+'px';
       $('#gten').textContent=cur.en;$('#gten').style.fontSize=(cur.s?(L>24?22:L>16?25:28):34)+'px';$('#gtpic').textContent=cur.pic||'';$('#gtko').textContent=cur.ko||'';
       const e=$('#gth');if(e)e.textContent='말해 보세요!';place();busy=false}
     function pass(){busy=true;passed++;hud();const w=$('#gtw'),m=$('#gtme');w.classList.add('open');
-      const s=1/(1+4*(1-z)),y=geo.hz+(geo.ny-geo.hz)*s,mb=geo.H*.97;
+      const s=1/(1+1.3*(1-z)),y=geo.hz+(geo.ny-geo.hz)*s,mb=geo.H*.98;
       setTimeout(()=>{if(over)return;m.classList.add('go');m.style.transform=`translate(-50%,${y-mb}px) scale(${Math.max(.15,s*.55)})`},180);
       const e=$('#gth');if(e)e.innerHTML=`👏 <b class="en">${esc(cur.en)}</b> 통과!`;setTimeout(next,1050)}
     function crash(){busy=true;const w=$('#gtw'),m=$('#gtme'),b=$('#gtboom');w.classList.add('hit');m.classList.add('bump');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');
