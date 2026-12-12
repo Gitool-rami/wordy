@@ -1827,8 +1827,8 @@ function gBingo(){gShell('bingo');const N=4,CALLS=18,SEC=9,board=gPick(N*N),deco
 
 /* ---------- 8. 문장 조립 (한글 뜻 → 영어 블록을 순서대로) ----------
    위에 한국어 문장, 아래에 섞인 영어 블록. 맞는 순서대로 누르면 한 칸씩 채워짐(틀리면 흔들림).
-   10문장, 짧은 것부터. 뒤 5문장은 가짜 블록 1~2개 섞임. 같은 자리에서 2번 틀리면 다음 블록이 반짝(힌트). */
-const SB_N=10;
+   한 판 5문장, 짧은 것부터. 3번째 문장부터 가짜 블록 1~2개 섞임. 같은 자리에서 2번 틀리면 다음 블록이 반짝(힌트). */
+const SB_N=5;
 function sbTok(en){const t=plain(en).trim().split(/\s+/).filter(Boolean);let end='';const m=t.length&&t[t.length-1].match(/^(.*?)([.!?]+)$/);if(m&&m[1]){t[t.length-1]=m[1];end=m[2]}return {t,end}}
 function sbDeck(){const src=gSrc(),nS=x=>({en:x[1],ko:x[2],src:null}),seen=new Set(),out=[];
   let base;
@@ -1838,12 +1838,12 @@ function sbDeck(){const src=gSrc(),nS=x=>({en:x[1],ko:x[2],src:null}),seen=new S
   let items=base.map(nS);if(src==='me'||src<=1)items=items.concat(lsPool());
   const max=src!=='me'&&src>=3?12:9;
   items=items.filter(x=>{const n=sbTok(x.en).t.length;if(n<2||n>max||seen.has(x.en)||!x.ko)return false;seen.add(x.en);return true});
-  out.push(...gBuckets(items,x=>sbTok(x.en).t.length,[[3,3],[5,4],[99,3]]));
+  out.push(...gBuckets(items,x=>sbTok(x.en).t.length,[[3,2],[5,2],[99,1]]));
   for(const x of shuffle(items)){if(out.length>=SB_N)break;if(!out.includes(x))out.push(x)}
   return out.slice(0,SB_N)}
 async function gBuild(){gShell('build');$('#lb').innerHTML=`<div class="gcd">${bear('normal',100)}<div class="t" style="font-size:19px">문장을 불러오는 중이에요</div></div>`;
   await needDaily();if(!L||L.game!=='build')return;
-  const qs=sbDeck();if(qs.length<5){$('#lb').innerHTML=`<div class="gcd">${bear('sad',100)}<div class="t" style="font-size:19px">문장이 부족해요. 다른 난이도를 골라 주세요</div><button class="btn ghost" id="fin" style="max-width:260px">게임 목록으로</button></div>`;$('#fin').onclick=gClose;return}
+  const qs=sbDeck();if(qs.length<3){$('#lb').innerHTML=`<div class="gcd">${bear('sad',100)}<div class="t" style="font-size:19px">문장이 부족해요. 다른 난이도를 골라 주세요</div><button class="btn ghost" id="fin" style="max-width:260px">게임 목록으로</button></div>`;$('#fin').onclick=gClose;return}
   const R=qs.length;let r=0,perfect=0,miss=0,busy=true,cur=null,pos=0,wrongHere=0,errs=0,tiles=[];
   const clk=gClock(0,v=>hud(),()=>{});
   const hud=()=>gHud(`🧱 ${Math.min(r+1,R)}/${R} · ⏱ ${clk.v|0}초`);
@@ -1851,7 +1851,7 @@ async function gBuild(){gShell('build');$('#lb').innerHTML=`<div class="gcd">${b
   const msg=h=>{const m=$('#sbm');if(m)m.innerHTML=h};
   const drawLine=()=>{$('#sbl').innerHTML=cur.t.map((w,j)=>j<pos?`<span class="sbs on en">${esc(w)}</span>`:`<span class="sbs ${j===pos?'nx':''}" style="min-width:${Math.max(34,w.length*11)}px"></span>`).join('')+(cur.end?`<span class="sbend en">${esc(cur.end)}</span>`:'')};
   const q=()=>{const x=qs[r];const {t,end}=sbTok(x.en);cur={x,t,end};pos=0;wrongHere=0;errs=0;
-    const ex=[];if(r>=5){for(let i=0;i<(t.length<=4?1:2);i++){const e=extra(t.concat(ex));if(e)ex.push(e)}}
+    const ex=[];if(r>=2){for(let i=0;i<(t.length<=4?1:2);i++){const e=extra(t.concat(ex));if(e)ex.push(e)}}
     tiles=shuffle([...t.map(w=>({w,ok:1})),...ex.map(w=>({w,ok:0}))]);hud();
     $('#lb').innerHTML=`<div class="sbq">${bear('normal',62)}<div class="bubble t sbko">${esc(x.ko)}</div></div>
       <div class="t sbtt">영어 블록을 순서대로 눌러 문장을 만들어요</div>
@@ -1874,8 +1874,8 @@ async function gBuild(){gShell('build');$('#lb').innerHTML=`<div class="gcd">${b
     let gone=false;const go=()=>{if(gone||!L||L.game!=='build')return;gone=true;r++;if(r<R){clk.run();q()}else end()};
     $('#sbsay').onclick=()=>playClip(cur.x.src,cur.x.en,null,false);
     playClip(cur.x.src,cur.x.en,null,false,()=>setTimeout(go,ok?700:1400));setTimeout(go,8000)};
-  const end=()=>{stopAud();clk.stop();const sn=perfect>=9?3:perfect>=6?2:1;
-    gFinish('build',sn,perfect,perfect>=9?'문장 조립 왕! 🏗️':'문장을 다 만들었어요!',`${R}문장 중 <b>${perfect}개</b>를 한 번도 안 틀리고 만들었어요<br>⏱ ${Math.round(clk.v)}초`)};
+  const end=()=>{stopAud();clk.stop();const sn=perfect>=R?3:perfect>=R-2?2:1;
+    gFinish('build',sn,perfect,perfect>=R?'문장 조립 왕! 🏗️':'문장을 다 만들었어요!',`${R}문장 중 <b>${perfect}개</b>를 한 번도 안 틀리고 만들었어요<br>⏱ ${Math.round(clk.v)}초`)};
   gCount(()=>{GX={pause(){clk.pause();stopAud()},resume(){if(!busy)clk.run()},stop(){clk.stop();stopAud()}};q();clk.run()},'한글 뜻에 맞게 영어 블록을 순서대로!')}
 
 /* ---------- 7. 발음 관문 (말해서 문 열기) ----------
