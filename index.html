@@ -107,7 +107,13 @@ input{font:inherit;font-size:17px}
 .mword{display:flex;flex-direction:column;align-items:center}.mword .en{font-size:56px;line-height:1.1}.mword small{color:var(--soft)}
 .phq{flex-direction:column;justify-content:center}
 .blank{display:inline-block;min-width:.8em;color:var(--sky);border-bottom:4px solid var(--sky);margin:0 2px}
-.opts.g1 .opt{text-align:center;font-size:24px}.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mgrid>div{display:grid;gap:10px}.mcard{min-height:62px;border-radius:18px;border:3px solid var(--line);background:#fff;box-shadow:0 4px 0 var(--line);font-size:36px;color:var(--pinkD)}.mcard.lo{color:var(--mintD)}.mcard.sel{border-color:var(--sky);background:#EAF6FF}.mcard.ok{border-color:var(--mint);background:#E6FAF1;color:#9BC9A8;box-shadow:none}.mcard.no{border-color:var(--red);background:#FFECEE}
+.opts.g1 .opt{text-align:center;font-size:24px}.pgcard{margin-top:12px;background:linear-gradient(135deg,#FFF8DB,#E8F0FC)}.pgrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pgb{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:'Jua';font-size:15px}.pgb span{font-size:30px}.pgb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.abcg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}.abc{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:22px;color:var(--pinkD);line-height:1.1;transition:transform .12s,background .12s}.abc small{font-size:14px;color:var(--mintD)}.abc.on{background:#FFE58A;border-color:var(--lemon);transform:scale(1.18);z-index:1}
+.slyr{text-align:center;font-size:17px;line-height:1.9;color:var(--soft)}.sl{padding:1px 4px;border-radius:8px}.sl.on{background:#FFE58A;color:var(--ink)}
+@keyframes hop{40%{transform:translateY(-14px)}}.hop{animation:hop .3s}
+.dot text{font-family:'Fredoka';font-weight:600;font-size:17px;fill:#3B2A25;pointer-events:none}.dot .dc{fill:#fff;stroke:#3D6FCB;stroke-width:3}.dot.nx .dc{fill:#FFE58A;stroke:#F2B705;r:10}.dot.ok .dc{fill:#3D6FCB}.dot.ok text{fill:#B8AEA5}.dot{cursor:pointer}
+.mseq{display:flex;justify-content:center;gap:10px;font-size:46px;margin:10px 0 24px;color:var(--pinkD)}.mseq .blank{min-width:1em;text-align:center}.fillin{color:var(--mintD)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mgrid>div{display:grid;gap:10px}.mcard{min-height:62px;border-radius:18px;border:3px solid var(--line);background:#fff;box-shadow:0 4px 0 var(--line);font-size:36px;color:var(--pinkD)}.mcard.lo{color:var(--mintD)}.mcard.sel{border-color:var(--sky);background:#EAF6FF}.mcard.ok{border-color:var(--mint);background:#E6FAF1;color:#9BC9A8;box-shadow:none}.mcard.no{border-color:var(--red);background:#FFECEE}
 .opts.g2{grid-template-columns:1fr 1fr}.opts.g3{grid-template-columns:repeat(3,1fr)}.opts.g5{grid-template-columns:repeat(5,1fr)}
 .opts.g2 .opt,.opts.g3 .opt,.opts.g5 .opt{text-align:center;font-size:30px;padding:10px 4px;min-height:72px}
 .tile.big{font-size:30px;min-width:52px;min-height:58px}
@@ -1232,6 +1238,8 @@ function phonicsView(){
   let h=`<div class="card phhero"><div class="row" style="gap:10px">${bear('happy',72)}<div class="grow"><div class="t" style="font-size:20px">영어 읽기 첫걸음, 파닉스!</div><div class="muted">글자 소리를 알면 처음 보는 단어도 읽을 수 있어요</div></div></div><button class="chromebadge" id="phhow" style="margin-top:8px">❓ 파닉스가 뭐예요?</button></div>
   <div class="chips" style="margin-top:12px">${PH.units.map((x,i)=>`<button class="chip ${ui===i?'on':''}" style="${cv(i)}" data-phu="${i}">${x.icon} ${i+1}. ${esc(x.name)}${phUnitDone(x)?' ✓':''}</button>`).join('')}</div>`;
   const nd=u.stages.filter(s=>done[s.id]).length;
+  if(ui===0){h+=`<div class="card pgcard"><div class="t" style="font-size:18px;margin-bottom:8px">🎪 알파벳 놀이터 <span class="muted" style="font-family:'Gowun Dodum';font-size:13px">순서를 놀면서 외워요</span></div><div class="pgrow"><button class="pgb" data-pg="song"><span>🎵</span>ABC 노래</button><button class="pgb" data-pg="dots"><span>🔗</span>점 잇기</button><button class="pgb" data-pg="miss"><span>🔍</span>빠진 글자</button></div></div>`;
+    on('[data-pg]','click',el=>({song:pgSong,dots:()=>pgDots(0),miss:pgMiss})[el.dataset.pg]())}
   h+=`<div class="unit" style="background:var(${COLORS[ui%6][0]})"><div class="grow"><b>${ui+1}단원 · ${esc(u.name)}</b><small>${esc(u.sub)}</small></div><div style="text-align:center"><div style="font-size:30px">${u.icon}</div><small>${nd}/${u.stages.length}</small></div></div><div class="path">`;
   const ZIG=[0,48,72,48,0,-48,-72,-48];
   u.stages.forEach((s,g)=>{const sv=done[s.id]||0,isCur=g===cur,lock=!sv&&!isCur,x=ZIG[g%8];
@@ -1251,6 +1259,83 @@ function phSheet(u,i){
   <div class="wrapchips" style="margin:10px 0 16px">${s.items.map(it=>`<span class="chip en" style="box-shadow:none">${it.t==='W'||it.t==='E'?esc(it.pic)+' ':''}${esc(phItemLabel(it))}</span>`).join('')}</div>
   <button class="btn" id="go">${sv?'다시 연습하기':'시작하기'}</button>`);
   $('#go').onclick=()=>{closeSheet();phStart(u,s)};
+}
+
+/* --- 알파벳 놀이터: ABC 노래 · 점 잇기 · 빠진 글자 찾기 --- */
+const ABC='abcdefghijklmnopqrstuvwxyz'.split('');
+let PG=null,actx=null;
+function pgOpen(title,body){phStop();PG={tm:[]};$('#layer').innerHTML=`<div class="lesson"><div class="in"><div class="lhead"><button class="x" id="pgx" aria-label="닫기">✕</button><div class="t grow" style="font-size:20px">${title}</div></div><div class="lbody" id="pgb">${body}</div></div></div>`;$('#pgx').onclick=pgClose}
+function pgClose(){if(PG){PG.tm.forEach(clearTimeout);PG.stop=true}songStop();phStop();PG=null;$('#layer').innerHTML='';render()}
+/* ABC 노래: 전래 멜로디(작은 별, 저작권 없음)를 기기에서 연주 */
+const NOTE={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,C5:523.25};
+// [음, 박자, 불 켤 글자(또는 가사)]
+const SONG=[['C4',1,'a'],['C4',1,'b'],['G4',1,'c'],['G4',1,'d'],['A4',1,'e'],['A4',1,'f'],['G4',2,'g'],
+ ['F4',1,'h'],['F4',1,'i'],['E4',1,'j'],['E4',1,'k'],['D4',.5,'l'],['D4',.5,'m'],['D4',.5,'n'],['D4',.5,'o'],['C4',2,'p'],
+ ['G4',1,'q'],['G4',1,'r'],['F4',2,'s'],['E4',1,'t'],['E4',1,'u'],['D4',2,'v'],
+ ['G4',1,'w'],['G4',1,'w'],['F4',2,'x'],['E4',1,'y'],['E4',1,'and'],['D4',2,'z'],
+ ['C4',1,'Now'],['C4',1,'I'],['G4',1,'know'],['G4',1,'my'],['A4',1,'A'],['A4',1,'B'],['G4',2,"C's"],
+ ['F4',1,'Next'],['F4',1,'time'],['E4',1,"won't"],['E4',1,'you'],['D4',1,'sing'],['D4',1,'with'],['C4',2,'me?']];
+let songT=[];
+function songStop(){songT.forEach(clearTimeout);songT=[];try{actx&&actx.suspend&&0}catch(e){}document.querySelectorAll('.sl.on,.abc.on').forEach(e=>e.classList.remove('on'))}
+function tone(f,t0,d){const o=actx.createOscillator(),g=actx.createGain(),o2=actx.createOscillator(),g2=actx.createGain();o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.15;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.32,t0+.02);g.gain.exponentialRampToValueAtTime(.12,t0+d*.6);g.gain.exponentialRampToValueAtTime(.001,t0+d*.98);
+  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(actx.destination);o.start(t0);o2.start(t0);o.stop(t0+d);o2.stop(t0+d)}
+function songPlay(slow){songStop();phStop();actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume();
+  const beat=slow?.62:.46;let t=0;const t0=actx.currentTime+.15;
+  SONG.forEach(([n,b,l],i)=>{tone(NOTE[n],t0+t,b*beat*.95);songT.push(setTimeout(()=>{document.querySelectorAll('.abc.on,.sl.on').forEach(e=>e.classList.remove('on'));
+      const el=l.length===1&&i<28?document.querySelector(`[data-abc="${l}"]`):document.querySelector(`[data-sl="${i}"]`);if(el){el.classList.add('on');if(el.dataset.abc)el.scrollIntoView({block:'nearest'})}
+      const w=document.querySelector('#sbear');if(w){w.classList.remove('hop');void w.offsetWidth;w.classList.add('hop')}},(t+.15)*1000));t+=b*beat});
+  songT.push(setTimeout(()=>{document.querySelectorAll('.abc.on,.sl.on').forEach(e=>e.classList.remove('on'));const b=$('#sgo');if(b)b.textContent='▶ 다시 부르기'},(t+.4)*1000))}
+function pgSong(){
+  pgOpen('🎵 ABC 노래',`<div style="text-align:center"><div id="sbear" style="display:inline-block">${bear('happy',86)}</div></div>
+  <div class="abcg">${ABC.map(l=>`<button class="abc en" data-abc="${l}">${l.toUpperCase()}<small>${l}</small></button>`).join('')}</div>
+  <div class="slyr en">${SONG.map((x,i)=>i>=28?`<span class="sl" data-sl="${i}">${esc(x[2])}</span>`:'').join(' ')}</div>
+  <div class="muted" style="text-align:center;margin:6px 0 10px">멜로디에 맞춰 불 켜진 글자를 따라 불러요 🎤 · 글자를 누르면 이름을 들려줘요</div>
+  <div style="display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:auto"><button class="btn" id="sgo">▶ 노래 시작</button><button class="btn sky" id="sslow">🐢 천천히</button></div>`);
+  $('#sgo').onclick=()=>{$('#sgo').textContent='▶ 처음부터';songPlay(false)};$('#sslow').onclick=()=>songPlay(true);
+  document.querySelectorAll('[data-abc]').forEach(b=>b.onclick=()=>{songStop();phName(b.dataset.abc)});
+}
+/* 점 잇기: 순서대로 글자 점을 눌러 그림 완성 */
+function dotShape(kind,n){let P=[];
+  const even=(f,m)=>{const D=[];for(let i=0;i<=2000;i++)D.push(f(i/2000));const L=[0];for(let i=1;i<D.length;i++)L.push(L[i-1]+Math.hypot(D[i][0]-D[i-1][0],D[i][1]-D[i-1][1]));const T=L[L.length-1],o=[];let j=0;for(let k=0;k<m;k++){const d=T*k/m;while(L[j+1]<d)j++;o.push(D[j])}return o};
+  if(kind==='star'){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?.42:1;P.push([Math.cos(a)*r,Math.sin(a)*r])}}
+  else if(kind==='heart')P=even(u=>{const t=Math.PI*2*u;return [16*Math.sin(t)**3/16.5,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17-.12]},n);
+  else if(kind==='balloon')P=even(u=>{const t=Math.PI*2*u;return [.86*Math.sin(t),-.98*Math.cos(t)+.08*Math.sin(t)**2-.04]},n);
+  else{for(let i=0;i<n;i++){const a=-Math.PI/2+Math.PI*2*i/n,r=i%2?.62:1;P.push([Math.cos(a)*r,Math.sin(a)*r])}}
+  return P}
+const DOTS=[['star','⭐','별','A',10,'#F7CF48'],['heart','💗','하트','a',16,'#F9B7B0'],['balloon','🎈','풍선','A',26,'#FF8FA3'],['sun','☀️','해님','a',26,'#FFB648']];
+function pgDots(k=0){
+  const [kind,emo,name,cs,n,col]=DOTS[k],pts=dotShape(kind,n),W=320,S=130,cx=160,cy=160,xy=pts.map(([x,y])=>[cx+x*S,cy+y*S]),lab=i=>cs==='A'?ABC[i].toUpperCase():ABC[i];
+  let at=0;
+  pgOpen('🔗 점 잇기',`<div class="chips" style="justify-content:center">${DOTS.map((d,i)=>`<button class="chip ${i===k?'on':''}" style="${cv(i)}" data-dk="${i}">${d[1]} ${d[2]}</button>`).join('')}</div>
+  <div class="q-title" style="text-align:center;margin:4px 0" id="dmsg"><span class="en">${lab(0)}</span>부터 순서대로 눌러요!</div>
+  <svg id="dsv" viewBox="0 0 ${W} ${W}" style="width:100%;max-width:400px;margin:0 auto;display:block;touch-action:manipulation"><polygon id="dfill" points="${xy.map(p=>p.join(',')).join(' ')}" fill="${col}" opacity="0"/><polyline id="dline" fill="none" stroke="#3D6FCB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points=""/>
+  ${xy.map(([x,y],i)=>{const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy)||1,tx=x+dx/l*17,ty=y+dy/l*17;return `<g class="dot" data-d="${i}"><circle cx="${x}" cy="${y}" r="15" fill="transparent"/><circle class="dc" cx="${x}" cy="${y}" r="7"/><text x="${tx}" y="${ty+6}" text-anchor="middle">${lab(i)}</text></g>`}).join('')}
+  <text id="demo" pointer-events="none" x="${cx}" y="${cy+28}" text-anchor="middle" font-size="80" opacity="0">${emo}</text></svg>`);
+  document.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>pgDots(+b.dataset.dk));
+  const line=[];document.querySelectorAll('[data-d]').forEach(g=>g.onclick=()=>{const i=+g.dataset.d;if(at>=n)return;
+    if(i!==at){g.classList.add('shake');setTimeout(()=>g.classList.remove('shake'),400);$('#dmsg').innerHTML=`<span class="en">${lab(at)}</span>를 찾아봐요!`;phStop();phName(ABC[at]);return}
+    g.classList.add('ok');line.push(xy[i].join(','));at++;if(at===n)line.push(xy[0].join(','));$('#dline').setAttribute('points',line.join(' '));phStop();phName(ABC[i]);
+    if(at<n){$('#dmsg').innerHTML=`다음은 <span class="en">${lab(at)}</span>!`;const nx=document.querySelector(`[data-d="${at}"]`);document.querySelectorAll('.dot.nx').forEach(e=>e.classList.remove('nx'));nx&&nx.classList.add('nx')}
+    else{document.querySelectorAll('.dot.nx').forEach(e=>e.classList.remove('nx'));$('#dfill').style.transition='opacity .6s';$('#dfill').setAttribute('opacity','.85');$('#demo').style.transition='opacity .6s';$('#demo').setAttribute('opacity','1');$('#dmsg').innerHTML=`${emo} ${name} 완성! ${pick(PRAISE)}`;confetti();
+      PG.tm.push(setTimeout(()=>{const b=document.createElement('button');b.className='btn';b.style.marginTop='12px';b.textContent=k<DOTS.length-1?`다음 그림: ${DOTS[k+1][1]} ${DOTS[k+1][2]}`:'처음 그림부터 다시';b.onclick=()=>pgDots((k+1)%DOTS.length);$('#pgb').appendChild(b)},900))}});
+  document.querySelector('[data-d="0"]').classList.add('nx');
+}
+/* 빠진 글자 찾기 */
+function pgMiss(){
+  const R=10;let r=0,ok=0;
+  pgOpen('🔍 빠진 글자 찾기','<div id="mq" style="flex:1;display:flex;flex-direction:column"></div>');
+  const next=()=>{if(!PG)return;if(r>=R){$('#mq').innerHTML=`<div class="done">${bear('wow',130)}<h2>${ok===R?'완벽해요!':'다 했어요!'}</h2><div class="bigstar">${starStr(ok>=R?3:ok>=R-2?2:1)}</div><div class="muted">${R}문제 중 ${ok}개 맞혔어요</div><button class="btn" id="mre" style="margin-top:auto">한 번 더!</button><button class="btn ghost" id="mex" style="margin-top:12px">그만하기</button></div>`;confetti();$('#mre').onclick=pgMiss;$('#mex').onclick=pgClose;return}
+    const up=r%2===0,len=r<4?4:5,st0=Math.floor(Math.random()*(26-len+1)),seq=ABC.slice(st0,st0+len),hole=r<4?1+Math.floor(Math.random()*(len-2)):Math.floor(Math.random()*len),ans=seq[hole];
+    const pool=shuffle(ABC.filter(x=>x!==ans&&!seq.includes(x)).sort((a,b)=>Math.abs(ABC.indexOf(a)-ABC.indexOf(ans))-Math.abs(ABC.indexOf(b)-ABC.indexOf(ans))).slice(0,5)).slice(0,2),opts=shuffle([ans,...pool]),f=l=>up?l.toUpperCase():l;
+    $('#mq').innerHTML=`<div class="muted" style="text-align:center">${r+1} / ${R}</div><div class="q-title" style="text-align:center">빈칸에 들어갈 글자는?</div>
+      <div class="mseq en">${seq.map((l,i)=>i===hole?'<span class="blank">?</span>':`<span>${f(l)}</span>`).join('')}</div>
+      <div class="opts g3">${opts.map(o=>`<button class="opt en" data-mo="${o}">${f(o)}</button>`).join('')}</div><div style="flex:1"></div><div id="mf"></div>`;
+    document.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const o=b.dataset.mo;document.querySelectorAll('[data-mo]').forEach(e=>{e.disabled=true;if(e.dataset.mo===ans)e.classList.add('ok')});
+      const good=o===ans;if(good)ok++;else b.classList.add('no');r++;phStop();
+      $('.mseq .blank').outerHTML=`<span class="fillin pop">${f(ans)}</span>`;phSeq(seq.map(l=>d=>phName(l,d)));
+      $('#mf').innerHTML=`<div class="fb ${good?'good':'bad'}"><h3>${good?'⭐ '+pick(PRAISE):'💗 정답은 '+f(ans)+'!'}</h3><p class="en" style="font-size:22px">${seq.map(f).join(' ')}</p><button class="btn ${good?'mint':'red'}" id="mc">계속하기</button></div>`;$('#mc').onclick=next})};
+  next();
 }
 
 /* --- 레슨 --- */
