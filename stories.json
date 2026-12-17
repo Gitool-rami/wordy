@@ -1382,6 +1382,487 @@
      "ko": "너"
     }
    }
+  },
+  {
+   "id": "s1e4",
+   "season": 1,
+   "no": 4,
+   "level": "초급",
+   "title_en": "Sweet Snack with Berry!",
+   "title_ko": "베리와 함께 달콤한 간식 시간!",
+   "characters": [
+    "wordy",
+    "berry",
+    "tori",
+    "mongi",
+    "dino"
+   ],
+   "cover": "stories/s1e4/cover.webp",
+   "unlock": [
+    "berry"
+   ],
+   "keywords": [
+    [
+     "hungry",
+     "배고픈"
+    ],
+    [
+     "snack",
+     "간식"
+    ],
+    [
+     "berry",
+     "베리"
+    ],
+    [
+     "sweet",
+     "달콤한"
+    ],
+    [
+     "yummy",
+     "맛있는"
+    ],
+    [
+     "share",
+     "나누다"
+    ]
+   ],
+   "pages": [
+    {
+     "img": "stories/s1e4/p01.webp",
+     "en": "The school bell rings! Ding-dong!\nIt is snack time for everyone.",
+     "ko": "학교 종이 울려요! 딩동!\n모두가 기다리던 간식 시간이에요."
+    },
+    {
+     "img": "stories/s1e4/p02.webp",
+     "en": "Wordy's tummy makes a loud sound.\n\"Rumble! Oh, no! I am so hungry!\"",
+     "ko": "워디의 배에서 큰 소리가 나요.\n\"꼬르륵! 이런! 나 너무 배고파!\""
+    },
+    {
+     "img": "stories/s1e4/p03.webp",
+     "en": "Wordy looks inside his yellow bag.\nHe forgot his snack at home!",
+     "ko": "워디가 노란 가방 안을 들여다보아요.\n집에 간식을 두고 왔어요!"
+    },
+    {
+     "img": "stories/s1e4/p04.webp",
+     "en": "\"Hello, friends! I am Berry.\"\nA cute little brown bear walks in with a basket.",
+     "ko": "\"안녕, 친구들! 나는 베리야.\"\n귀여운 갈색 아기곰이 바구니를 들고 걸어와요."
+    },
+    {
+     "img": "stories/s1e4/p05.webp",
+     "en": "Berry sees Wordy's sad face.\n\"Are you hungry, Wordy?\"",
+     "ko": "베리가 시무룩한 워디의 얼굴을 보아요.\n\"워디야, 배고프니?\""
+    },
+    {
+     "img": "stories/s1e4/p06.webp",
+     "en": "\"I have many sweet berries and cookies. Have some! Let's eat together!\"",
+     "ko": "\"난 달콤한 베리랑 쿠키가 아주 많아. 좀 먹어 봐! 우리 같이 먹자!\""
+    },
+    {
+     "img": "stories/s1e4/p07.webp",
+     "en": "Wordy's eyes shine brightly.\n\"Thank you, Berry! You are so kind!\"",
+     "ko": "워디의 눈이 반짝반짝 빛나요.\n\"고마워, 베리! 넌 정말 친절하구나!\""
+    },
+    {
+     "img": "stories/s1e4/p08.webp",
+     "en": "Wordy takes a big red berry.\nTori, Mongi, and Dino join them too!",
+     "ko": "워디가 커다란 빨간 베리를 집어요.\n토리, 몽이, 디노도 함께 모여요!"
+    },
+    {
+     "img": "stories/s1e4/p09.webp",
+     "en": "Munch, munch! \"Mmm, it is sweet! This snack is so yummy!\"",
+     "ko": "냠냠! \"음, 정말 달콤해! 이 간식 진짜 맛있다!\""
+    },
+    {
+     "img": "stories/s1e4/p10.webp",
+     "en": "Everyone laughs and talks happily.\nSnack time is the best time!",
+     "ko": "모두가 즐겁게 웃으며 이야기를 나누어요.\n간식 시간은 최고로 신나는 시간이에요!"
+    },
+    {
+     "img": "stories/s1e4/p11.webp",
+     "en": "Wordy opens his blue Word Book.\nHe writes \"S-N-A-C-K\" and \"Y-U-M-M-Y!\"",
+     "ko": "워디가 파란 워드북을 펼쳐요.\n\"S-N-A-C-K\"과 \"Y-U-M-M-Y!\"를 적어요."
+    },
+    {
+     "img": "stories/s1e4/p12.webp",
+     "en": "Wordy, Berry, Tori, Mongi, and Dino cheer.\nSharing food makes friends closer!",
+     "ko": "워디, 베리, 토리, 몽이, 디노가 환호해요.\n음식을 나누면 친구와 더 가까워져요!"
+    }
+   ],
+   "words": {
+    "a": {
+     "base": "a",
+     "ko": "하나의 (뜻 없이 붙는 말)"
+    },
+    "am": {
+     "base": "be",
+     "ko": "~이다 (I am = 나는 ~이야)"
+    },
+    "and": {
+     "base": "and",
+     "ko": "그리고, ~와"
+    },
+    "are": {
+     "base": "be",
+     "ko": "~이다 (Are you ~? = 너 ~하니?)"
+    },
+    "at": {
+     "base": "at",
+     "ko": "~에"
+    },
+    "bag": {
+     "base": "bag",
+     "ko": "가방"
+    },
+    "basket": {
+     "base": "basket",
+     "ko": "바구니"
+    },
+    "bear": {
+     "base": "bear",
+     "ko": "곰"
+    },
+    "bell": {
+     "base": "bell",
+     "ko": "종"
+    },
+    "berries": {
+     "base": "berry",
+     "ko": "베리 열매들"
+    },
+    "berry": {
+     "base": "berry",
+     "ko": "베리 (곰 친구) / 베리 열매"
+    },
+    "best": {
+     "base": "best",
+     "ko": "최고의"
+    },
+    "big": {
+     "base": "big",
+     "ko": "큰"
+    },
+    "blue": {
+     "base": "blue",
+     "ko": "파란색(의)"
+    },
+    "book": {
+     "base": "book",
+     "ko": "책"
+    },
+    "brightly": {
+     "base": "brightly",
+     "ko": "밝게, 반짝반짝"
+    },
+    "brown": {
+     "base": "brown",
+     "ko": "갈색(의)"
+    },
+    "cheer": {
+     "base": "cheer",
+     "ko": "환호하다"
+    },
+    "closer": {
+     "base": "close",
+     "ko": "더 가까운"
+    },
+    "cookies": {
+     "base": "cookie",
+     "ko": "쿠키들"
+    },
+    "cute": {
+     "base": "cute",
+     "ko": "귀여운"
+    },
+    "ding-dong": {
+     "base": "ding-dong",
+     "ko": "딩동 (종소리)"
+    },
+    "dino": {
+     "base": "Dino",
+     "ko": "디노 (공룡 친구)"
+    },
+    "eat": {
+     "base": "eat",
+     "ko": "먹다"
+    },
+    "everyone": {
+     "base": "everyone",
+     "ko": "모두"
+    },
+    "eyes": {
+     "base": "eye",
+     "ko": "눈"
+    },
+    "face": {
+     "base": "face",
+     "ko": "얼굴"
+    },
+    "food": {
+     "base": "food",
+     "ko": "음식"
+    },
+    "for": {
+     "base": "for",
+     "ko": "~을 위한"
+    },
+    "forgot": {
+     "base": "forget",
+     "ko": "잊다 (forgot = 잊었다, 두고 왔다)"
+    },
+    "friends": {
+     "base": "friend",
+     "ko": "친구들"
+    },
+    "happily": {
+     "base": "happily",
+     "ko": "즐겁게, 행복하게"
+    },
+    "have": {
+     "base": "have",
+     "ko": "가지고 있다; 먹다 (Have some! = 좀 먹어 봐!)"
+    },
+    "he": {
+     "base": "he",
+     "ko": "그는"
+    },
+    "hello": {
+     "base": "hello",
+     "ko": "안녕"
+    },
+    "his": {
+     "base": "his",
+     "ko": "그의"
+    },
+    "home": {
+     "base": "home",
+     "ko": "집"
+    },
+    "hungry": {
+     "base": "hungry",
+     "ko": "배고픈"
+    },
+    "i": {
+     "base": "I",
+     "ko": "나는"
+    },
+    "in": {
+     "base": "in",
+     "ko": "안으로"
+    },
+    "inside": {
+     "base": "inside",
+     "ko": "~ 안을"
+    },
+    "is": {
+     "base": "be",
+     "ko": "~이다"
+    },
+    "it": {
+     "base": "it",
+     "ko": "(날씨·시간을 말할 때 쓰는 말) / 그것"
+    },
+    "join": {
+     "base": "join",
+     "ko": "함께하다, 끼다"
+    },
+    "kind": {
+     "base": "kind",
+     "ko": "친절한"
+    },
+    "laughs": {
+     "base": "laugh",
+     "ko": "웃다"
+    },
+    "let's": {
+     "base": "let us",
+     "ko": "~하자"
+    },
+    "little": {
+     "base": "little",
+     "ko": "작은, 아기"
+    },
+    "looks": {
+     "base": "look",
+     "ko": "보다 (look inside = 안을 들여다보다)"
+    },
+    "loud": {
+     "base": "loud",
+     "ko": "큰 (소리가)"
+    },
+    "makes": {
+     "base": "make",
+     "ko": "만들다, 내다; ~하게 만들다"
+    },
+    "many": {
+     "base": "many",
+     "ko": "많은"
+    },
+    "mmm": {
+     "base": "mmm",
+     "ko": "음~ (맛있을 때)"
+    },
+    "mongi": {
+     "base": "Mongi",
+     "ko": "몽이 (강아지 친구)"
+    },
+    "munch": {
+     "base": "munch",
+     "ko": "냠냠, 우적우적 먹다"
+    },
+    "no": {
+     "base": "no",
+     "ko": "(Oh, no! = 이런!)"
+    },
+    "oh": {
+     "base": "oh",
+     "ko": "아, 이런"
+    },
+    "opens": {
+     "base": "open",
+     "ko": "펼치다, 열다"
+    },
+    "red": {
+     "base": "red",
+     "ko": "빨간색(의)"
+    },
+    "rings": {
+     "base": "ring",
+     "ko": "울리다"
+    },
+    "rumble": {
+     "base": "rumble",
+     "ko": "꼬르륵, 우르릉 (소리)"
+    },
+    "s-n-a-c-k": {
+     "base": "snack",
+     "ko": "s, n, a, c, k 철자"
+    },
+    "sad": {
+     "base": "sad",
+     "ko": "슬픈, 시무룩한"
+    },
+    "school": {
+     "base": "school",
+     "ko": "학교"
+    },
+    "sees": {
+     "base": "see",
+     "ko": "보다"
+    },
+    "sharing": {
+     "base": "share",
+     "ko": "나누는 것"
+    },
+    "shine": {
+     "base": "shine",
+     "ko": "빛나다"
+    },
+    "snack": {
+     "base": "snack",
+     "ko": "간식"
+    },
+    "so": {
+     "base": "so",
+     "ko": "정말, 아주"
+    },
+    "some": {
+     "base": "some",
+     "ko": "조금, 좀"
+    },
+    "sound": {
+     "base": "sound",
+     "ko": "소리"
+    },
+    "sweet": {
+     "base": "sweet",
+     "ko": "달콤한"
+    },
+    "takes": {
+     "base": "take",
+     "ko": "집다, 가져가다"
+    },
+    "talks": {
+     "base": "talk",
+     "ko": "이야기하다"
+    },
+    "thank": {
+     "base": "thank",
+     "ko": "고마워하다 (Thank you = 고마워)"
+    },
+    "the": {
+     "base": "the",
+     "ko": "그 (뜻 없이 붙는 말)"
+    },
+    "them": {
+     "base": "them",
+     "ko": "그들"
+    },
+    "this": {
+     "base": "this",
+     "ko": "이"
+    },
+    "time": {
+     "base": "time",
+     "ko": "시간"
+    },
+    "together": {
+     "base": "together",
+     "ko": "함께"
+    },
+    "too": {
+     "base": "too",
+     "ko": "~도, 역시"
+    },
+    "tori": {
+     "base": "Tori",
+     "ko": "토리 (토끼 친구)"
+    },
+    "tummy": {
+     "base": "tummy",
+     "ko": "배 (아이들 말)"
+    },
+    "walks": {
+     "base": "walk",
+     "ko": "걷다 (walk in = 걸어 들어오다)"
+    },
+    "with": {
+     "base": "with",
+     "ko": "~을 가지고"
+    },
+    "word": {
+     "base": "word",
+     "ko": "단어 (Word Book = 워드북)"
+    },
+    "wordy": {
+     "base": "Wordy",
+     "ko": "워디 (파란 후드 고양이)"
+    },
+    "wordy's": {
+     "base": "Wordy",
+     "ko": "워디의"
+    },
+    "writes": {
+     "base": "write",
+     "ko": "쓰다, 적다"
+    },
+    "y-u-m-m-y": {
+     "base": "yummy",
+     "ko": "y, u, m, m, y 철자"
+    },
+    "yellow": {
+     "base": "yellow",
+     "ko": "노란색(의)"
+    },
+    "you": {
+     "base": "you",
+     "ko": "너"
+    },
+    "yummy": {
+     "base": "yummy",
+     "ko": "맛있는"
+    }
+   }
   }
  ]
 }
